@@ -1,811 +1,487 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Arya Chaka B.W. — Backend Developer & DevOps Engineer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="style.css"/>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arya Chaka — Portfolio</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- ═══════════════════════════ CURSOR ═══════════════════════════ -->
-<div class="cursor" id="cursor"></div>
-<div class="cursor-follower" id="cursor-follower"></div>
+  <!-- LOADER SCREEN -->
+  <div id="loader">
+    <div class="loader-bg"></div>
+    <div class="loader-bar-top">
+      <div id="loader-progress" class="loader-progress-top"></div>
+    </div>
+    <div class="loader-name-container">
+      <div class="loader-name">ARYA</div>
+      <div class="loader-name">CHAKA</div>
+    </div>
+  </div>
 
-<!-- ═══════════════════════════ LOADER ═══════════════════════════ -->
-<div class="loader" id="loader">
-  <div class="loader-inner">
-    <div class="loader-logo">AC</div>
-    <div class="loader-bar"><div class="loader-progress" id="loader-progress"></div></div>
-    <div class="loader-text" id="loader-text">Initializing...</div>
-  </div>
-</div>
+  <!-- FLOATING NAVBAR -->
+  <nav class="floating-nav-wrapper">
+    <div class="nav-part nav-left">
+      <a href="#" class="nav-logo">AC.</a>
+    </div>
+    <div class="nav-part nav-center">
+      <ul class="nav-links" id="nav-links">
+        <div class="nav-hover-block" id="nav-hover-block"></div>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Work</a></li>
+      </ul>
+    </div>
+    <div class="nav-part nav-right">
+      <div class="status-dot"></div>
+      <a href="#contact" class="nav-cta">Let's Talk</a>
+    </div>
+  </nav>
 
-<!-- ═══════════════════════════ NAV ═══════════════════════════ -->
-<nav class="navbar" id="navbar">
-  <div class="nav-logo">
-    <span class="logo-bracket">[</span>
-    <span class="logo-text">AC</span>
-    <span class="logo-bracket">]</span>
-  </div>
-  <ul class="nav-links">
-    <li><a href="#about" class="nav-link"><span class="nav-num">01.</span> About</a></li>
-    <li><a href="#skills" class="nav-link"><span class="nav-num">02.</span> Skills</a></li>
-    <li><a href="#experience" class="nav-link"><span class="nav-num">03.</span> Experience</a></li>
-    <li><a href="#projects" class="nav-link"><span class="nav-num">04.</span> Projects</a></li>
-    <li><a href="#services" class="nav-link"><span class="nav-num">05.</span> Services</a></li>
-    <li><a href="#contact" class="nav-link"><span class="nav-num">06.</span> Contact</a></li>
-  </ul>
-  <a href="#contact" class="nav-cta">Hire Me</a>
-  <button class="hamburger" id="hamburger">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
+  <!-- HERO SECTION (Gunung Mint) -->
+  <section class="hero-sticky" id="home">
+    <div class="arch-bg"></div>
+    <div class="hero-content">
+      <h1 class="hero-title">Arya Chaka.</h1>
+      <p class="hero-desc">Backend Developer & Tech Lead</p>
+      <p class="hero-subdesc">Crafting scalable architectures and seamless digital experiences. Currently honing my skills at SMK Telkom Sidoarjo through real-world projects and competitive programming.</p>
+    </div>
+  </section>
 
-<!-- ═══════════════════════════ HERO ═══════════════════════════ -->
-<section class="hero" id="hero">
-  <canvas id="hero-canvas"></canvas>
-  <div class="hero-content">
-    <div class="hero-eyebrow">
-      <span class="hero-dot"></span>
-      <span>Available for work</span>
-    </div>
-    <h1 class="hero-title">
-      <span class="hero-line" data-text="Your">Arya</span>
-      <span class="hero-line accent-text" data-text="Name.">Wisesa.</span>
-    </h1>
-    <div class="hero-roles">
-      <span class="role-tag">Backend Developer</span>
-      <span class="role-sep">/</span>
-      <span class="role-tag">DevOps Engineer</span>
-    </div>
-    <p class="hero-desc">
-      I build <em>digital experiences</em> that live at the intersection of 
-      clean code and obsessive design. Not just websites — 
-      <strong>products that feel alive.</strong>
-    </p>
-    <div class="hero-actions">
-      <a href="#projects" class="btn btn-primary">
-        <span>View My Work</span>
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-      <a href="assets/resume.pdf" class="btn btn-ghost" download>
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2v8M5 7l3 3 3-3M3 13h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span>Download CV</span>
-      </a>
-    </div>
-    <div class="hero-scroll">
-      <div class="scroll-indicator">
-        <div class="scroll-line"></div>
+  <!-- ABOUT SECTION (BENTO GRID) -->
+  <section class="next-section" id="about">
+    <div class="section-content">
+      <div class="about-header reveal">
+        <span class="badge-outline">01. About Me</span>
+        <h2>Behind the <span class="text-mint">Code</span></h2>
       </div>
-      <span>Scroll to explore</span>
-    </div>
-  </div>
-  <div class="hero-3d-card">
-    <div class="card-3d" id="hero-3d-card">
-      <div class="card-face card-front">
-        <div class="card-avatar">
-          <div class="avatar-ring"></div>
-          <div class="avatar-img">AC</div>
-        </div>
-        <div class="card-info">
-          <div class="card-name">Arya Chaka B.W.</div>
-          <div class="card-title">Backend Dev & DevOps Engineer</div>
-          <div class="card-stats">
-            <div class="stat"><span class="s-num">2+</span><span class="s-label">Years</span></div>
-            <div class="stat"><span class="s-num">10+</span><span class="s-label">Projects</span></div>
-            <div class="stat"><span class="s-num">10+</span><span class="s-label">Clients</span></div>
-          </div>
-        </div>
-        <div class="card-chip"></div>
-        <div class="card-shine"></div>
-      </div>
-    </div>
-  </div>
-  <div class="hero-marquee">
-    <div class="marquee-track">
-      <span>React</span><span>·</span><span>Node.js</span><span>·</span>
-      <span>TypeScript</span><span>·</span><span>Figma</span><span>·</span>
-      <span>Three.js</span><span>·</span><span>PostgreSQL</span><span>·</span>
-      <span>Docker</span><span>·</span><span>AWS</span><span>·</span>
-      <span>React</span><span>·</span><span>Node.js</span><span>·</span>
-      <span>TypeScript</span><span>·</span><span>Figma</span><span>·</span>
-      <span>Three.js</span><span>·</span><span>PostgreSQL</span><span>·</span>
-      <span>Docker</span><span>·</span><span>AWS</span><span>·</span>
-    </div>
-  </div>
-</section>
 
-<!-- ═══════════════════════════ ABOUT ═══════════════════════════ -->
-<section class="about section" id="about">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-tag">01 / About</span>
-      <h2 class="section-title">The Human Behind<br/><em>The Code</em></h2>
+      <div class="bento-grid">
+        <div class="bento-box bio-box reveal" style="transition-delay: 0.1s;">
+          <div class="bio-content">
+            <h3>Who am I?</h3>
+            <p>I architect robust backends and lead tech initiatives. I specialize in building scalable APIs, optimizing database schemas, and turning complex logic into seamless digital experiences.</p>
+          </div>
+          <div class="bio-image-placeholder">
+            <span>ARYA.JPG</span>
+          </div>
+        </div>
+
+        <div class="bento-box rpg-box reveal" style="transition-delay: 0.2s;">
+          <span class="box-label">QUICK BREAK</span>
+          <h3>Daily Fuel</h3>
+          <p>Coding takes energy. Time for a homemade lunch break.</p>
+          <div class="lunch-action">
+            <button id="eat-btn" class="eat-btn">🍱 Eat Lunch</button>
+            <span id="hp-popup" class="hp-popup">+50 HP Restored!</span>
+          </div>
+        </div>
+
+        <div class="bento-box setup-box reveal" style="transition-delay: 0.3s;">
+          <span class="box-label">WORKSPACE</span>
+          <ul class="setup-list">
+            <li><span>🐧</span> Linux Mint Desktop</li>
+            <li><span>🎧</span> IEMs + EasyEffects EQ</li>
+            <li><span>⚔️</span> VSCode & Postman</li>
+          </ul>
+        </div>
+
+        <div class="bento-box tech-box reveal" style="transition-delay: 0.4s;">
+          <span class="box-label">TECH ARSENAL</span>
+          <div class="tech-pills">
+            <span class="pill">Node.js</span>
+            <span class="pill">Express.js</span>
+            <span class="pill">TypeScript</span>
+            <span class="pill">Prisma ORM</span>
+            <span class="pill">React Native</span>
+            <span class="pill">Next.js</span>
+            <span class="pill">Tailwind CSS</span>
+          </div>
+        </div>
+      </div> 
     </div>
-    <div class="about-grid">
-      <div class="about-visual">
-        <div class="about-cube-wrapper">
-          <div class="about-cube" id="about-cube">
-            <div class="cube-face cube-front"><span>React</span></div>
-            <div class="cube-face cube-back"><span>Node</span></div>
-            <div class="cube-face cube-right"><span>UI/UX</span></div>
-            <div class="cube-face cube-left"><span>Cloud</span></div>
-            <div class="cube-face cube-top"><span>3D</span></div>
-            <div class="cube-face cube-bottom"><span>API</span></div>
-          </div>
-        </div>
-        <div class="about-photo-frame">
-          <div class="photo-placeholder">
-            <span>YOUR PHOTO</span>
-          </div>
-          <div class="frame-corner tl"></div>
-          <div class="frame-corner tr"></div>
-          <div class="frame-corner bl"></div>
-          <div class="frame-corner br"></div>
-          <div class="frame-badge">
-            <div class="badge-ring">
-              <svg viewBox="0 0 100 100" class="badge-svg">
-                <path id="badge-text-path" d="M 50,50 m -35,0 a 35,35 0 1,1 70,0 a 35,35 0 1,1 -70,0" fill="none"/>
-                <text font-size="12" fill="#00D4FF">
-                  <textPath href="#badge-text-path">FULLSTACK · DESIGNER · DEVELOPER · </textPath>
-                </text>
-              </svg>
-              <span class="badge-center">✦</span>
-            </div>
-          </div>
-        </div>
+  </section>
+
+<!-- ARSENAL SECTION (SKILL BARS) -->
+  <section class="arsenal-section" id="arsenal">
+    <div class="section-content">
+      <div class="about-header reveal">
+        <span class="badge-outline">02. Skills</span>
+        <h2>My Arsenal of <span class="text-mint">Weapons</span></h2>
       </div>
-      <div class="about-content">
-        <div class="about-intro">
-          <p>Hey there! I'm <strong>Arya Chaka B.W.</strong>, a passionate backend developer and DevOps engineer based in <strong>Sidoarjo, Indonesia</strong>. I obsess over the tiniest details — the micro-interactions, the perfect easing curve, the milliseconds of a load time.</p>
-          <p>My philosophy is simple: <em>if it doesn't feel magical, it's not done yet.</em> I believe great software should spark joy, not frustration.</p>
+
+      <div class="skills-container reveal">
+        
+        <!-- TABS BUTTON -->
+        <div class="skills-tabs">
+          <button class="skill-tab active" data-target="tab-frontend">Frontend</button>
+          <button class="skill-tab" data-target="tab-backend">Backend</button>
+          <button class="skill-tab" data-target="tab-tools">Tools & Deploy</button>
         </div>
-        <div class="about-traits">
-          <div class="trait">
-            <div class="trait-icon">🎯</div>
-            <div class="trait-info">
-              <strong>Detail-Obsessed</strong>
-              <span>Pixel-perfect execution, always</span>
-            </div>
+
+       <!-- ISI TAB: FRONTEND -->
+        <div class="skill-content active" id="tab-frontend">
+          <div class="skill-item">
+            <div class="skill-info"><span>React / Next.js</span><span>95%</span></div>
+            <!-- Ubah style="width..." jadi data-width="..." -->
+            <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="95%"></div></div>
           </div>
-          <div class="trait">
-            <div class="trait-icon">⚡</div>
-            <div class="trait-info">
-              <strong>Performance Fanatic</strong>
-              <span>Sub-100ms response time goals</span>
-            </div>
+          <div class="skill-item">
+            <div class="skill-info"><span>TypeScript</span><span>90%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="90%"></div></div>
           </div>
-          <div class="trait">
-            <div class="trait-icon">🧠</div>
-            <div class="trait-info">
-              <strong>Continuous Learner</strong>
-              <span>Always exploring new tech</span>
-            </div>
+          <div class="skill-item">
+            <div class="skill-info"><span>HTML / CSS / JS</span><span>88%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="88%"></div></div>
           </div>
-          <div class="trait">
-            <div class="trait-icon">🤝</div>
-            <div class="trait-info">
-              <strong>Collaborative Spirit</strong>
-              <span>Best ideas come from teamwork</span>
-            </div>
+          <div class="skill-item">
+            <div class="skill-info"><span>Tailwind CSS</span><span>85%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="85%"></div></div>
           </div>
         </div>
-        <div class="about-fun-facts">
-          <div class="fun-facts-title">
-            <span class="mono-text">// fun_facts.js</span>
+
+        <!-- ISI TAB: BACKEND -->
+        <div class="skill-content" id="tab-backend">
+          <div class="skill-item">
+            <div class="skill-info"><span>Node.js / Express</span><span>90%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="90%"></div></div>
           </div>
-          <div class="fun-facts-code">
-            <div class="code-line"><span class="code-key">coffee</span><span class="code-sep">:</span> <span class="code-val">"3+ cups before noon"</span></div>
-            <div class="code-line"><span class="code-key">music</span><span class="code-sep">:</span> <span class="code-val">"lofi while coding, metal while debugging"</span></div>
-            <div class="code-line"><span class="code-key">approach</span><span class="code-sep">:</span> <span class="code-val">"ship fast, iterate faster"</span></div>
-            <div class="code-line"><span class="code-key">superpower</span><span class="code-sep">:</span> <span class="code-val">"reading error logs at 2am"</span></div>
+          <div class="skill-item">
+            <div class="skill-info"><span>Prisma ORM</span><span>85%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="85%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-info"><span>Laravel / PHP</span><span>80%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="80%"></div></div>
           </div>
         </div>
-        <a href="#contact" class="btn btn-primary">Let's Talk</a>
+
+        <!-- ISI TAB: TOOLS -->
+        <div class="skill-content" id="tab-tools">
+          <div class="skill-item">
+            <div class="skill-info"><span>Linux Mint / Terminal</span><span>95%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="95%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-info"><span>Git & GitHub</span><span>90%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="90%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-info"><span>Postman & Docker</span><span>82%</span></div>
+            <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="82%"></div></div>
+          </div>
+        </div>
+
       </div>
+    </div>
+  </section>
+
+  <!-- ZOOM PORTAL -->
+  <div class="portal-wrapper" id="zoom-section">
+    <div class="portal-sticky">
+      <div class="portal-door" id="portal-door"></div>
     </div>
   </div>
-</section>
 
-<!-- ═══════════════════════════ SKILLS ═══════════════════════════ -->
-<section class="skills section" id="skills">
-  <div class="skills-bg-text">SKILLS</div>
-  <div class="container">
-    <div class="section-header">
-      <span class="section-tag">02 / Skills</span>
-      <h2 class="section-title">My Arsenal of<br/><em>Weapons</em></h2>
-    </div>
-    <div class="skills-tabs">
-      <button class="skill-tab active" data-tab="frontend">Frontend</button>
-      <button class="skill-tab" data-tab="backend">Backend</button>
-      <button class="skill-tab" data-tab="design">Design</button>
-      <button class="skill-tab" data-tab="tools">Tools & Cloud</button>
-    </div>
-    <div class="skills-panel active" id="tab-frontend">
-      <div class="skill-bars">
-        <div class="skill-item" data-level="95">
-          <div class="skill-info"><span>React / Next.js</span><span class="skill-level">95%</span></div>
-          <div class="skill-bar"><div class="skill-fill" style="--level:95%"></div></div>
-        </div>
-        <div class="skill-item" data-level="90">
-          <div class="skill-info"><span>TypeScript</span><span class="skill-level">90%</span></div>
-          <div class="skill-bar"><div class="skill-fill" style="--level:90%"></div></div>
-        </div>
-        <div class="skill-item" data-level="88">
-          <div class="skill-info"><span>HTML / CSS / JS</span><span class="skill-level">88%</span></div>
-          <div class="skill-bar"><div class="skill-fill" style="--level:88%"></div></div>
-        </div>
-        <div class="skill-item" data-level="85">
-          <div class="skill-info"><span>Tailwind CSS</span><span class="skill-level">85%</span></div>
-          <div class="skill-bar"><div class="skill-fill" style="--level:85%"></div></div>
-        </div>
-      </div>
-    </div>
-    <div class="skills-panel" id="tab-backend">
-      <div class="skill-bars">
-        <div class="skill-item" data-level="88">
-          <div class="skill-info"><span>Node.js / Express</span><span class="skill-level">88%</span></div>
-          <div class="skill-bar"><div class="skill-fill" style="--level:88%"></div></div>
-        </div>
-        <div class="skill-item" data-level="82">
-          <div class="skill-info"><span>PostgreSQL / MySQL</span><span class="skill-level">82%</span></div>
-          <div class="skill-bar"><div class="skill-fill" style="--level:82%"></div></div>
-        </div>
-        <div class="skill-item" data-level="78">
-          <div class="skill-info"><span>MongoDB / Redis</span><span class="skill-level">78%</span></div>
-          <div class="skill-bar"><div class="skill-fill" style="--level:78%"></div></div>
-        </div>
-        <div class="skill-item" data-level="75">
-          <div class="skill-info"><span>REST / GraphQL</span><span class="skill-level">75%</span></div>
-          <div class="skill-bar"><div class="skill-fill" style="--level:75%"></div></div>
-        </div>
-      </div>
-    </div>
-    <div class="skills-panel" id="tab-design">
-      <div class="skill-bars">
-        <div class="skill-item" data-level="92">
-          <div class="skill-info"><span>Figma</span><span class="skill-level">92%</span></div>
-          <div class="skill-bar"><div class="skill-fill" style="--level:92%"></div></div>
-        </div>
-        <div class="skill-item" data-level="85">
-          <div class="skill-info"><span>UI Design Systems</span><span class="skill-level">85%</span></div>
-          <div class="skill-bar"><div class="skill-fill" style="--level:85%"></div></div>
-        </div>
-        <div class="skill-item" data-level="88">
-          <div class="skill-info"><span>Prototyping / UX Research</span><span class="skill-level">88%</span></div>
-          <div class="skill-bar"><div class="skill-fill" style="--level:88%"></div></div>
-        </div>
-      </div>
-    </div>
-    <div class="skills-panel" id="tab-tools">
-      <div class="skill-bars">
-        <div class="skill-item" data-level="85">
-          <div class="skill-info"><span>Docker / Kubernetes</span><span class="skill-level">85%</span></div>
-          <div class="skill-bar"><div class="skill-fill" style="--level:85%"></div></div>
-        </div>
-        <div class="skill-item" data-level="90">
-          <div class="skill-info"><span>Git / GitHub Actions</span><span class="skill-level">90%</span></div>
-          <div class="skill-bar"><div class="skill-fill" style="--level:90%"></div></div>
-        </div>
-        <div class="skill-item" data-level="75">
-          <div class="skill-info"><span>Linux / Shell</span><span class="skill-level">75%</span></div>
-          <div class="skill-bar"><div class="skill-fill" style="--level:75%"></div></div>
-        </div>
-        <div class="skill-item" data-level="82">
-          <div class="skill-info"><span>Nginx / Vercel / Railway</span><span class="skill-level">82%</span></div>
-          <div class="skill-bar"><div class="skill-fill" style="--level:82%"></div></div>
-        </div>
-      </div>
-    </div>
-    <div class="tech-orbit-wrapper">
-      <div class="tech-orbit">
-        <div class="orbit-center">STACK</div>
-        <div class="orbit orbit-1">
-          <div class="orbit-item" style="--i:0"><div class="orbit-dot">⚛</div></div>
-          <div class="orbit-item" style="--i:1"><div class="orbit-dot">🔷</div></div>
-          <div class="orbit-item" style="--i:2"><div class="orbit-dot">🟢</div></div>
-          <div class="orbit-item" style="--i:3"><div class="orbit-dot">🐘</div></div>
-        </div>
-        <div class="orbit orbit-2">
-          <div class="orbit-item" style="--i:0"><div class="orbit-dot">🐳</div></div>
-          <div class="orbit-item" style="--i:1"><div class="orbit-dot">☁️</div></div>
-          <div class="orbit-item" style="--i:2"><div class="orbit-dot">🎨</div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════ EXPERIENCE ═══════════════════════════ -->
-<section class="experience section" id="experience">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-tag">03 / Experience</span>
-      <h2 class="section-title">Where I've<br/><em>Left My Mark</em></h2>
-    </div>
-    <div class="exp-layout">
-      <div class="exp-timeline">
-        <div class="timeline-line"></div>
-        <div class="exp-item" data-index="0">
-          <div class="exp-dot"></div>
-          <div class="exp-card">
-            <div class="exp-header">
-              <div>
-                <div class="exp-role">Pra - Pkl</div>
-                <div class="exp-company">Oriena Bakery</div>
+  <!-- DARK WORLD (WORK, STATS, CONTACT) -->
+  <div class="dark-world">
+    
+  <!-- SECTION WORK -->
+    <section class="work-section" id="projects">
+      <div class="section-content reveal">
+        <span class="badge-outline dark-badge">03. Selected Works</span>
+        <h2 style="color: white; margin-bottom: 60px;">My <span class="text-mint">Projects</span></h2>
+        
+        <!-- CONTAINER LIST PROJECT ALA YUTA ABE -->
+        <div class="project-list-container">
+          
+          <!-- Project 1 -->
+          <div class="project-row" data-image="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=800&auto=format&fit=crop">
+            <div class="proj-num">01</div>
+            <div class="proj-details">
+              <h3>Danish Cake POS</h3>
+              <div class="proj-tags">
+                <span>Express.js</span><span>Node.js</span><span>Mobile Backend</span>
               </div>
-              <div class="exp-period">April 2026</div>
             </div>
-            <p class="exp-desc">Led development of scalable applications serving owner and users. Architected microservices that reduced latency by 40%.</p>
-            <div class="exp-tags">
-              <span>React Expo</span><span>Node.js</span><span>PostgreSQL</span><span>Express</span>
-            </div>
-            <div class="exp-achievements">
-              <div class="achievement">↑ 40% performance increase</div>
-            </div>
+            <div class="proj-year">+26</div>
           </div>
-        </div>
-        <div class="exp-item" data-index="1">
-          <div class="exp-dot"></div>
-          <div class="exp-card">
-            <div class="exp-header">
-              <div>
-                <div class="exp-role">Backend Developer</div>
-                <div class="exp-company">Oriena Bakery</div>
+
+          <!-- Project 2 -->
+          <div class="project-row" data-image="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?q=80&w=800&auto=format&fit=crop">
+            <div class="proj-num">02</div>
+            <div class="proj-details">
+              <h3>Oriena Pastry Web</h3>
+              <div class="proj-tags">
+                <span>React</span><span>Frontend</span><span>Bento UI</span>
               </div>
-              <div class="exp-period">Juni 2026</div>
             </div>
-            <p class="exp-desc">Managed backend services and APIs for the bakery's digital platform. Collaborated with frontend developers to ensure seamless integration.</p>
-            <div class="exp-tags">
-              <span>Node.js</span><span>Supabase</span><span>PostgreSQL</span>
-            </div>
+            <div class="proj-year">+26</div>
           </div>
-        </div>
-        <div class="exp-item" data-index="2">
-          <div class="exp-dot"></div>
-          <div class="exp-card">
-            <div class="exp-header">
-              <div>
-                <div class="exp-role">Freelance | Data Surveyor & Data Administrator</div>
-                <div class="exp-company">Self-Employed</div>
+
+          <!-- Project 3 -->
+          <div class="project-row" data-image="https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=800&auto=format&fit=crop">
+            <div class="proj-num">03</div>
+            <div class="proj-details">
+              <h3>WA Response Bot</h3>
+              <div class="proj-tags">
+                <span>whatsapp-web.js</span><span>Node.js</span><span>Automation</span>
               </div>
-              <div class="exp-period">Juni 2026</div>
             </div>
-            <p class="exp-desc">Trained and supported data surveyors in conducting field research and managing data collection processes.</p>
-            <div class="exp-tags">
-              <span>Docs</span><span>Spreadsheet</span><span>Timestamp capture</span><span>Drive</span>
+            <div class="proj-year">+26</div>
+          </div>
+
+          <!-- Project 4 -->
+          <div class="project-row" data-image="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?q=80&w=800&auto=format&fit=crop">
+            <div class="proj-num">04</div>
+            <div class="proj-details">
+              <h3>Telecom Analytics</h3>
+              <div class="proj-tags">
+                <span>Network Testing</span><span>Data Analysis</span>
+              </div>
             </div>
-            <div class="exp-achievements">
-              <div class="achievement">💼 100+ photos delivered</div>
+            <div class="proj-year">+26</div>
+          </div>
+
+          <!-- Project 5 -->
+          <div class="project-row" data-image="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop">
+            <div class="proj-num">05</div>
+            <div class="proj-details">
+              <h3>Next-Gen API</h3>
+              <div class="proj-tags">
+                <span>Coming Soon</span><span>Backend Architecture</span>
+              </div>
             </div>
+            <div class="proj-year">+26</div>
+          </div>
+
+        </div> <!-- End List Container -->
+
+      </div>
+    </section>
+
+    <!-- FOTO NGELAYANG (Disembunyiin di luar flow normal) -->
+    <div id="cursor-image-follower">
+      <div class="follower-img-inner"></div>
+    </div>
+
+   <!-- SECTION STATS -->
+    <section class="stats-section">
+      <div class="section-content">
+        <div class="stats-grid reveal">
+          
+          <div class="stat-item">
+            <!-- Tambahin class counter & data-target -->
+            <h2 class="stat-num"><span class="counter" data-target="10">0</span>+</h2>
+            <p class="stat-label">PROJECTS COMPLETED</p>
+            <div class="stat-line"></div>
+          </div>
+          
+          <div class="stat-item">
+            <h2 class="stat-num"><span class="counter" data-target="10">0</span>+</h2>
+            <p class="stat-label">HAPPY CLIENTS</p>
+            <div class="stat-line"></div>
+          </div>
+          
+          <div class="stat-item">
+            <h2 class="stat-num"><span class="counter" data-target="2">0</span>+</h2>
+            <p class="stat-label">YEARS EXPERIENCE</p>
+            <div class="stat-line"></div>
+          </div>
+          
+          <div class="stat-item">
+            <h2 class="stat-num"><span class="counter" data-target="99">0</span>%</h2>
+            <p class="stat-label">CLIENT SATISFACTION</p>
+            <div class="stat-line"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+   <!-- ========================================== -->
+    <!-- SECTION TIMELINE: REAL CHART NODE MAP      -->
+    <!-- ========================================== -->
+    <section class="timeline-section">
+      <div class="section-content reveal">
+        <span class="badge-outline dark-badge">04. Experience</span>
+        <h2 style="color: white; margin-bottom: 50px;">Career <span class="text-mint">Trajectory</span></h2>
+        
+        <!-- BUNGKUS LUAR BUAT SUMBU Y & X -->
+        <div class="chart-outer-wrapper">
+          
+          <!-- Sumbu Y (Kiri) -->
+          <div class="y-axis-labels">
+            <span>Mastery</span>
+            <span>Advanced</span>
+            <span>Intermediate</span>
+            <span>Basic</span>
+          </div>
+
+          <!-- KOTAK DASHBOARD GRAFIK -->
+          <div class="graph-container chart-mode">
+            
+            <!-- Garis Grid Latar (Opsional biar vibe Data-nya dapet) -->
+            <div class="chart-grid">
+              <div class="grid-line"></div>
+              <div class="grid-line"></div>
+              <div class="grid-line"></div>
+            </div>
+
+            <!-- MAGIC SVG: Garis yang naik turun nyambungin titik -->
+            <!-- Note: Di SVG, koordinat Y kebalik (0 itu di atas, 100 di bawah) -->
+            <svg class="chart-line-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <polyline points="0,90 15,70 40,25 65,55 90,15 100,5" />
+            </svg>
+            
+            <!-- TITIK 1: WA Bot (Naik dikit: 30%) -->
+            <div class="node-wrapper" style="left: 15%; bottom: 30%;">
+              <div class="graph-node" data-date="March 2026" data-title="WA Auto-Bot" data-desc="Configured a custom automated WhatsApp web response bot using Node.js and whatsapp-web.js to send interactive games and text prompts." data-tags="Node.js,Automation"></div>
+              <span class="node-label">Mar '26</span>
+            </div>
+
+            <!-- TITIK 2: Drive Testing (Melonjak: 75%) -->
+            <div class="node-wrapper" style="left: 40%; bottom: 75%;">
+              <div class="graph-node" data-date="March 2026" data-title="Telecom Analytics" data-desc="Performed formal telecom network drive testing field evaluations to measure operator signals (RSRP, RSRQ, SNR) using G-NetTrack Lite." data-tags="Networking,Analytics"></div>
+              <span class="node-label">Mar '26</span>
+            </div>
+
+            <!-- TITIK 3: Danish Cake POS (Turun dikit tapi stabil: 45%) -->
+            <div class="node-wrapper" style="left: 65%; bottom: 45%;">
+              <div class="graph-node" data-date="April 2026" data-title="Danish Cake POS" data-desc="Collaborated to develop a mobile Point of Sale application system for a local bakery, outlining backend architectures, schemas, and Express.js routing." data-tags="Express.js,Database"></div>
+              <span class="node-label">Apr '26</span>
+            </div>
+            
+            <!-- TITIK 4: Oriena Pastry (Puncak: 85%) -->
+            <div class="node-wrapper" style="left: 90%; bottom: 85%;">
+              <div class="graph-node" data-date="May 2026" data-title="Oriena Web Entry" data-desc="Engineered a multi-page web platform entry for the Oriena pastry brand in a development competition, implementing interactive bento-box customizations." data-tags="React,Frontend"></div>
+              <span class="node-label">May '26</span>
+            </div>
+
+            <!-- POP-UP MODAL (Tetep sama) -->
+            <div class="graph-popup" id="graph-popup">
+              <button class="popup-close" id="popup-close">×</button>
+              <div class="popup-date" id="pop-date">Date</div>
+              <h3 id="pop-title">Title</h3>
+              <p id="pop-desc">Description</p>
+              <div class="proj-tags mt-2" id="pop-tags"></div>
+            </div>
+
+          </div> <!-- End Graph Container -->
+        </div>
+
+        <!-- Sumbu X (Bawah) -->
+        <div class="x-axis-label">Project Timeline (2026) →</div>
+
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECTION CO-OP MODE (TESTIMONIALS)          -->
+    <!-- ========================================== -->
+    <section class="coop-section">
+      <div class="section-content reveal" style="text-align: center;">
+        <span class="badge-outline dark-badge">05. The Squad</span>
+        <h2 style="color: white; margin-bottom: 40px;">Co-op <span class="text-mint">Testimonials</span></h2>
+        
+        <!-- AVATAR NAVIGATOR (4 Orang Tengah) -->
+        <div class="testimonial-avatars">
+          <div class="testi-avatar active" data-target="testi-1">F</div>
+          <div class="testi-avatar" data-target="testi-2">N</div>
+          <div class="testi-avatar" data-target="testi-3">Na</div>
+          <div class="testi-avatar" data-target="testi-4">R</div>
+        </div>
+
+        <!-- TESTIMONIAL CONTENT BOX -->
+        <div class="testimonial-box">
+          
+          <!-- Testi 1: Fatih -->
+          <div class="testi-content active" id="testi-1">
+            <p class="testi-quote">"Arya is the backend backbone we always rely on. When the API logic gets crazy, he just sits down, types some Prisma magic, and it works flawlessly."</p>
+            <h4 class="testi-name">Fatih</h4>
+            <p class="testi-role">Frontend Mage</p>
+            <div class="testi-socials">
+              <a href="#">GitHub</a> • <a href="#">LinkedIn</a>
+            </div>
+          </div>
+          
+          <!-- Testi 2: Nawfal -->
+          <div class="testi-content" id="testi-2">
+            <p class="testi-quote">"Need a database optimized in 10 minutes before a competition deadline? Arya is your guy. His logic routing is sharp as a sniper."</p>
+            <h4 class="testi-name">Nawfal</h4>
+            <p class="testi-role">Logic Sniper</p>
+            <div class="testi-socials">
+              <a href="#">GitHub</a> • <a href="#">Instagram</a>
+            </div>
+          </div>
+
+          <!-- Testi 3: Narayana -->
+          <div class="testi-content" id="testi-3">
+            <p class="testi-quote">"Working with Arya makes UI integration a breeze. He understands what the frontend needs and builds APIs that are actually a joy to consume."</p>
+            <h4 class="testi-name">Narayana</h4>
+            <p class="testi-role">UI/UX Healer</p>
+            <div class="testi-socials">
+              <a href="#">Dribbble</a> • <a href="#">LinkedIn</a>
+            </div>
+          </div>
+
+          <!-- Testi 4: Richie -->
+          <div class="testi-content" id="testi-4">
+            <p class="testi-quote">"We throw massive data at him, and his backend architecture doesn't even flinch. Absolute tank in managing server resources."</p>
+            <h4 class="testi-name">Richie</h4>
+            <p class="testi-role">Data Tank</p>
+            <div class="testi-socials">
+              <a href="#">GitHub</a> • <a href="#">Twitter</a>
+            </div>
+          </div>
+
+        </div> <!-- End Box -->
+      </div>
+    </section>
+    <!-- ========================================== -->
+    <!-- SECTION THE LAB (R&D / GEEKY STUFF)        -->
+    <!-- ========================================== -->
+    <section class="lab-section">
+      <div class="section-content reveal">
+        <span class="badge-outline dark-badge">06. The Lab</span>
+        <h2 style="color: white; margin-bottom: 40px;">R&D <span class="text-mint">Terminal</span></h2>
+        
+        <div class="terminal-window">
+          <div class="terminal-header">
+            <span class="term-dot close"></span>
+            <span class="term-dot minimize"></span>
+            <span class="term-dot expand"></span>
+            <span class="term-title">arya@linux-mint: ~/experiments</span>
+          </div>
+          <div class="terminal-body">
+            <p><span class="term-prompt">arya@linux-mint:~$</span> ./run_wa_bot.sh</p>
+            <p class="term-output">> Initializing whatsapp-web.js...</p>
+            <p class="term-output">> Ready! Automated response bot is active.</p>
+            <br>
+            <p><span class="term-prompt">arya@linux-mint:~$</span> cat audio_tuning.config</p>
+            <p class="term-output">> Loading EasyEffects Equalization Profile...</p>
+            <p class="term-output">> Target: IEMs frequency optimized. Bass: Punchy. Mids: Clear.</p>
+            <span class="term-cursor"></span>
           </div>
         </div>
       </div>
-    </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="section-content reveal" style="text-align: center; padding: 100px 0;">
+        <h2 style="color: white; font-family: var(--font-display); font-size: 4rem;">Let's Talk.</h2>
+        <p style="color: #94A3B8; font-size: 1.2rem; margin-bottom: 30px;">Siap ngerjain project gila bareng? Inbox gue selalu terbuka.</p>
+        <a href="mailto:aryachakabrajawisesa@gmail.com" class="contact-btn">Send an Email</a>
+      </div>
+    </section>
+
   </div>
-</section>
 
-<!-- ═══════════════════════════ STATS ═══════════════════════════ -->
-<section class="stats section">
-  <div class="stats-grid">
-    <div class="stat-item" data-count="10" data-suffix="+">
-      <div class="stat-number"><span class="count-up">0</span>+</div>
-      <div class="stat-label">Projects Completed</div>
-      <div class="stat-bar"></div>
-    </div>
-    <div class="stat-item" data-count="10" data-suffix="+">
-      <div class="stat-number"><span class="count-up">0</span>+</div>
-      <div class="stat-label">Happy Clients</div>
-      <div class="stat-bar"></div>
-    </div>
-    <div class="stat-item" data-count="2" data-suffix="+">
-      <div class="stat-number"><span class="count-up">0</span>+</div>
-      <div class="stat-label">Years Experience</div>
-      <div class="stat-bar"></div>
-    </div>
-    <div class="stat-item" data-count="99" data-suffix="%">
-      <div class="stat-number"><span class="count-up">0</span>%</div>
-      <div class="stat-label">Client Satisfaction</div>
-      <div class="stat-bar"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════ PROJECTS ═══════════════════════════ -->
-<section class="projects section" id="projects">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-tag">04 / Projects</span>
-      <h2 class="section-title">Things I've<br/><em>Shipped</em></h2>
-    </div>
-    <div class="project-filters">
-      <button class="filter-btn active" data-filter="all">All</button>
-      <button class="filter-btn" data-filter="web">Web App</button>
-      <button class="filter-btn" data-filter="mobile">Mobile</button>
-      <button class="filter-btn" data-filter="design">Design</button>
-    </div>
-    <div class="projects-grid">
-      
-      <!-- PROJECT 01 -->
-      <div class="project-card tilt-card" data-category="design">
-        <div class="project-img">
-          <img src="assets/isofest.png" alt="E-Commerce Platform" style="width: 100%; height: 100%; object-fit: cover;" />
-          <div class="project-overlay">
-            <div class="project-links">
-              <a href="https://www.figma.com/design/cN5L3lJS4CenfG8Pwdgq3b/ISOFEST---Lalapan-sangit?m=auto&t=CPM0pTtrW10b67Lp-1" class="proj-link">Live Demo ↗</a>
-            </div>
-          </div>
-        </div>
-        <div class="project-info">
-          <div class="project-num">01</div>
-          <h3 class="project-title">E-Commerce Fishing</h3>
-          <p class="project-desc">design system for a fishing e-commerce website, in competition ISOFEST.</p>
-          <div class="project-tech">
-            <span>Figma</span><span>Canva</span><span>Pixelify</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- PROJECT 02 -->
-      <div class="project-card tilt-card" data-category="mobile">
-        <div class="project-img">
-          <img src="assets/pos-bakery.jpg" alt="POS Bakery Oriena" style="width: 100%; height: 100%; object-fit: cover;" />
-          <div class="project-overlay">
-          </div>
-        </div>
-        <div class="project-info">
-          <div class="project-num">02</div>
-          <h3 class="project-title">POS Bakery Oriena</h3>
-          <p class="project-desc">Point-of-sale system for a local bakery, featuring inventory management, sales tracking, and reporting.</p>
-          <div class="project-tech">
-            <span>React Expo</span><span>Express.js</span><span>Canvas</span><span>TIDB</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- PROJECT 03 -->
-      <div class="project-card tilt-card featured" data-category="web">
-        <div class="project-img">
-          <img src="assets/oriena-2.png" alt="Food Delivery App" style="width: 100%; height: 100%; object-fit: cover;" />
-          <div class="project-overlay">
-            <div class="project-links">
-              <a href="https://oriena.my.id" class="proj-link">Live Demo ↗</a>
-              <a href="https://github.com/AryaKhaslana/ISCI-OrienaWeb.git" class="proj-link">GitHub ↗</a>
-            </div>
-          </div>
-        </div>
-        <div class="project-info">
-          <div class="project-num">03</div>
-          <h3 class="project-title">Oriena Website Company</h3>
-          <p class="project-desc">Complete website redesign for a local company, focusing on modern aesthetics and improved user experience.</p>
-          <div class="project-tech">
-            <span>React</span><span>Daisy UI</span><span>VITE</span><span>Supabase</span>
-          </div>
-        </div>
-        <div class="project-badge">Featured</div>
-      </div>
-
-      <!-- PROJECT 04 -->
-      <div class="project-card tilt-card" data-category="web">
-        <div class="project-img">
-          <img src="assets/xpact-2.png" alt="FinTech Design System" style="width: 100%; height: 100%; object-fit: cover;" />
-          <div class="project-overlay">
-            <div class="project-links">
-              <a href="https://fictpactcup-fsociety.vercel.app/" class="proj-link">Live Demo ↗</a>
-              <a href="https://github.com/AryaKhaslana/FICTPACTCUP-Fsociety.git" class="proj-link">GitHub ↗</a>
-            </div>
-          </div>
-        </div>
-        <div class="project-info">
-          <div class="project-num">04</div>
-          <h3 class="project-title">UMKM And Student Education Website</h3>
-          <p class="project-desc">A comprehensive website for promoting UMKM and providing educational resources for students.</p>
-          <div class="project-tech">
-            <span>Next.js</span><span>Prisma ORM</span><span>Figma</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- PROJECT 05 -->
-      <div class="project-card tilt-card" data-category="web">
-        <div class="project-img">
-          <img src="assets/image.png" alt="AI Content Generator" style="width: 100%; height: 100%; object-fit: cover;" />
-          <div class="project-overlay">
-            <div class="project-links">
-              <a href="https://prawitech.vercel.app/" class="proj-link">Live Demo ↗</a>
-              <a href="https://github.com/ADITYAzin/prawitech.git" class="proj-link">GitHub ↗</a>
-            </div>
-          </div>
-        </div>
-        <div class="project-info">
-          <div class="project-num">05</div>
-          <h3 class="project-title">Prawitech Company website</h3>
-          <p class="project-desc">Modern, responsive website for a technology company showcasing their services and solutions.</p>
-          <div class="project-tech">
-            <span>Next.js</span><span>Supabase</span><span>Tailwind CSS</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- PROJECT 06 -->
-      <div class="project-card tilt-card" data-category="mobile">
-        <div class="project-img">
-          <img src="assets/healthcare-ux.jpg" alt="Tanisync" style="width: 100%; height: 100%; object-fit: cover;" />
-          <div class="project-overlay">
-            <div class="project-links">
-              <a href="https://github.com/AryaKhaslana/mage12-mobile.git" class="proj-link">GitHub ↗</a>
-            </div>
-          </div>
-        </div>
-        <div class="project-info">
-          <div class="project-num">06</div>
-          <h3 class="project-title">TaniSync reminder App</h3>
-          <p class="project-desc">A mobile app designed to help farmers manage their crop schedules and receive timely reminders for essential tasks.</p>
-          <div class="project-tech">
-            <span>React Native</span><span>Node.js</span><span>Prisma ORM</span><span>express.js</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-
-<!-- ═══════════════════════════ PROCESS ═══════════════════════════ -->
-<section class="process section">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-tag">How I Work</span>
-      <h2 class="section-title">My Creative<br/><em>Process</em></h2>
-    </div>
-    <div class="process-steps">
-      <div class="process-step">
-        <div class="step-number">01</div>
-        <div class="step-content">
-          <div class="step-icon">🔍</div>
-          <h3>Discovery</h3>
-          <p>Deep-dive into your business, goals, users, and competitors. I don't start coding until I understand the problem inside out.</p>
-        </div>
-        <div class="step-arrow">→</div>
-      </div>
-      <div class="process-step">
-        <div class="step-number">02</div>
-        <div class="step-content">
-          <div class="step-icon">🗺️</div>
-          <h3>Strategy</h3>
-          <p>Architecture decisions, tech stack selection, and a clear roadmap. No surprises, no scope creep.</p>
-        </div>
-        <div class="step-arrow">→</div>
-      </div>
-      <div class="process-step">
-        <div class="step-number">03</div>
-        <div class="step-content">
-          <div class="step-icon">✏️</div>
-          <h3>Design</h3>
-          <p>Wireframes to high-fidelity prototypes. You see exactly what you're getting before a line of code is written.</p>
-        </div>
-        <div class="step-arrow">→</div>
-      </div>
-      <div class="process-step">
-        <div class="step-number">04</div>
-        <div class="step-content">
-          <div class="step-icon">⚙️</div>
-          <h3>Build</h3>
-          <p>Iterative development with weekly demos. You're always in the loop, always in control.</p>
-        </div>
-        <div class="step-arrow">→</div>
-      </div>
-      <div class="process-step">
-        <div class="step-number">05</div>
-        <div class="step-content">
-          <div class="step-icon">🚀</div>
-          <h3>Launch</h3>
-          <p>Rigorous testing, performance optimization, and a smooth deployment. Then ongoing support so you're never alone.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════ EDUCATION ═══════════════════════════ -->
-<section class="education section">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-tag">Credentials</span>
-      <h2 class="section-title">Education &<br/><em>Certifications</em></h2>
-    </div>
-    <div class="edu-grid">
-      <div class="edu-card">
-        <div class="edu-icon">🎓</div>
-        <div class="edu-info">
-          <strong>SMK Telkom Sidoarjo</strong>
-          <span>SMK Telkom Sidoarjo — 2024-present</span>
-          <p>Currently learning web development and backend technologies.</p>
-        </div>
-      </div>
-      <div class="edu-card">
-        <div class="edu-icon">📜</div>
-        <div class="edu-info">
-          <strong>Laravel web technologies</strong>
-          <span>DigiUP Indonesia — 2025</span>
-          <p>bootcamp from digiUP and learn how make a website with laravel framework</p>
-        </div>
-      </div>
-      <div class="edu-card">
-        <div class="edu-icon">📜</div>
-        <div class="edu-info">
-          <strong>Competition Ficpact</strong>
-          <span>Ficpact — 2025</span>
-          <p>Participated in the Ficpact competition and gained valuable experience in web development.</p>
-        </div>
-      </div>
-      <div class="edu-card">
-        <div class="edu-icon">📜</div>
-        <div class="edu-info">
-          <strong>UI/UX Design</strong>
-          <span>ISOFEST — 2025</span>
-          <p>Participated in the ISOFEST UI/UX design competition and enhanced my design skills.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- ═══════════════════════════ MARQUEE TOOLS ═══════════════════════════ -->
-<div class="tools-marquee-section">
-  <div class="tools-label">Tech I work with</div>
-  <div class="tools-marquee">
-    <div class="tools-track">
-      <span class="tool-badge">React</span>
-      <span class="tool-badge">Next.js</span>
-      <span class="tool-badge">TypeScript</span>
-      <span class="tool-badge">Node.js</span>
-      <span class="tool-badge">PostgreSQL</span>
-      <span class="tool-badge">Docker</span>
-      <span class="tool-badge">AWS</span>
-      <span class="tool-badge">Figma</span>
-      <span class="tool-badge">Three.js</span>
-      <span class="tool-badge">Redis</span>
-      <span class="tool-badge">Prisma</span>
-      <span class="tool-badge">GraphQL</span>
-      <span class="tool-badge">React</span>
-      <span class="tool-badge">Next.js</span>
-      <span class="tool-badge">TypeScript</span>
-      <span class="tool-badge">Node.js</span>
-      <span class="tool-badge">PostgreSQL</span>
-      <span class="tool-badge">Docker</span>
-      <span class="tool-badge">AWS</span>
-      <span class="tool-badge">Figma</span>
-      <span class="tool-badge">Three.js</span>
-      <span class="tool-badge">Redis</span>
-      <span class="tool-badge">Prisma</span>
-      <span class="tool-badge">GraphQL</span>
-    </div>
-  </div>
-</div>
-
-<!-- ═══════════════════════════ CONTACT ═══════════════════════════ -->
-<section class="contact section" id="contact">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-tag">06 / Contact</span>
-      <h2 class="section-title">Let's Build<br/><em>Something Great</em></h2>
-    </div>
-    <div class="contact-layout">
-      <div class="contact-info">
-        <p class="contact-intro">Got a project in mind? A problem to solve? Or just want to chat about tech? My inbox is always open — and I actually reply.</p>
-        <div class="contact-details">
-          <div class="contact-item">
-            <div class="contact-icon">
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <path d="M3 5l7 5 7-5M3 5h14v11H3V5z" stroke="#00D4FF" stroke-width="1.5" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div>
-              <span class="c-label">Email</span>
-              <a href="mailto:aryachakabrajawisesa@gmail.com" class="c-value">aryachakabrajawisesa@gmail.com</a>
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-icon">
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <path d="M10 2C7.24 2 5 4.24 5 7c0 4.5 5 11 5 11s5-6.5 5-11c0-2.76-2.24-5-5-5zm0 6.5a1.5 1.5 0 110-3 1.5 1.5 0 010 3z" stroke="#00D4FF" stroke-width="1.5"/>
-              </svg>
-            </div>
-            <div>
-              <span class="c-label">Location</span>
-              <span class="c-value">Sidoarjo, Indonesia</span>
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-icon">
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <circle cx="10" cy="10" r="8" stroke="#00D4FF" stroke-width="1.5"/>
-                <path d="M10 6v4l3 3" stroke="#00D4FF" stroke-width="1.5" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <div>
-              <span class="c-label">Response Time</span>
-              <span class="c-value">Within 24 hours</span>
-            </div>
-          </div>
-        </div>
-        <div class="social-links">
-          <a href="https://github.com/AryaKhaslana" class="social-link" aria-label="GitHub">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.341-3.369-1.341-.454-1.155-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2。652-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.295 2.748-1.026 2.748-1.026.546 1.377.202 2.394.099 2.647.64.668 1.028 1.561 1.028 2.652 0 3.842-2.339 4.687-4.566 4.935.359.309.678.92.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .268.18.58.688.482A10.013 10.013 0 0022 12c0-5.523-4.477-10-10-10z"/></svg>
-          <a href="#" class="social-link" aria-label="Twitter">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg>
-          </a>
-          <a href="#" class="social-link" aria-label="Dribbble">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"/></svg>
-          </a>
-        </div>
-      </div>
-      <div class="contact-form-wrapper">
-        <form class="contact-form" id="contact-form">
-          <div class="form-row">
-            <div class="form-group">
-              <label>Name</label>
-              <input type="text" placeholder="Your Name" required />
-            </div>
-            <div class="form-group">
-              <label>Email</label>
-              <input type="email" placeholder="your@email.com" required />
-            </div>
-          </div>
-          <div class="form-group">
-            <label>Subject</label>
-            <select>
-              <option value="">What's this about?</option>
-              <option value="project">New Project</option>
-              <option value="freelance">Freelance Work</option>
-              <option value="consulting">Consulting</option>
-              <option value="other">Just Saying Hi</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>Message</label>
-            <textarea rows="5" placeholder="Tell me about your project, your goals, your timeline..."></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary btn-full">
-            <span>Send Message</span>
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8l10-5-2 5 2 5-10-5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-          </button>
-        </form>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════ FOOTER ═══════════════════════════ -->
-<footer class="footer">
-  <div class="footer-top">
-    <div class="footer-logo">
-      <span class="logo-bracket">[</span>
-      <span class="logo-text">AC</span>
-      <span class="logo-bracket">]</span>
-    </div>
-    <div class="footer-nav">
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <div class="footer-copy">© 2026 Arya Chaka . All rights reserved.</div>
-  </div>
-  <div class="footer-big-text">PORTFOLIO</div>
-</footer>
-
-<!-- Scripts -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
