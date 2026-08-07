@@ -47,20 +47,90 @@ if (navLinksContainer && hoverBlock) {
 }
 
 // ════════════════════════════════════════
-// PARALLAX HERO TEXT SCROLL
+// SCROLL-TRIGGERED NAVBAR (MUNCULIN NAV)
 // ════════════════════════════════════════
+const navbarElement = document.querySelector('.floating-nav-wrapper');
+
+if (navbarElement) {
+  window.addEventListener('scroll', () => {
+    // Kalau user scroll ngelewatin 50% layar awal, Navbar turun!
+    if (window.scrollY > window.innerHeight * 0.5) {
+      navbarElement.classList.add('nav-visible');
+    } else {
+      navbarElement.classList.remove('nav-visible');
+    }
+  });
+}
+
+// ════════════════════════════════════════
+// X-RAY SPOTLIGHT EFFECT (HERO SECTION)
+// ════════════════════════════════════════
+const xrayCont = document.getElementById('xray-container');
+const imgSpidey = document.getElementById('img-spidey');
+
+if (xrayCont && imgSpidey) {
+  xrayCont.addEventListener('mousemove', (e) => {
+    // Ngitung koordinat mouse relatif terhadap fotonya
+    const rect = xrayCont.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    // Masukin koordinatnya ke CSS
+    imgSpidey.style.setProperty('--x', `${x}px`);
+    imgSpidey.style.setProperty('--y', `${y}px`);
+    // Buka senternya selebar 150px
+    imgSpidey.style.setProperty('--spotlight-size', '200px'); 
+  });
+
+  // Pas mouse keluar dari foto, senternya mengecil sampai hilang (0px)
+  xrayCont.addEventListener('mouseleave', () => {
+    imgSpidey.style.setProperty('--spotlight-size', '0px'); 
+  });
+}
+
+// ════════════════════════════════════════
+// HORIZONTAL SCROLL LOGIC (ABOUT SECTION)
+// ════════════════════════════════════════
+let isHorizontalTicking = false;
+
 window.addEventListener('scroll', () => {
-  const scrollY = window.scrollY;
-  const heroContent = document.querySelector('.hero-content');
-  
-  if (heroContent) {
-    heroContent.style.transform = `translateY(${scrollY * 0.45}px)`;
-    heroContent.style.opacity = 1 - (scrollY / 500); 
+  if (!isHorizontalTicking) {
+    window.requestAnimationFrame(() => {
+      updateHorizontalScroll();
+      isHorizontalTicking = false;
+    });
+    isHorizontalTicking = true;
   }
 });
 
+function updateHorizontalScroll() {
+  const wrapper = document.querySelector('.about-horizontal-wrapper');
+  const track = document.getElementById('horizontal-track');
+  if (!wrapper || !track) return;
+
+  const rect = wrapper.getBoundingClientRect();
+  
+  const scrollDistance = wrapper.offsetHeight - window.innerHeight;
+  let scrollProgress = -rect.top / scrollDistance;
+
+  if (scrollProgress < 0) scrollProgress = 0;
+  if (scrollProgress > 1) scrollProgress = 1;
+
+  const maxScroll = track.scrollWidth - window.innerWidth;
+  
+  if (rect.top <= 0 && rect.bottom >= window.innerHeight) {
+      track.style.transform = `translateX(-${scrollProgress * maxScroll}px)`;
+  } 
+  else if (rect.top > 0) {
+      track.style.transform = `translateX(0px)`;
+  } 
+  else {
+      track.style.transform = `translateX(-${maxScroll}px)`;
+  }
+}
+
 // ════════════════════════════════════════
-// SCROLL REVEAL ANIMATION (CUKUP SEKALI DEKLARASI)
+// SCROLL REVEAL ANIMATION
 // ════════════════════════════════════════
 const revealElements = document.querySelectorAll('.reveal');
 const revealObserver = new IntersectionObserver((entries) => {
@@ -74,20 +144,6 @@ const revealObserver = new IntersectionObserver((entries) => {
 revealElements.forEach(el => revealObserver.observe(el));
 
 // ════════════════════════════════════════
-// MICRO-INTERACTION: RPG LUNCHBOX
-// ════════════════════════════════════════
-const eatBtn = document.getElementById('eat-btn');
-const hpPopup = document.getElementById('hp-popup');
-
-if (eatBtn && hpPopup) {
-  eatBtn.addEventListener('click', () => {
-    hpPopup.classList.remove('float-up');
-    void hpPopup.offsetWidth; 
-    hpPopup.classList.add('float-up');
-  });
-}
-
-// ════════════════════════════════════════
 // DEPLOY MICRO-INTERACTION LOGIC
 // ════════════════════════════════════════
 const deployBtn = document.getElementById('deploy-btn');
@@ -95,21 +151,16 @@ const deployStatus = document.getElementById('deploy-status');
 
 if(deployBtn && deployStatus) {
   deployBtn.addEventListener('click', () => {
-    // Ilangin tombolnya
     deployBtn.style.display = 'none';
-    
-    // Munculin teks loading
     deployStatus.classList.remove('hidden');
-    deployStatus.style.color = '#F59E0B'; // Warna kuning proses
+    deployStatus.style.color = '#F59E0B'; 
     deployStatus.innerHTML = '[...] Executing deployment scripts...';
 
-    // Simulasi proses backend
     setTimeout(() => {
       deployStatus.innerHTML = '[...] Provisioning database instances...';
     }, 800);
 
     setTimeout(() => {
-      // Hijau sukses!
       deployStatus.style.color = '#10B981'; 
       deployStatus.innerHTML = '✅ DEPLOYMENT SUCCESSFUL. System is LIVE.';
     }, 2000);
@@ -148,25 +199,21 @@ function updatePortalZoom() {
     
     portalDoor.style.transform = `scale(${scaleValue})`;
     
-    // Ngilangin lengkungan pas di-zoom biar layarnya ketutup rapat
     const radiusValue = Math.max(0, 40 - (scrollProgress * 80)); 
     portalDoor.style.borderRadius = `${radiusValue}px`;
 
-    // Atur intensitas cahaya neon-nya pakai CSS Variable
     const opacityValue = Math.max(0, 1 - (scrollProgress * 3));
     portalDoor.style.setProperty('--portal-glow', opacityValue);
-    
-    // Garis border luarnya dipudarkan
     portalDoor.style.borderColor = `rgba(167, 224, 211, ${opacityValue})`;
 
   } else {
-    // Reset kalau scroll ke atas portal
     portalDoor.style.transform = `scale(1)`;
     portalDoor.style.borderRadius = `40px`; 
     portalDoor.style.setProperty('--portal-glow', '1');
     portalDoor.style.borderColor = `rgba(167, 224, 211, 1)`;
   }
 }
+
 // ════════════════════════════════════════
 // ANIMASI ANGKA STATISTIK (COUNT UP DARI 0)
 // ════════════════════════════════════════
@@ -212,45 +259,35 @@ if (cursorFollower && followerInner) {
   let followerX = 0;
   let followerY = 0;
 
-  // Lacak posisi kursor murni
   window.addEventListener('mousemove', (e) => {
     mouseX = e.clientX;
     mouseY = e.clientY;
   });
 
-  // Animasi smooth follower (Lerp)
   function animateFollower() {
-    // Rumus lerp biar gambar telat dikit ngikutin kursor (efek melayang/smooth)
     followerX += (mouseX - followerX) * 0.1;
     followerY += (mouseY - followerY) * 0.1;
-
     cursorFollower.style.left = `${followerX}px`;
     cursorFollower.style.top = `${followerY}px`;
-
     requestAnimationFrame(animateFollower);
   }
   animateFollower();
 
-  // Logika Hover per Project
   projectRows.forEach(row => {
     row.addEventListener('mouseenter', (e) => {
       const imgUrl = row.getAttribute('data-image');
       
-      // Cek kalau gambarnya beda, trigger efek glitch transisi
       if (followerInner.style.backgroundImage !== `url("${imgUrl}")`) {
         followerInner.classList.add('glitching');
         
-        // Ganti gambar di tengah-tengah animasi glitch
         setTimeout(() => {
           followerInner.style.backgroundImage = `url("${imgUrl}")`;
         }, 150);
 
-        // Hapus efek glitch
         setTimeout(() => {
           followerInner.classList.remove('glitching');
         }, 400);
       }
-      
       cursorFollower.classList.add('visible');
     });
 
@@ -274,37 +311,28 @@ if (graphNodes.length > 0 && graphPopup) {
   const popDesc = document.getElementById('pop-desc');
   const popTags = document.getElementById('pop-tags');
 
-  // Event pas titik dipencet
   graphNodes.forEach(node => {
     node.addEventListener('click', (e) => {
-      // Matiin warna nyala di semua titik, trus nyalain yg diklik aja
       graphNodes.forEach(n => n.classList.remove('active'));
       node.classList.add('active');
 
-      // Ambil data dari atribut HTML-nya
       popDate.innerText = node.getAttribute('data-date');
       popTitle.innerText = node.getAttribute('data-title');
       popDesc.innerText = node.getAttribute('data-desc');
       
-      // Pecah tag jadi HTML kotak-kotak
       const tags = node.getAttribute('data-tags').split(',');
       popTags.innerHTML = tags.map(tag => `<span class="dark-tag">${tag}</span>`).join('');
 
-      // Munculin Pop-upnya
       graphPopup.classList.add('show');
-      
-      // Stop event biar ga langsung nutup
       e.stopPropagation(); 
     });
   });
 
-  // Tombol X ditekan
   popupCloseBtn.addEventListener('click', () => {
     graphPopup.classList.remove('show');
     graphNodes.forEach(n => n.classList.remove('active'));
   });
 
-  // Kalau klik sembarang tempat di dalam layar dashboard, pop-upnya nutup
   graphContainer.addEventListener('click', (e) => {
     if (!e.target.closest('.graph-node') && !e.target.closest('.graph-popup')) {
       graphPopup.classList.remove('show');
@@ -314,30 +342,7 @@ if (graphNodes.length > 0 && graphPopup) {
 }
 
 // ════════════════════════════════════════
-// TESTIMONIAL AVATAR SPOTLIGHT LOGIC
-// ════════════════════════════════════════
-const testiAvatars = document.querySelectorAll('.testi-avatar');
-const testiContents = document.querySelectorAll('.testi-content');
-
-if (testiAvatars.length > 0) {
-  testiAvatars.forEach(avatar => {
-    avatar.addEventListener('click', () => {
-      // Matiin semua avatar dan konten dulu
-      testiAvatars.forEach(a => a.classList.remove('active'));
-      testiContents.forEach(c => c.classList.remove('active'));
-      
-      // Nyalain avatar yang dipencet
-      avatar.classList.add('active');
-      
-      // Nyalain teks testimoninya
-      const targetId = avatar.getAttribute('data-target');
-      document.getElementById(targetId).classList.add('active');
-    });
-  });
-}
-
-// ════════════════════════════════════════
-// EXIT PORTAL TRIGGER LOGIC (FIXED)
+// EXIT PORTAL TRIGGER LOGIC
 // ════════════════════════════════════════
 window.addEventListener('scroll', () => {
   const portalWrapper = document.querySelector('.exit-portal-wrapper');
@@ -352,7 +357,6 @@ window.addEventListener('scroll', () => {
   if (scrollProgress > 1) scrollProgress = 1;
 
   if (rect.top <= 0) {
-    // Begitu user mulai scroll ke area wrapper, buka portalnya
     if (scrollProgress > 0.25) {
       portalLens.classList.add('opened');
     } else {
@@ -363,7 +367,6 @@ window.addEventListener('scroll', () => {
   }
 });
 
-// Simulasi submit form interaktif
 const contactForm = document.getElementById('contact-form');
 if (contactForm) {
   contactForm.addEventListener('submit', (e) => {
@@ -374,51 +377,71 @@ if (contactForm) {
 }
 
 // ════════════════════════════════════════
-// HORIZONTAL SCROLL LOGIC
+// LENIS SMOOTH SCROLL INIT
 // ════════════════════════════════════════
-let isHorizontalTicking = false;
-
-window.addEventListener('scroll', () => {
-  if (!isHorizontalTicking) {
-    window.requestAnimationFrame(() => {
-      updateHorizontalScroll();
-      isHorizontalTicking = false;
-    });
-    isHorizontalTicking = true;
-  }
+const lenis = new Lenis({
+  duration: 1.2,       // Kecepatan scroll (makin gede makin pelan)
+  easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Gaya rem inersia
+  smooth: true,
+  mouseMultiplier: 1,  // Sensitivitas mouse
 });
 
-function updateHorizontalScroll() {
-  const wrapper = document.querySelector('.about-horizontal-wrapper');
-  const track = document.getElementById('horizontal-track');
-  if (!wrapper || !track) return;
+function raf(time) {
+  lenis.raf(time);
+  requestAnimationFrame(raf);
+}
+requestAnimationFrame(raf);
 
-  const rect = wrapper.getBoundingClientRect();
-  
-  // Total jarak scroll yang tersedia di wrapper ini
-  const scrollDistance = wrapper.offsetHeight - window.innerHeight;
-  
-  // Hitung progress (0 sampe 1)
-  let scrollProgress = -rect.top / scrollDistance;
+// ════════════════════════════════════════
+// STICKY REVEAL GALLERY LOGIC (AUTO-SCROLL & HOVER)
+// ════════════════════════════════════════
+const certRows = document.querySelectorAll('.cert-row-item');
+const certPreview = document.getElementById('cert-preview-img');
 
-  // Kunci biar angkanya ga bablas
-  if (scrollProgress < 0) scrollProgress = 0;
-  if (scrollProgress > 1) scrollProgress = 1;
-
-  // Total jarak geser ke kiri (Lebar seluruh track dikurangi 1 layar)
-  const maxScroll = track.scrollWidth - window.innerWidth;
+if (certRows.length > 0 && certPreview) {
   
-  // Kalau posisi layar lagi di dalam wrapper
-  if (rect.top <= 0 && rect.bottom >= window.innerHeight) {
-      // Geser track ke kiri sehalus sutra
-      track.style.transform = `translateX(-${scrollProgress * maxScroll}px)`;
-  } 
-  // Kalau lagi di atasnya
-  else if (rect.top > 0) {
-      track.style.transform = `translateX(0px)`;
-  } 
-  // Kalau udah lewat ke bawah
-  else {
-      track.style.transform = `translateX(-${maxScroll}px)`;
-  }
+  // Fungsi utama buat ganti foto dan status active
+  const updateCertificate = (row) => {
+    // Matiin semua list yang lagi nyala
+    certRows.forEach(r => r.classList.remove('active'));
+    // Nyalain list yang dituju
+    row.classList.add('active');
+
+    const newImg = row.getAttribute('data-img');
+    const currentImg = certPreview.style.backgroundImage;
+
+    // Kalau fotonya beda, lakuin animasi transisi
+    if (`url("${newImg}")` !== currentImg && `url('${newImg}')` !== currentImg) {
+      certPreview.classList.add('updating');
+      setTimeout(() => {
+        certPreview.style.backgroundImage = `url('${newImg}')`;
+        certPreview.classList.remove('updating');
+      }, 200); 
+    }
+  };
+
+  // 1. TETEP BISA DI-HOVER (Kalau user sengaja nge-klik/geser mouse)
+  certRows.forEach(row => {
+    row.addEventListener('mouseenter', () => updateCertificate(row));
+  });
+
+  // 2. MAGIC SCROLL DETECTOR (Otomatis ganti pas di-scroll)
+  const observerOptions = {
+    root: null,
+    // Sensor aktif pas teks berada di tengah-tengah layar (40% dari atas, 40% dari bawah)
+    rootMargin: "-40% 0px -40% 0px", 
+    threshold: 0
+  };
+
+  const certObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      // Kalau teksnya masuk ke area tengah layar, langsung ganti fotonya!
+      if (entry.isIntersecting) {
+        updateCertificate(entry.target);
+      }
+    });
+  }, observerOptions);
+
+  // Pasang sensor ke semua baris sertifikat
+  certRows.forEach(row => certObserver.observe(row));
 }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,7 +12,9 @@
 </head>
 <body>
 
-  <!-- LOADER SCREEN -->
+  <!-- ========================================== -->
+  <!-- LOADER SCREEN                              -->
+  <!-- ========================================== -->
   <div id="loader">
     <div class="loader-bg"></div>
     <div class="loader-bar-top">
@@ -24,7 +26,9 @@
     </div>
   </div>
 
-  <!-- FLOATING NAVBAR -->
+  <!-- ========================================== -->
+  <!-- FLOATING NAVBAR (Ngumpet di Awal)          -->
+  <!-- ========================================== -->
   <nav class="floating-nav-wrapper">
     <div class="nav-part nav-left">
       <a href="#" class="nav-logo">AC.</a>
@@ -44,49 +48,25 @@
   </nav>
 
   <!-- ========================================== -->
-  <!-- HERO SECTION (Animated Arch & Text)        -->
+  <!-- HERO SECTION (PURE CENTERED IMAGE & X-RAY) -->
   <!-- ========================================== -->
-  <section class="hero-sticky" id="home">
+  <section class="hero-pure-image" id="home">
     
-    <!-- Gunung Mint dengan Partikel Kode -->
-    <div class="arch-bg">
-      <div class="arch-particles">
-        <span class="particle p1">{ }</span>
-        <span class="particle p2">/></span>
-        <span class="particle p3">&&</span>
-        <span class="particle p4">[ ]</span>
-        <span class="particle p5">;;</span>
-      </div>
+    <div class="hero-watermark">ARYA CHAKA</div>
+    <!-- Kontainer Foto Raksasa di Tengah -->
+    <div class="xray-container" id="xray-container">
+      
+      <!-- FOTO BAWAH: Foto Asli Lo (Ganti URL dengan foto lo) -->
+      <div class="img-arya" style="background-image: url('assets/FOTO-ARYA-ASLI.png');"></div>
+      
+      <!-- FOTO ATAS: Foto Alter Ego/Spiderman (Senter X-Ray) -->
+      <div class="img-spidey" id="img-spidey" style="background-image: url('assets/FOTO-SPIDERMAN.png');"></div>
+      
     </div>
-    
-    <div class="hero-content">
-      
-      <!-- Animasi Teks Masking per Kata -->
-      <h1 class="hero-title">
-        <span class="title-mask"><span class="word" style="--delay: 0.1s">Arya</span></span>
-        <span class="title-mask"><span class="word" style="--delay: 0.25s">Chaka<span class="text-mint">.</span></span></span>
-      </h1>
-      
-      <!-- Sub-judul -->
-      <div class="line-mask">
-        <p class="hero-desc slide-up" style="--delay: 0.4s">Backend Developer & Tech Lead</p>
-      </div>
-      
-      <br> <!-- Buat jarak -->
-      
-      <!-- Deskripsi -->
-      <div class="line-mask">
-        <p class="hero-subdesc slide-up" style="--delay: 0.55s">Membangun arsitektur yang scalable dan pengalaman digital yang responsif.</p>
-      </div>
-      <br>
-      <div class="line-mask">
-        <p class="hero-subdesc slide-up" style="--delay: 0.65s">Saat ini terus mengasah keahlian di SMK Telkom Sidoarjo melalui eksekusi proyek nyata.</p>
-      </div>
 
-    </div>
   </section>
 
- <!-- ========================================== -->
+  <!-- ========================================== -->
   <!-- ABOUT SECTION (HORIZONTAL STORY SCROLL)    -->
   <!-- ========================================== -->
   <section class="about-horizontal-wrapper" id="about">
@@ -156,7 +136,7 @@
     </div> <!-- End Sticky -->
   </section>
 
- <!-- ========================================== -->
+  <!-- ========================================== -->
   <!-- ARSENAL SECTION (CLEAN STICKY SPLIT)       -->
   <!-- ========================================== -->
   <section class="arsenal-clean" id="arsenal">
@@ -215,26 +195,29 @@
     </div>
   </section>
 
-  <!-- ZOOM PORTAL -->
+  <!-- ========================================== -->
+  <!-- ZOOM PORTAL TRANSITION                     -->
+  <!-- ========================================== -->
   <div class="portal-wrapper" id="zoom-section">
     <div class="portal-sticky">
       <div class="portal-door" id="portal-door"></div>
     </div>
   </div>
 
-  <!-- DARK WORLD (WORK, STATS, CONTACT) -->
+  <!-- ========================================== -->
+  <!-- DARK WORLD (WORK, STATS, CONTACT)          -->
+  <!-- ========================================== -->
   <div class="dark-world">
     
-  <!-- SECTION WORK -->
+    <!-- SECTION WORK -->
     <section class="work-section" id="projects">
       <div class="section-content reveal">
         <span class="badge-outline dark-badge">03. Selected Works</span>
         <h2 style="color: white; margin-bottom: 60px;">My <span class="text-mint">Projects</span></h2>
         
-        <!-- CONTAINER LIST PROJECT ALA YUTA ABE -->
+        <!-- CONTAINER LIST PROJECT -->
         <div class="project-list-container">
           
-          <!-- Project 1 -->
           <div class="project-row" data-image="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=800&auto=format&fit=crop">
             <div class="proj-num">01</div>
             <div class="proj-details">
@@ -246,7 +229,6 @@
             <div class="proj-year">+26</div>
           </div>
 
-          <!-- Project 2 -->
           <div class="project-row" data-image="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?q=80&w=800&auto=format&fit=crop">
             <div class="proj-num">02</div>
             <div class="proj-details">
@@ -258,7 +240,6 @@
             <div class="proj-year">+26</div>
           </div>
 
-          <!-- Project 3 -->
           <div class="project-row" data-image="https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=800&auto=format&fit=crop">
             <div class="proj-num">03</div>
             <div class="proj-details">
@@ -270,7 +251,6 @@
             <div class="proj-year">+26</div>
           </div>
 
-          <!-- Project 4 -->
           <div class="project-row" data-image="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?q=80&w=800&auto=format&fit=crop">
             <div class="proj-num">04</div>
             <div class="proj-details">
@@ -282,7 +262,6 @@
             <div class="proj-year">+26</div>
           </div>
 
-          <!-- Project 5 -->
           <div class="project-row" data-image="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop">
             <div class="proj-num">05</div>
             <div class="proj-details">
@@ -294,23 +273,21 @@
             <div class="proj-year">+26</div>
           </div>
 
-        </div> <!-- End List Container -->
-
+        </div> 
       </div>
     </section>
 
-    <!-- FOTO NGELAYANG (Disembunyiin di luar flow normal) -->
+    <!-- FOTO NGELAYANG DI WORK SECTION -->
     <div id="cursor-image-follower">
       <div class="follower-img-inner"></div>
     </div>
 
-   <!-- SECTION STATS -->
+    <!-- SECTION STATS -->
     <section class="stats-section">
       <div class="section-content">
         <div class="stats-grid reveal">
           
           <div class="stat-item">
-            <!-- Tambahin class counter & data-target -->
             <h2 class="stat-num"><span class="counter" data-target="10">0</span>+</h2>
             <p class="stat-label">PROJECTS COMPLETED</p>
             <div class="stat-line"></div>
@@ -338,7 +315,7 @@
       </div>
     </section>
 
-   <!-- ========================================== -->
+    <!-- ========================================== -->
     <!-- SECTION TIMELINE: REAL CHART NODE MAP      -->
     <!-- ========================================== -->
     <section class="timeline-section">
@@ -346,10 +323,7 @@
         <span class="badge-outline dark-badge">04. Experience</span>
         <h2 style="color: white; margin-bottom: 50px;">Career <span class="text-mint">Trajectory</span></h2>
         
-        <!-- BUNGKUS LUAR BUAT SUMBU Y & X -->
         <div class="chart-outer-wrapper">
-          
-          <!-- Sumbu Y (Kiri) -->
           <div class="y-axis-labels">
             <span>Mastery</span>
             <span>Advanced</span>
@@ -357,47 +331,39 @@
             <span>Basic</span>
           </div>
 
-          <!-- KOTAK DASHBOARD GRAFIK -->
           <div class="graph-container chart-mode">
             
-            <!-- Garis Grid Latar (Opsional biar vibe Data-nya dapet) -->
             <div class="chart-grid">
               <div class="grid-line"></div>
               <div class="grid-line"></div>
               <div class="grid-line"></div>
             </div>
 
-            <!-- MAGIC SVG: Garis yang naik turun nyambungin titik -->
-            <!-- Note: Di SVG, koordinat Y kebalik (0 itu di atas, 100 di bawah) -->
             <svg class="chart-line-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
               <polyline points="0,90 15,70 40,25 65,55 90,15 100,5" />
             </svg>
             
-            <!-- TITIK 1: WA Bot (Naik dikit: 30%) -->
             <div class="node-wrapper" style="left: 15%; bottom: 30%;">
               <div class="graph-node" data-date="March 2026" data-title="WA Auto-Bot" data-desc="Mengonfigurasi bot respons otomatis WhatsApp secara kustom menggunakan Node.js dan whatsapp-web.js." data-tags="Node.js,Automation"></div>
               <span class="node-label">Mar '26</span>
             </div>
 
-            <!-- TITIK 2: Drive Testing (Melonjak: 75%) -->
             <div class="node-wrapper" style="left: 40%; bottom: 75%;">
               <div class="graph-node" data-date="March 2026" data-title="Telecom Analytics" data-desc="Melakukan evaluasi lapangan drive testing untuk menganalisis dan mengukur sinyal jaringan telekomunikasi (RSRP, RSRQ, SNR)." data-tags="Networking,Analytics"></div>
               <span class="node-label">Mar '26</span>
             </div>
 
-            <!-- TITIK 3: Danish Cake POS (Turun dikit tapi stabil: 45%) -->
             <div class="node-wrapper" style="left: 65%; bottom: 45%;">
               <div class="graph-node" data-date="April 2026" data-title="Danish Cake POS" data-desc="Berkolaborasi membangun sistem Point of Sale untuk bisnis lokal, berfokus pada arsitektur backend, skema database, dan routing Express.js." data-tags="Express.js,Database"></div>
               <span class="node-label">Apr '26</span>
             </div>
             
-            <!-- TITIK 4: Oriena Pastry (Puncak: 85%) -->
             <div class="node-wrapper" style="left: 90%; bottom: 85%;">
               <div class="graph-node" data-date="May 2026" data-title="Oriena Web Entry" data-desc="Mengembangkan platform web responsif untuk brand pastry Oriena dalam rangka kompetisi, dengan implementasi UI/UX interaktif." data-tags="React,Frontend"></div>
               <span class="node-label">May '26</span>
             </div>
 
-            <!-- POP-UP MODAL (Tetep sama) -->
+            <!-- POP-UP MODAL -->
             <div class="graph-popup" id="graph-popup">
               <button class="popup-close" id="popup-close">×</button>
               <div class="popup-date" id="pop-date">Date</div>
@@ -406,140 +372,164 @@
               <div class="proj-tags mt-2" id="pop-tags"></div>
             </div>
 
-          </div> <!-- End Graph Container -->
+          </div> 
+        </div>
+        <div class="x-axis-label">Project Timeline (2026) →</div>
+      </div>
+    </section>
+
+<!-- ========================================== -->
+  <!-- SECTION CERTIFICATIONS (STICKY REVEAL)     -->
+  <!-- ========================================== -->
+  <section class="cert-visual-wrapper" id="certifications">
+    
+    <div class="cert-header reveal">
+      <span class="badge-outline dark-badge">05. Achievements</span>
+      <h2>Licenses & <span class="text-mint">Certifications</span></h2>
+    </div>
+
+    <div class="cert-split-container">
+      
+      <!-- KOLOM KIRI: Daftar List Sertifikat -->
+      <div class="cert-left-list">
+        
+        <!-- Sertifikat 1 (Default Active) -->
+        <!-- Ganti data-img dengan file foto sertif asli lo -->
+        <div class="cert-row-item active" data-img="assets/FICPACT.png">
+          <div class="cert-info">
+            <h3>FICPACT - Web Development</h3>
+            <p>Backend & Web Optimization</p>
+          </div>
+          <span class="cert-year">2026</span>
         </div>
 
-        <!-- Sumbu X (Bawah) -->
-        <div class="x-axis-label">Project Timeline (2026) →</div>
+        <!-- Sertifikat 2 -->
+        <div class="cert-row-item" data-img="assets/SERTIF-TELECOM.jpg">
+          <div class="cert-info">
+            <h3>Telecom Network Analytics</h3>
+            <p>Drive Testing & RSRP Analysis</p>
+          </div>
+          <span class="cert-year">2026</span>
+        </div>
+
+        <!-- Sertifikat 3 -->
+        <div class="cert-row-item" data-img="SERTIF-NODEJS.jpg">
+          <div class="cert-info">
+            <h3>Advanced Node.js & Express</h3>
+            <p>API Architecture Masterclass</p>
+          </div>
+          <span class="cert-year">2025</span>
+        </div>
+
+        <!-- Sertifikat 4 -->
+        <div class="cert-row-item" data-img="SERTIF-LINUX.jpg">
+          <div class="cert-info">
+            <h3>Linux Systems Administration</h3>
+            <p>Server Config & Setup</p>
+          </div>
+          <span class="cert-year">2025</span>
+        </div>
+
+        <div class="cert-row-item" data-img="SERTIF-LINUX.jpg">
+          <div class="cert-info">
+            <h3>Linux Systems Administration</h3>
+            <p>Server Config & Setup</p>
+          </div>
+          <span class="cert-year">2025</span>
+        </div>
+
+        <div class="cert-row-item" data-img="SERTIF-LINUX.jpg">
+          <div class="cert-info">
+            <h3>Linux Systems Administration</h3>
+            <p>Server Config & Setup</p>
+          </div>
+          <span class="cert-year">2025</span>
+        </div>
+
+        <div class="cert-row-item" data-img="SERTIF-LINUX.jpg">
+          <div class="cert-info">
+            <h3>Linux Systems Administration</h3>
+            <p>Server Config & Setup</p>
+          </div>
+          <span class="cert-year">2025</span>
+        </div>
+
+        <div class="cert-row-item" data-img="SERTIF-LINUX.jpg">
+          <div class="cert-info">
+            <h3>Linux Systems Administration</h3>
+            <p>Server Config & Setup</p>
+          </div>
+          <span class="cert-year">2025</span>
+        </div>
+
+      </div>
+
+      <!-- KOLOM KANAN: Bingkai Preview Foto -->
+      <div class="cert-right-preview">
+        <div class="cert-image-frame">
+          <!-- Gambar default awal (Samain url-nya kayak data-img sertifikat ke-1) -->
+          <div class="cert-img-inner" id="cert-preview-img" style="background-image: url('assets/FICPACT.png');"></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+    <!-- ========================================== -->
+    <!-- SECTION EXIT PORTAL (SPLIT-SCREEN CONTACT) -->
+    <!-- ========================================== -->
+    <section class="exit-portal-wrapper" id="contact">
+      <div class="exit-portal-sticky">
+        
+        <div class="exit-portal-lens" id="exit-lens">
+          <div class="exit-main">
+            <div class="exit-content-split">
+
+              <div class="exit-left">
+                <span class="badge-outline dark-badge">07. Closing</span>
+                <h2 class="exit-title">WANT TO <span class="text-mint">COLLAB?</span></h2>
+                <p class="exit-desc">Memiliki ide proyek, membutuhkan solusi sistem backend, atau sekadar ingin berdiskusi soal teknologi? Silakan hubungi saya melalui form atau media sosial di bawah.</p>
+                <div class="exit-socials">
+                  <a href="https://github.com" target="_blank" class="social-link"><span>⚡</span> GitHub</a>
+                  <a href="https://instagram.com" target="_blank" class="social-link"><span>📸</span> Instagram</a>
+                  <a href="mailto:aryachakabrajawisesa@gmail.com" class="social-link"><span>✉️</span> Email</a>
+                </div>
+              </div>
+
+              <div class="exit-right">
+                <form class="exit-form" id="contact-form">
+                  <div class="form-group">
+                    <input type="text" placeholder="Nama Anda" required>
+                  </div>
+                  <div class="form-group">
+                    <input type="email" placeholder="Email Anda" required>
+                  </div>
+                  <div class="form-group">
+                    <textarea placeholder="Pesan Anda..." rows="4" required></textarea>
+                  </div>
+                  <button type="submit" class="glow-btn">Kirim Pesan 🚀</button>
+                </form>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="exit-footer">
+            <span class="exit-footer-text">© 2026 Arya Chaka. Dibangun dari nol, ditenagai oleh baris kode dan kopi.</span>
+            <div class="exit-footer-links">
+              <a href="#home">Home</a>
+              <a href="#about">About</a>
+              <a href="#projects">Work</a>
+            </div>
+          </div>
+        </div>
 
       </div>
     </section>
 
-  <!-- ========================================== -->
-  <!-- SECTION CO-OP MODE (FULLSCREEN ACCORDION)  -->
-  <!-- ========================================== -->
-  <section class="coop-full-bleed" id="coop">
-    
-    <div class="coop-accordion-container">
-      
-      <!-- Pilar 1 -->
-      <div class="acc-slice">
-        <!-- Tampilan pas diem -->
-        <div class="acc-idle">
-          <h2>F</h2>
-          <span class="acc-role">Frontend Mage</span>
-        </div>
-        <!-- Tampilan pas di-hover (lebar) -->
-        <div class="acc-active">
-          <p>"Arya adalah pilar backend yang selalu bisa diandalkan. Saat logika API menjadi rumit, ia mengeksekusinya dengan Prisma secara akurat, dan semua terintegrasi dengan sempurna."</p>
-          <h4>Fatih</h4>
-        </div>
-      </div>
-
-      <!-- Pilar 2 -->
-      <div class="acc-slice">
-        <div class="acc-idle">
-          <h2>N</h2>
-          <span class="acc-role">Logic Sniper</span>
-        </div>
-        <div class="acc-active">
-          <p>"Membutuhkan optimasi database secara cepat dan presisi sebelum tenggat waktu? Arya adalah ahlinya. Logika routing yang ia bangun sangat efisien."</p>
-          <h4>Nawfal</h4>
-        </div>
-      </div>
-
-      <!-- Pilar 3 -->
-      <div class="acc-slice">
-        <div class="acc-idle">
-          <h2>Na</h2>
-          <span class="acc-role">UI/UX Healer</span>
-        </div>
-        <div class="acc-active">
-          <p>"Bekerja bersama Arya membuat alur kerja integrasi UI menjadi sangat lancar. Ia sangat memahami kebutuhan spesifikasi di sisi frontend."</p>
-          <h4>Narayana</h4>
-        </div>
-      </div>
-
-      <!-- Pilar 4 -->
-      <div class="acc-slice">
-        <div class="acc-idle">
-          <h2>R</h2>
-          <span class="acc-role">Data Tank</span>
-        </div>
-        <div class="acc-active">
-          <p>"Meskipun menangani pemrosesan data berskala besar, arsitektur backend-nya tetap beroperasi secara stabil. Ia sangat andal dalam manajemen resource server."</p>
-          <h4>Richie</h4>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ========================================== -->
-  <!-- SECTION EXIT PORTAL (SPLIT-SCREEN CONTACT) -->
-  <!-- ========================================== -->
-  <section class="exit-portal-wrapper" id="contact">
-    <div class="exit-portal-sticky">
-      
-      <div class="exit-portal-lens" id="exit-lens">
-        <div class="exit-main">
-          <div class="exit-content-split">
-
-            <!-- KOLOM KIRI: Teks & Socials -->
-            <div class="exit-left">
-              <span class="badge-outline dark-badge">07. Closing</span>
-              <h2 class="exit-title">WANT TO <span class="text-mint">COLLAB?</span></h2>
-              <p class="exit-desc">Memiliki ide proyek, membutuhkan solusi sistem backend, atau sekadar ingin berdiskusi soal teknologi? Silakan hubungi saya melalui form atau media sosial di bawah.</p>
-
-              <!-- Social Links -->
-              <div class="exit-socials">
-                <a href="https://github.com" target="_blank" class="social-link">
-                  <span>⚡</span> GitHub
-                </a>
-                <a href="https://instagram.com" target="_blank" class="social-link">
-                  <span>📸</span> Instagram
-                </a>
-                <a href="mailto:aryachakabrajawisesa@gmail.com" class="social-link">
-                  <span>✉️</span> Email
-                </a>
-              </div>
-            </div>
-
-            <!-- KOLOM KANAN: Form Kontak -->
-            <div class="exit-right">
-              <form class="exit-form" id="contact-form">
-                <div class="form-group">
-                  <input type="text" placeholder="Nama Anda" required>
-                </div>
-                <div class="form-group">
-                  <input type="email" placeholder="Email Anda" required>
-                </div>
-                <div class="form-group">
-                  <textarea placeholder="Pesan Anda..." rows="4" required></textarea>
-                </div>
-                <button type="submit" class="glow-btn">Kirim Pesan 🚀</button>
-              </form>
-            </div>
-
-          </div>
-        </div>
-
-        <!-- FOOTER -->
-        <div class="exit-footer">
-          <span class="exit-footer-text">© 2026 Arya Chaka. Dibangun dari nol, ditenagai oleh baris kode dan kopi.</span>
-          <div class="exit-footer-links">
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#projects">Work</a>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
   </div> <!-- End Dark World -->
 
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.33/dist/lenis.min.js"></script>
   <!-- JS Link -->
   <script src="script.js"></script>
 </body>
