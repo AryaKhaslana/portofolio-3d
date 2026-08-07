@@ -88,53 +88,33 @@ if (eatBtn && hpPopup) {
 }
 
 // ════════════════════════════════════════
-// SKILL TABS & PROGRESS BAR LOGIC
+// DEPLOY MICRO-INTERACTION LOGIC
 // ════════════════════════════════════════
-const skillTabs = document.querySelectorAll('.skill-tab');
-const skillContents = document.querySelectorAll('.skill-content');
+const deployBtn = document.getElementById('deploy-btn');
+const deployStatus = document.getElementById('deploy-status');
 
-// Fungsi buat nge-trigger animasi bar
-function animateProgressBars(containerId) {
-  const container = document.getElementById(containerId);
-  const bars = container.querySelectorAll('.skill-bar-fill');
-  
-  bars.forEach(bar => {
-    bar.style.width = '0%'; // Reset ke 0 dulu
-    // Kasih delay dikit biar keliatan narik dari kiri ke kanan
+if(deployBtn && deployStatus) {
+  deployBtn.addEventListener('click', () => {
+    // Ilangin tombolnya
+    deployBtn.style.display = 'none';
+    
+    // Munculin teks loading
+    deployStatus.classList.remove('hidden');
+    deployStatus.style.color = '#F59E0B'; // Warna kuning proses
+    deployStatus.innerHTML = '[...] Executing deployment scripts...';
+
+    // Simulasi proses backend
     setTimeout(() => {
-      bar.style.width = bar.getAttribute('data-width');
-    }, 50);
+      deployStatus.innerHTML = '[...] Provisioning database instances...';
+    }, 800);
+
+    setTimeout(() => {
+      // Hijau sukses!
+      deployStatus.style.color = '#10B981'; 
+      deployStatus.innerHTML = '✅ DEPLOYMENT SUCCESSFUL. System is LIVE.';
+    }, 2000);
   });
 }
-
-// Pas tab diklik
-skillTabs.forEach(tab => {
-  tab.addEventListener('click', () => {
-    skillTabs.forEach(t => t.classList.remove('active'));
-    skillContents.forEach(c => c.classList.remove('active'));
-    
-    tab.classList.add('active');
-    const targetId = tab.getAttribute('data-target');
-    document.getElementById(targetId).classList.add('active');
-    
-    // Panggil animasinya pas tab kebuka
-    animateProgressBars(targetId);
-  });
-});
-
-// Trigger animasi untuk tab Frontend saat pertama kali di-scroll ke area Arsenal
-const arsenalObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      animateProgressBars('tab-frontend'); // Jalankan tab pertama
-      arsenalObserver.unobserve(entry.target); // Cukup sekali
-    }
-  });
-}, { threshold: 0.3 });
-
-const arsenalSection = document.getElementById('arsenal');
-if(arsenalSection) arsenalObserver.observe(arsenalSection);
-
 
 // ════════════════════════════════════════
 // ZOOM PORTAL (EFEK SHADER/TUNNEL)
@@ -356,3 +336,89 @@ if (testiAvatars.length > 0) {
   });
 }
 
+// ════════════════════════════════════════
+// EXIT PORTAL TRIGGER LOGIC (FIXED)
+// ════════════════════════════════════════
+window.addEventListener('scroll', () => {
+  const portalWrapper = document.querySelector('.exit-portal-wrapper');
+  const portalLens = document.getElementById('exit-lens');
+  if (!portalWrapper || !portalLens) return;
+
+  const rect = portalWrapper.getBoundingClientRect();
+  const totalScroll = portalWrapper.offsetHeight - window.innerHeight;
+  let scrollProgress = -rect.top / totalScroll;
+
+  if (scrollProgress < 0) scrollProgress = 0;
+  if (scrollProgress > 1) scrollProgress = 1;
+
+  if (rect.top <= 0) {
+    // Begitu user mulai scroll ke area wrapper, buka portalnya
+    if (scrollProgress > 0.25) {
+      portalLens.classList.add('opened');
+    } else {
+      portalLens.classList.remove('opened');
+    }
+  } else {
+    portalLens.classList.remove('opened');
+  }
+});
+
+// Simulasi submit form interaktif
+const contactForm = document.getElementById('contact-form');
+if (contactForm) {
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert('Pesan berhasil dikirim, broskie! 🚀');
+    contactForm.reset();
+  });
+}
+
+// ════════════════════════════════════════
+// HORIZONTAL SCROLL LOGIC
+// ════════════════════════════════════════
+let isHorizontalTicking = false;
+
+window.addEventListener('scroll', () => {
+  if (!isHorizontalTicking) {
+    window.requestAnimationFrame(() => {
+      updateHorizontalScroll();
+      isHorizontalTicking = false;
+    });
+    isHorizontalTicking = true;
+  }
+});
+
+function updateHorizontalScroll() {
+  const wrapper = document.querySelector('.about-horizontal-wrapper');
+  const track = document.getElementById('horizontal-track');
+  if (!wrapper || !track) return;
+
+  const rect = wrapper.getBoundingClientRect();
+  
+  // Total jarak scroll yang tersedia di wrapper ini
+  const scrollDistance = wrapper.offsetHeight - window.innerHeight;
+  
+  // Hitung progress (0 sampe 1)
+  let scrollProgress = -rect.top / scrollDistance;
+
+  // Kunci biar angkanya ga bablas
+  if (scrollProgress < 0) scrollProgress = 0;
+  if (scrollProgress > 1) scrollProgress = 1;
+
+  // Total jarak geser ke kiri (Lebar seluruh track dikurangi 1 layar)
+  const maxScroll = track.scrollWidth - window.innerWidth;
+  
+  // Kalau posisi layar lagi di dalam wrapper
+  if (rect.top <= 0 && rect.bottom >= window.innerHeight) {
+      // Geser track ke kiri sehalus sutra
+      track.style.transform = `translateX(-${scrollProgress * maxScroll}px)`;
+  } 
+  // Kalau lagi di atasnya
+  else if (rect.top > 0) {
+      track.style.transform = `translateX(0px)`;
+  } 
+  // Kalau udah lewat ke bawah
+  else {
+      track.style.transform = `translateX(-${maxScroll}px)`;
+  }
+}

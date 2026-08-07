@@ -43,141 +43,175 @@
     </div>
   </nav>
 
-  <!-- HERO SECTION (Gunung Mint) -->
+  <!-- ========================================== -->
+  <!-- HERO SECTION (Animated Arch & Text)        -->
+  <!-- ========================================== -->
   <section class="hero-sticky" id="home">
-    <div class="arch-bg"></div>
+    
+    <!-- Gunung Mint dengan Partikel Kode -->
+    <div class="arch-bg">
+      <div class="arch-particles">
+        <span class="particle p1">{ }</span>
+        <span class="particle p2">/></span>
+        <span class="particle p3">&&</span>
+        <span class="particle p4">[ ]</span>
+        <span class="particle p5">;;</span>
+      </div>
+    </div>
+    
     <div class="hero-content">
-      <h1 class="hero-title">Arya Chaka.</h1>
-      <p class="hero-desc">Backend Developer & Tech Lead</p>
-      <p class="hero-subdesc">Crafting scalable architectures and seamless digital experiences. Currently honing my skills at SMK Telkom Sidoarjo through real-world projects and competitive programming.</p>
+      
+      <!-- Animasi Teks Masking per Kata -->
+      <h1 class="hero-title">
+        <span class="title-mask"><span class="word" style="--delay: 0.1s">Arya</span></span>
+        <span class="title-mask"><span class="word" style="--delay: 0.25s">Chaka<span class="text-mint">.</span></span></span>
+      </h1>
+      
+      <!-- Sub-judul -->
+      <div class="line-mask">
+        <p class="hero-desc slide-up" style="--delay: 0.4s">Backend Developer & Tech Lead</p>
+      </div>
+      
+      <br> <!-- Buat jarak -->
+      
+      <!-- Deskripsi -->
+      <div class="line-mask">
+        <p class="hero-subdesc slide-up" style="--delay: 0.55s">Membangun arsitektur yang scalable dan pengalaman digital yang responsif.</p>
+      </div>
+      <br>
+      <div class="line-mask">
+        <p class="hero-subdesc slide-up" style="--delay: 0.65s">Saat ini terus mengasah keahlian di SMK Telkom Sidoarjo melalui eksekusi proyek nyata.</p>
+      </div>
+
     </div>
   </section>
 
-  <!-- ABOUT SECTION (BENTO GRID) -->
-  <section class="next-section" id="about">
-    <div class="section-content">
-      <div class="about-header reveal">
+ <!-- ========================================== -->
+  <!-- ABOUT SECTION (HORIZONTAL STORY SCROLL)    -->
+  <!-- ========================================== -->
+  <section class="about-horizontal-wrapper" id="about">
+    <div class="about-sticky-container">
+      
+      <!-- Header yang diam/lengket -->
+      <div class="about-header-fixed">
         <span class="badge-outline">01. About Me</span>
         <h2>Behind the <span class="text-mint">Code</span></h2>
       </div>
 
-      <div class="bento-grid">
-        <div class="bento-box bio-box reveal" style="transition-delay: 0.1s;">
-          <div class="bio-content">
-            <h3>Who am I?</h3>
-            <p>I architect robust backends and lead tech initiatives. I specialize in building scalable APIs, optimizing database schemas, and turning complex logic into seamless digital experiences.</p>
-          </div>
-          <div class="bio-image-placeholder">
-            <span>ARYA.JPG</span>
-          </div>
-        </div>
-
-        <div class="bento-box rpg-box reveal" style="transition-delay: 0.2s;">
-          <span class="box-label">QUICK BREAK</span>
-          <h3>Daily Fuel</h3>
-          <p>Coding takes energy. Time for a homemade lunch break.</p>
-          <div class="lunch-action">
-            <button id="eat-btn" class="eat-btn">🍱 Eat Lunch</button>
-            <span id="hp-popup" class="hp-popup">+50 HP Restored!</span>
+      <!-- Rel yang bakal digeser ke kiri sama JS -->
+      <div class="horizontal-track" id="horizontal-track">
+        
+        <!-- PANEL 1: Bio -->
+        <div class="h-panel">
+          <div class="h-panel-content bio-panel">
+            <div class="bio-text">
+              <h3>The Architect</h3>
+              <p>Saya merancang sistem backend yang tangguh dan memimpin inisiatif teknologi. Spesialisasi saya mencakup pengembangan API yang scalable, optimasi skema database, dan mengubah logika kompleks menjadi ekosistem digital yang berjalan optimal.</p>
+            </div>
+            <div class="bio-image-large"><span>ARYA.JPG</span></div>
           </div>
         </div>
 
-        <div class="bento-box setup-box reveal" style="transition-delay: 0.3s;">
-          <span class="box-label">WORKSPACE</span>
-          <ul class="setup-list">
-            <li><span>🐧</span> Linux Mint Desktop</li>
-            <li><span>🎧</span> IEMs + EasyEffects EQ</li>
-            <li><span>⚔️</span> VSCode & Postman</li>
-          </ul>
-        </div>
-
-        <div class="bento-box tech-box reveal" style="transition-delay: 0.4s;">
-          <span class="box-label">TECH ARSENAL</span>
-          <div class="tech-pills">
-            <span class="pill">Node.js</span>
-            <span class="pill">Express.js</span>
-            <span class="pill">TypeScript</span>
-            <span class="pill">Prisma ORM</span>
-            <span class="pill">React Native</span>
-            <span class="pill">Next.js</span>
-            <span class="pill">Tailwind CSS</span>
+        <!-- PANEL 2: Workspace (Full Terminal Layout) -->
+        <div class="h-panel">
+          <div class="terminal-mockup-full">
+            <div class="term-header">
+              <div class="term-dots">
+                <span class="term-dot red"></span>
+                <span class="term-dot yellow"></span>
+                <span class="term-dot green"></span>
+              </div>
+              <div class="term-title">bash - arya@linux-mint</div>
+            </div>
+            <div class="term-body">
+              <p><span class="term-prompt">arya@linux-mint:~$</span> cat environment.config</p>
+              <p class="term-out">> MEMUAT DATA WORKSPACE...</p>
+              <p class="term-out">> OS: Linux Mint (Dual Boot)</p>
+              <p class="term-out">> Audio: IEMs + EasyEffects EQ (Tuned)</p>
+              <p class="term-out">> IDE: VSCode, Postman</p>
+              <br>
+              <p><span class="term-prompt">arya@linux-mint:~$</span> ./check_role.sh</p>
+              <p class="term-out">> Modul backend berstatus aktif. Sistem siap beroperasi.</p>
+              <p><span class="term-prompt">arya@linux-mint:~$</span> <span class="cursor-blink"></span></p>
+            </div>
           </div>
         </div>
-      </div> 
-    </div>
+
+        <!-- PANEL 3: Production Deploy (Micro-interaction) -->
+        <div class="h-panel">
+          <div class="h-panel-content deploy-panel">
+            <span class="box-label">PRODUCTION</span>
+            <h3>Push to Live</h3>
+            <p>Siklus pengembangan telah selesai. Skema database telah dioptimasi. Arsitektur sistem siap untuk di-deploy ke server cloud.</p>
+            <div class="deploy-action">
+              <button id="deploy-btn" class="deploy-btn">🚀 INISIALISASI DEPLOY</button>
+              <div id="deploy-status" class="deploy-status hidden">
+                <!-- Status diisi lewat JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div> <!-- End Track -->
+    </div> <!-- End Sticky -->
   </section>
 
-<!-- ARSENAL SECTION (SKILL BARS) -->
-  <section class="arsenal-section" id="arsenal">
-    <div class="section-content">
-      <div class="about-header reveal">
+ <!-- ========================================== -->
+  <!-- ARSENAL SECTION (CLEAN STICKY SPLIT)       -->
+  <!-- ========================================== -->
+  <section class="arsenal-clean" id="arsenal">
+    <div class="arsenal-split">
+      
+      <!-- Kiri: Sticky Header -->
+      <div class="arsenal-sticky reveal">
         <span class="badge-outline">02. Skills</span>
-        <h2>My Arsenal of <span class="text-mint">Weapons</span></h2>
+        <h2 class="dark-text-title">System<br><span class="text-mint">Architecture</span></h2>
+        <p class="dark-text-desc">Saya berfokus dalam membangun fondasi sistem yang kokoh, bersih, dan terstruktur. Ini adalah teknologi utama yang saya gunakan di tingkat produksi.</p>
       </div>
 
-      <div class="skills-container reveal">
+      <!-- Kanan: Scrolling List -->
+      <div class="arsenal-list reveal">
         
-        <!-- TABS BUTTON -->
-        <div class="skills-tabs">
-          <button class="skill-tab active" data-target="tab-frontend">Frontend</button>
-          <button class="skill-tab" data-target="tab-backend">Backend</button>
-          <button class="skill-tab" data-target="tab-tools">Tools & Deploy</button>
-        </div>
-
-       <!-- ISI TAB: FRONTEND -->
-        <div class="skill-content active" id="tab-frontend">
-          <div class="skill-item">
-            <div class="skill-info"><span>React / Next.js</span><span>95%</span></div>
-            <!-- Ubah style="width..." jadi data-width="..." -->
-            <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="95%"></div></div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-info"><span>TypeScript</span><span>90%</span></div>
-            <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="90%"></div></div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-info"><span>HTML / CSS / JS</span><span>88%</span></div>
-            <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="88%"></div></div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-info"><span>Tailwind CSS</span><span>85%</span></div>
-            <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="85%"></div></div>
+        <div class="stack-item">
+          <h3>Client / Frontend</h3>
+          <div class="stack-tags">
+            <span class="tag-dark">Next.js</span>
+            <span class="tag-dark">React Native</span>
+            <span class="tag-dark">Tailwind CSS</span>
+            <span class="tag-dark">TypeScript</span>
           </div>
         </div>
 
-        <!-- ISI TAB: BACKEND -->
-        <div class="skill-content" id="tab-backend">
-          <div class="skill-item">
-            <div class="skill-info"><span>Node.js / Express</span><span>90%</span></div>
-            <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="90%"></div></div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-info"><span>Prisma ORM</span><span>85%</span></div>
-            <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="85%"></div></div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-info"><span>Laravel / PHP</span><span>80%</span></div>
-            <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="80%"></div></div>
+        <div class="stack-item">
+          <h3>API Gateway / Backend</h3>
+          <div class="stack-tags">
+            <span class="tag-dark">Node.js</span>
+            <span class="tag-dark">Express.js</span>
+            <span class="tag-dark">Laravel</span>
+            <span class="tag-dark">PHP</span>
           </div>
         </div>
 
-        <!-- ISI TAB: TOOLS -->
-        <div class="skill-content" id="tab-tools">
-          <div class="skill-item">
-            <div class="skill-info"><span>Linux Mint / Terminal</span><span>95%</span></div>
-            <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="95%"></div></div>
+        <div class="stack-item">
+          <h3>Database & ORM</h3>
+          <div class="stack-tags">
+            <span class="tag-dark">Prisma ORM</span>
+            <span class="tag-dark">PostgreSQL</span>
+            <span class="tag-dark">MySQL</span>
           </div>
-          <div class="skill-item">
-            <div class="skill-info"><span>Git & GitHub</span><span>90%</span></div>
-            <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="90%"></div></div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-info"><span>Postman & Docker</span><span>82%</span></div>
-            <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="82%"></div></div>
+        </div>
+
+        <div class="stack-item">
+          <h3>Infrastructure</h3>
+          <div class="stack-tags">
+            <span class="tag-dark">Linux Mint</span>
+            <span class="tag-dark">Docker</span>
+            <span class="tag-dark">Git</span>
           </div>
         </div>
 
       </div>
+
     </div>
   </section>
 
@@ -341,25 +375,25 @@
             
             <!-- TITIK 1: WA Bot (Naik dikit: 30%) -->
             <div class="node-wrapper" style="left: 15%; bottom: 30%;">
-              <div class="graph-node" data-date="March 2026" data-title="WA Auto-Bot" data-desc="Configured a custom automated WhatsApp web response bot using Node.js and whatsapp-web.js to send interactive games and text prompts." data-tags="Node.js,Automation"></div>
+              <div class="graph-node" data-date="March 2026" data-title="WA Auto-Bot" data-desc="Mengonfigurasi bot respons otomatis WhatsApp secara kustom menggunakan Node.js dan whatsapp-web.js." data-tags="Node.js,Automation"></div>
               <span class="node-label">Mar '26</span>
             </div>
 
             <!-- TITIK 2: Drive Testing (Melonjak: 75%) -->
             <div class="node-wrapper" style="left: 40%; bottom: 75%;">
-              <div class="graph-node" data-date="March 2026" data-title="Telecom Analytics" data-desc="Performed formal telecom network drive testing field evaluations to measure operator signals (RSRP, RSRQ, SNR) using G-NetTrack Lite." data-tags="Networking,Analytics"></div>
+              <div class="graph-node" data-date="March 2026" data-title="Telecom Analytics" data-desc="Melakukan evaluasi lapangan drive testing untuk menganalisis dan mengukur sinyal jaringan telekomunikasi (RSRP, RSRQ, SNR)." data-tags="Networking,Analytics"></div>
               <span class="node-label">Mar '26</span>
             </div>
 
             <!-- TITIK 3: Danish Cake POS (Turun dikit tapi stabil: 45%) -->
             <div class="node-wrapper" style="left: 65%; bottom: 45%;">
-              <div class="graph-node" data-date="April 2026" data-title="Danish Cake POS" data-desc="Collaborated to develop a mobile Point of Sale application system for a local bakery, outlining backend architectures, schemas, and Express.js routing." data-tags="Express.js,Database"></div>
+              <div class="graph-node" data-date="April 2026" data-title="Danish Cake POS" data-desc="Berkolaborasi membangun sistem Point of Sale untuk bisnis lokal, berfokus pada arsitektur backend, skema database, dan routing Express.js." data-tags="Express.js,Database"></div>
               <span class="node-label">Apr '26</span>
             </div>
             
             <!-- TITIK 4: Oriena Pastry (Puncak: 85%) -->
             <div class="node-wrapper" style="left: 90%; bottom: 85%;">
-              <div class="graph-node" data-date="May 2026" data-title="Oriena Web Entry" data-desc="Engineered a multi-page web platform entry for the Oriena pastry brand in a development competition, implementing interactive bento-box customizations." data-tags="React,Frontend"></div>
+              <div class="graph-node" data-date="May 2026" data-title="Oriena Web Entry" data-desc="Mengembangkan platform web responsif untuk brand pastry Oriena dalam rangka kompetisi, dengan implementasi UI/UX interaktif." data-tags="React,Frontend"></div>
               <span class="node-label">May '26</span>
             </div>
 
@@ -381,107 +415,132 @@
       </div>
     </section>
 
-    <!-- ========================================== -->
-    <!-- SECTION CO-OP MODE (TESTIMONIALS)          -->
-    <!-- ========================================== -->
-    <section class="coop-section">
-      <div class="section-content reveal" style="text-align: center;">
-        <span class="badge-outline dark-badge">05. The Squad</span>
-        <h2 style="color: white; margin-bottom: 40px;">Co-op <span class="text-mint">Testimonials</span></h2>
-        
-        <!-- AVATAR NAVIGATOR (4 Orang Tengah) -->
-        <div class="testimonial-avatars">
-          <div class="testi-avatar active" data-target="testi-1">F</div>
-          <div class="testi-avatar" data-target="testi-2">N</div>
-          <div class="testi-avatar" data-target="testi-3">Na</div>
-          <div class="testi-avatar" data-target="testi-4">R</div>
+  <!-- ========================================== -->
+  <!-- SECTION CO-OP MODE (FULLSCREEN ACCORDION)  -->
+  <!-- ========================================== -->
+  <section class="coop-full-bleed" id="coop">
+    
+    <div class="coop-accordion-container">
+      
+      <!-- Pilar 1 -->
+      <div class="acc-slice">
+        <!-- Tampilan pas diem -->
+        <div class="acc-idle">
+          <h2>F</h2>
+          <span class="acc-role">Frontend Mage</span>
         </div>
-
-        <!-- TESTIMONIAL CONTENT BOX -->
-        <div class="testimonial-box">
-          
-          <!-- Testi 1: Fatih -->
-          <div class="testi-content active" id="testi-1">
-            <p class="testi-quote">"Arya is the backend backbone we always rely on. When the API logic gets crazy, he just sits down, types some Prisma magic, and it works flawlessly."</p>
-            <h4 class="testi-name">Fatih</h4>
-            <p class="testi-role">Frontend Mage</p>
-            <div class="testi-socials">
-              <a href="#">GitHub</a> • <a href="#">LinkedIn</a>
-            </div>
-          </div>
-          
-          <!-- Testi 2: Nawfal -->
-          <div class="testi-content" id="testi-2">
-            <p class="testi-quote">"Need a database optimized in 10 minutes before a competition deadline? Arya is your guy. His logic routing is sharp as a sniper."</p>
-            <h4 class="testi-name">Nawfal</h4>
-            <p class="testi-role">Logic Sniper</p>
-            <div class="testi-socials">
-              <a href="#">GitHub</a> • <a href="#">Instagram</a>
-            </div>
-          </div>
-
-          <!-- Testi 3: Narayana -->
-          <div class="testi-content" id="testi-3">
-            <p class="testi-quote">"Working with Arya makes UI integration a breeze. He understands what the frontend needs and builds APIs that are actually a joy to consume."</p>
-            <h4 class="testi-name">Narayana</h4>
-            <p class="testi-role">UI/UX Healer</p>
-            <div class="testi-socials">
-              <a href="#">Dribbble</a> • <a href="#">LinkedIn</a>
-            </div>
-          </div>
-
-          <!-- Testi 4: Richie -->
-          <div class="testi-content" id="testi-4">
-            <p class="testi-quote">"We throw massive data at him, and his backend architecture doesn't even flinch. Absolute tank in managing server resources."</p>
-            <h4 class="testi-name">Richie</h4>
-            <p class="testi-role">Data Tank</p>
-            <div class="testi-socials">
-              <a href="#">GitHub</a> • <a href="#">Twitter</a>
-            </div>
-          </div>
-
-        </div> <!-- End Box -->
-      </div>
-    </section>
-    <!-- ========================================== -->
-    <!-- SECTION THE LAB (R&D / GEEKY STUFF)        -->
-    <!-- ========================================== -->
-    <section class="lab-section">
-      <div class="section-content reveal">
-        <span class="badge-outline dark-badge">06. The Lab</span>
-        <h2 style="color: white; margin-bottom: 40px;">R&D <span class="text-mint">Terminal</span></h2>
-        
-        <div class="terminal-window">
-          <div class="terminal-header">
-            <span class="term-dot close"></span>
-            <span class="term-dot minimize"></span>
-            <span class="term-dot expand"></span>
-            <span class="term-title">arya@linux-mint: ~/experiments</span>
-          </div>
-          <div class="terminal-body">
-            <p><span class="term-prompt">arya@linux-mint:~$</span> ./run_wa_bot.sh</p>
-            <p class="term-output">> Initializing whatsapp-web.js...</p>
-            <p class="term-output">> Ready! Automated response bot is active.</p>
-            <br>
-            <p><span class="term-prompt">arya@linux-mint:~$</span> cat audio_tuning.config</p>
-            <p class="term-output">> Loading EasyEffects Equalization Profile...</p>
-            <p class="term-output">> Target: IEMs frequency optimized. Bass: Punchy. Mids: Clear.</p>
-            <span class="term-cursor"></span>
-          </div>
+        <!-- Tampilan pas di-hover (lebar) -->
+        <div class="acc-active">
+          <p>"Arya adalah pilar backend yang selalu bisa diandalkan. Saat logika API menjadi rumit, ia mengeksekusinya dengan Prisma secara akurat, dan semua terintegrasi dengan sempurna."</p>
+          <h4>Fatih</h4>
         </div>
       </div>
-    </section>
 
-    <section class="contact-section" id="contact">
-      <div class="section-content reveal" style="text-align: center; padding: 100px 0;">
-        <h2 style="color: white; font-family: var(--font-display); font-size: 4rem;">Let's Talk.</h2>
-        <p style="color: #94A3B8; font-size: 1.2rem; margin-bottom: 30px;">Siap ngerjain project gila bareng? Inbox gue selalu terbuka.</p>
-        <a href="mailto:aryachakabrajawisesa@gmail.com" class="contact-btn">Send an Email</a>
+      <!-- Pilar 2 -->
+      <div class="acc-slice">
+        <div class="acc-idle">
+          <h2>N</h2>
+          <span class="acc-role">Logic Sniper</span>
+        </div>
+        <div class="acc-active">
+          <p>"Membutuhkan optimasi database secara cepat dan presisi sebelum tenggat waktu? Arya adalah ahlinya. Logika routing yang ia bangun sangat efisien."</p>
+          <h4>Nawfal</h4>
+        </div>
       </div>
-    </section>
 
-  </div>
+      <!-- Pilar 3 -->
+      <div class="acc-slice">
+        <div class="acc-idle">
+          <h2>Na</h2>
+          <span class="acc-role">UI/UX Healer</span>
+        </div>
+        <div class="acc-active">
+          <p>"Bekerja bersama Arya membuat alur kerja integrasi UI menjadi sangat lancar. Ia sangat memahami kebutuhan spesifikasi di sisi frontend."</p>
+          <h4>Narayana</h4>
+        </div>
+      </div>
 
+      <!-- Pilar 4 -->
+      <div class="acc-slice">
+        <div class="acc-idle">
+          <h2>R</h2>
+          <span class="acc-role">Data Tank</span>
+        </div>
+        <div class="acc-active">
+          <p>"Meskipun menangani pemrosesan data berskala besar, arsitektur backend-nya tetap beroperasi secara stabil. Ia sangat andal dalam manajemen resource server."</p>
+          <h4>Richie</h4>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================== -->
+  <!-- SECTION EXIT PORTAL (SPLIT-SCREEN CONTACT) -->
+  <!-- ========================================== -->
+  <section class="exit-portal-wrapper" id="contact">
+    <div class="exit-portal-sticky">
+      
+      <div class="exit-portal-lens" id="exit-lens">
+        <div class="exit-main">
+          <div class="exit-content-split">
+
+            <!-- KOLOM KIRI: Teks & Socials -->
+            <div class="exit-left">
+              <span class="badge-outline dark-badge">07. Closing</span>
+              <h2 class="exit-title">WANT TO <span class="text-mint">COLLAB?</span></h2>
+              <p class="exit-desc">Memiliki ide proyek, membutuhkan solusi sistem backend, atau sekadar ingin berdiskusi soal teknologi? Silakan hubungi saya melalui form atau media sosial di bawah.</p>
+
+              <!-- Social Links -->
+              <div class="exit-socials">
+                <a href="https://github.com" target="_blank" class="social-link">
+                  <span>⚡</span> GitHub
+                </a>
+                <a href="https://instagram.com" target="_blank" class="social-link">
+                  <span>📸</span> Instagram
+                </a>
+                <a href="mailto:aryachakabrajawisesa@gmail.com" class="social-link">
+                  <span>✉️</span> Email
+                </a>
+              </div>
+            </div>
+
+            <!-- KOLOM KANAN: Form Kontak -->
+            <div class="exit-right">
+              <form class="exit-form" id="contact-form">
+                <div class="form-group">
+                  <input type="text" placeholder="Nama Anda" required>
+                </div>
+                <div class="form-group">
+                  <input type="email" placeholder="Email Anda" required>
+                </div>
+                <div class="form-group">
+                  <textarea placeholder="Pesan Anda..." rows="4" required></textarea>
+                </div>
+                <button type="submit" class="glow-btn">Kirim Pesan 🚀</button>
+              </form>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="exit-footer">
+          <span class="exit-footer-text">© 2026 Arya Chaka. Dibangun dari nol, ditenagai oleh baris kode dan kopi.</span>
+          <div class="exit-footer-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#projects">Work</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  </div> <!-- End Dark World -->
+
+  <!-- JS Link -->
   <script src="script.js"></script>
 </body>
 </html>
