@@ -445,3 +445,24 @@ if (certRows.length > 0 && certPreview) {
   // Pasang sensor ke semua baris sertifikat
   certRows.forEach(row => certObserver.observe(row));
 }
+
+// ════════════════════════════════════════
+// HIDE FLOATING IMAGE PAS KENA TOMBOL PROJEK
+// ════════════════════════════════════════
+const projectButtons = document.querySelectorAll('.proj-btn');
+
+if (projectButtons.length > 0) {
+  projectButtons.forEach(btn => {
+    // Pas kursor nyentuh tombol, cari follower-nya dan tambahin class ngilang
+    btn.addEventListener('mouseenter', () => {
+      const followerElement = document.getElementById('cursor-image-follower');
+      if (followerElement) followerElement.classList.add('hide-follower');
+    });
+    
+    // Pas kursor keluar dari tombol, lepas class ngilangnya
+    btn.addEventListener('mouseleave', () => {
+      const followerElement = document.getElementById('cursor-image-follower');
+      if (followerElement) followerElement.classList.remove('hide-follower');
+    });
+  });
+}
