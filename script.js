@@ -1,564 +1,468 @@
-/* ═══════════════════════════════════════════════════
-   PORTFOLIO — main.js
-   Three.js Hero, Animations, Interactions
-   ═══════════════════════════════════════════════════ */
-
-'use strict';
-
-// ═══════════ LOADER ═══════════
-(function initLoader() {
+// ════════════════════════════════════════
+// INIT & LOADER
+// ════════════════════════════════════════
+document.addEventListener("DOMContentLoaded", () => {
   const loader = document.getElementById('loader');
   const progress = document.getElementById('loader-progress');
-  const text = document.getElementById('loader-text');
-  const messages = ['Initializing...', 'Loading assets...', 'Preparing 3D...', 'Almost ready...', 'Welcome ✦'];
   let val = 0;
-  let msgIndex = 0;
+
+  document.body.style.overflow = 'hidden';
 
   const interval = setInterval(() => {
-    val += Math.random() * 22 + 8;
-    if (val > 100) val = 100;
-    progress.style.width = val + '%';
-    const mi = Math.floor((val / 100) * (messages.length - 1));
-    if (mi !== msgIndex) {
-      msgIndex = mi;
-      text.textContent = messages[msgIndex];
-    }
-    if (val >= 100) {
+    val += Math.random() * 15 + 5;
+    if (val >= 100) val = 100;
+    if (progress) progress.style.width = val + '%';
+    
+    if (val === 100) {
       clearInterval(interval);
-      text.textContent = messages[messages.length - 1];
       setTimeout(() => {
-        loader.classList.add('hidden');
-        document.body.style.overflow = 'auto';
-        initRevealAnimations();
-        triggerSkillBars();
-      }, 400);
+        if (loader) loader.classList.add('hidden');
+        document.body.style.overflow = 'auto'; 
+        document.body.classList.add('loaded');
+      }, 600);
     }
-  }, 80);
-  document.body.style.overflow = 'hidden';
-})();
+  }, 100); 
+});
 
-// ═══════════ CUSTOM CURSOR ═══════════
-(function initCursor() {
-  const cursor = document.getElementById('cursor');
-  const follower = document.getElementById('cursor-follower');
-  let fx = 0, fy = 0, mx = 0, my = 0;
+// ════════════════════════════════════════
+// NAV HOVER SLIDE EFFECT
+// ════════════════════════════════════════
+const navLinksContainer = document.getElementById('nav-links');
+const hoverBlock = document.getElementById('nav-hover-block');
 
-  document.addEventListener('mousemove', e => {
-    mx = e.clientX; my = e.clientY;
-    cursor.style.left = mx + 'px';
-    cursor.style.top  = my + 'px';
+if (navLinksContainer && hoverBlock) {
+  const navItems = navLinksContainer.querySelectorAll('li a');
+  navItems.forEach(item => {
+    item.addEventListener('mouseenter', (e) => {
+      const { offsetLeft, offsetWidth } = e.target;
+      hoverBlock.style.transform = `translateX(${offsetLeft}px)`;
+      hoverBlock.style.width = `${offsetWidth}px`;
+      hoverBlock.style.opacity = '1'; 
+    });
   });
 
-  function animFollower() {
-    fx += (mx - fx) * 0.12;
-    fy += (my - fy) * 0.12;
-    follower.style.left = fx + 'px';
-    follower.style.top  = fy + 'px';
-    requestAnimationFrame(animFollower);
-  }
-  animFollower();
-
-  document.querySelectorAll('a, button, .tilt-card, .service-card, .blog-card, .trait, .edu-card, .process-step .step-content').forEach(el => {
-    el.addEventListener('mouseenter', () => { cursor.classList.add('hover'); follower.classList.add('hover'); });
-    el.addEventListener('mouseleave', () => { cursor.classList.remove('hover'); follower.classList.remove('hover'); });
+  navLinksContainer.addEventListener('mouseleave', () => {
+    hoverBlock.style.opacity = '0'; 
   });
-})();
+}
 
-// ═══════════ NAVBAR SCROLL ═══════════
-(function initNavbar() {
-  const nav = document.getElementById('navbar');
+// ════════════════════════════════════════
+// SCROLL-TRIGGERED NAVBAR (MUNCULIN NAV)
+// ════════════════════════════════════════
+const navbarElement = document.querySelector('.floating-nav-wrapper');
+
+if (navbarElement) {
   window.addEventListener('scroll', () => {
-    nav.classList.toggle('scrolled', window.scrollY > 60);
-  }, { passive: true });
-})();
+    // Kalau user scroll ngelewatin 50% layar awal, Navbar turun!
+    if (window.scrollY > window.innerHeight * 0.5) {
+      navbarElement.classList.add('nav-visible');
+    } else {
+      navbarElement.classList.remove('nav-visible');
+    }
+  });
+}
 
-// ═══════════ THREE.JS HERO PARTICLES ═══════════
-(function initHeroCanvas() {
-  if (typeof THREE === 'undefined') return;
+// ════════════════════════════════════════
+// X-RAY SPOTLIGHT EFFECT (HERO SECTION)
+// ════════════════════════════════════════
+const xrayCont = document.getElementById('xray-container');
+const imgSpidey = document.getElementById('img-spidey');
 
-  const canvas = document.getElementById('hero-canvas');
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.setClearColor(0x000000, 0);
+if (xrayCont && imgSpidey) {
+  xrayCont.addEventListener('mousemove', (e) => {
+    // Ngitung koordinat mouse relatif terhadap fotonya
+    const rect = xrayCont.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
 
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-  camera.position.z = 3;
+    // Masukin koordinatnya ke CSS
+    imgSpidey.style.setProperty('--x', `${x}px`);
+    imgSpidey.style.setProperty('--y', `${y}px`);
+    // Buka senternya selebar 150px
+    imgSpidey.style.setProperty('--spotlight-size', '200px'); 
+  });
 
-  // Particles
-  const particleCount = 3000;
-  const geo = new THREE.BufferGeometry();
-  const positions = new Float32Array(particleCount * 3);
-  const colors    = new Float32Array(particleCount * 3);
-  const sizes     = new Float32Array(particleCount);
+  // Pas mouse keluar dari foto, senternya mengecil sampai hilang (0px)
+  xrayCont.addEventListener('mouseleave', () => {
+    imgSpidey.style.setProperty('--spotlight-size', '0px'); 
+  });
+}
 
-  const colA = new THREE.Color('#00D4FF');
-  const colB = new THREE.Color('#7B2FFF');
-  const colC = new THREE.Color('#FFB800');
+// ════════════════════════════════════════
+// HORIZONTAL SCROLL LOGIC (ABOUT SECTION)
+// ════════════════════════════════════════
+let isHorizontalTicking = false;
 
-  for (let i = 0; i < particleCount; i++) {
-    const i3 = i * 3;
-    positions[i3]     = (Math.random() - 0.5) * 20;
-    positions[i3 + 1] = (Math.random() - 0.5) * 20;
-    positions[i3 + 2] = (Math.random() - 0.5) * 10;
-
-    const r = Math.random();
-    let col = r < 0.6 ? colA : r < 0.85 ? colB : colC;
-    colors[i3]     = col.r;
-    colors[i3 + 1] = col.g;
-    colors[i3 + 2] = col.b;
-
-    sizes[i] = Math.random() * 0.03 + 0.005;
+window.addEventListener('scroll', () => {
+  if (!isHorizontalTicking) {
+    window.requestAnimationFrame(() => {
+      updateHorizontalScroll();
+      isHorizontalTicking = false;
+    });
+    isHorizontalTicking = true;
   }
+});
 
-  geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-  geo.setAttribute('color',    new THREE.BufferAttribute(colors, 3));
-  geo.setAttribute('size',     new THREE.BufferAttribute(sizes, 1));
+function updateHorizontalScroll() {
+  const wrapper = document.querySelector('.about-horizontal-wrapper');
+  const track = document.getElementById('horizontal-track');
+  if (!wrapper || !track) return;
 
-  const mat = new THREE.PointsMaterial({
-    size: 0.025, vertexColors: true, transparent: true,
-    opacity: 0.7, sizeAttenuation: true,
-    blending: THREE.AdditiveBlending, depthWrite: false,
+  const rect = wrapper.getBoundingClientRect();
+  
+  const scrollDistance = wrapper.offsetHeight - window.innerHeight;
+  let scrollProgress = -rect.top / scrollDistance;
+
+  if (scrollProgress < 0) scrollProgress = 0;
+  if (scrollProgress > 1) scrollProgress = 1;
+
+  const maxScroll = track.scrollWidth - window.innerWidth;
+  
+  if (rect.top <= 0 && rect.bottom >= window.innerHeight) {
+      track.style.transform = `translateX(-${scrollProgress * maxScroll}px)`;
+  } 
+  else if (rect.top > 0) {
+      track.style.transform = `translateX(0px)`;
+  } 
+  else {
+      track.style.transform = `translateX(-${maxScroll}px)`;
+  }
+}
+
+// ════════════════════════════════════════
+// SCROLL REVEAL ANIMATION
+// ════════════════════════════════════════
+const revealElements = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('active');
+    }
+  });
+}, { threshold: 0.15, rootMargin: "0px 0px -50px 0px" });
+
+revealElements.forEach(el => revealObserver.observe(el));
+
+// ════════════════════════════════════════
+// DEPLOY MICRO-INTERACTION LOGIC
+// ════════════════════════════════════════
+const deployBtn = document.getElementById('deploy-btn');
+const deployStatus = document.getElementById('deploy-status');
+
+if(deployBtn && deployStatus) {
+  deployBtn.addEventListener('click', () => {
+    deployBtn.style.display = 'none';
+    deployStatus.classList.remove('hidden');
+    deployStatus.style.color = '#F59E0B'; 
+    deployStatus.innerHTML = '[...] Executing deployment scripts...';
+
+    setTimeout(() => {
+      deployStatus.innerHTML = '[...] Provisioning database instances...';
+    }, 800);
+
+    setTimeout(() => {
+      deployStatus.style.color = '#10B981'; 
+      deployStatus.innerHTML = '✅ DEPLOYMENT SUCCESSFUL. System is LIVE.';
+    }, 2000);
+  });
+}
+
+// ════════════════════════════════════════
+// ZOOM PORTAL (EFEK SHADER/TUNNEL)
+// ════════════════════════════════════════
+let isTicking = false;
+
+window.addEventListener('scroll', () => {
+  if (!isTicking) {
+    window.requestAnimationFrame(() => {
+      updatePortalZoom();
+      isTicking = false;
+    });
+    isTicking = true;
+  }
+});
+
+function updatePortalZoom() {
+  const portalWrapper = document.getElementById('zoom-section');
+  const portalDoor = document.getElementById('portal-door');
+  if (!portalWrapper || !portalDoor) return;
+
+  const rect = portalWrapper.getBoundingClientRect();
+  let scrollProgress = -rect.top / (rect.height - window.innerHeight);
+
+  if (scrollProgress < 0) scrollProgress = 0;
+  if (scrollProgress > 1) scrollProgress = 1;
+
+  if (rect.top <= 0) {
+    const easeProgress = Math.pow(scrollProgress, 3);
+    const scaleValue = 1 + (easeProgress * 150); 
+    
+    portalDoor.style.transform = `scale(${scaleValue})`;
+    
+    const radiusValue = Math.max(0, 40 - (scrollProgress * 80)); 
+    portalDoor.style.borderRadius = `${radiusValue}px`;
+
+    const opacityValue = Math.max(0, 1 - (scrollProgress * 3));
+    portalDoor.style.setProperty('--portal-glow', opacityValue);
+    portalDoor.style.borderColor = `rgba(167, 224, 211, ${opacityValue})`;
+
+  } else {
+    portalDoor.style.transform = `scale(1)`;
+    portalDoor.style.borderRadius = `40px`; 
+    portalDoor.style.setProperty('--portal-glow', '1');
+    portalDoor.style.borderColor = `rgba(167, 224, 211, 1)`;
+  }
+}
+
+// ════════════════════════════════════════
+// ANIMASI ANGKA STATISTIK (COUNT UP DARI 0)
+// ════════════════════════════════════════
+const counters = document.querySelectorAll('.counter');
+
+const statsObserver = new IntersectionObserver((entries, observer) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const counter = entry.target;
+      const target = +counter.getAttribute('data-target');
+      const duration = 2000; 
+      const increment = target / (duration / 16); 
+
+      let current = 0;
+      const updateCounter = () => {
+        current += increment;
+        if (current < target) {
+          counter.innerText = Math.ceil(current);
+          requestAnimationFrame(updateCounter);
+        } else {
+          counter.innerText = target; 
+        }
+      };
+      
+      updateCounter();
+      observer.unobserve(counter); 
+    }
+  });
+}, { threshold: 0.5 }); 
+
+counters.forEach(counter => statsObserver.observe(counter));
+
+// ════════════════════════════════════════
+// PROJECT HOVER IMAGE (CURSOR FOLLOWER)
+// ════════════════════════════════════════
+const cursorFollower = document.getElementById('cursor-image-follower');
+const followerInner = cursorFollower ? cursorFollower.querySelector('.follower-img-inner') : null;
+const projectRows = document.querySelectorAll('.project-row');
+
+if (cursorFollower && followerInner) {
+  let mouseX = 0;
+  let mouseY = 0;
+  let followerX = 0;
+  let followerY = 0;
+
+  window.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
   });
 
-  const particles = new THREE.Points(geo, mat);
-  scene.add(particles);
+  function animateFollower() {
+    followerX += (mouseX - followerX) * 0.1;
+    followerY += (mouseY - followerY) * 0.1;
+    cursorFollower.style.left = `${followerX}px`;
+    cursorFollower.style.top = `${followerY}px`;
+    requestAnimationFrame(animateFollower);
+  }
+  animateFollower();
 
-  // Floating wireframe objects
-  const geometries = [
-    new THREE.OctahedronGeometry(0.4, 0),
-    new THREE.IcosahedronGeometry(0.3, 0),
-    new THREE.TorusGeometry(0.35, 0.08, 8, 16),
-  ];
+  projectRows.forEach(row => {
+    row.addEventListener('mouseenter', (e) => {
+      const imgUrl = row.getAttribute('data-image');
+      
+      if (followerInner.style.backgroundImage !== `url("${imgUrl}")`) {
+        followerInner.classList.add('glitching');
+        
+        setTimeout(() => {
+          followerInner.style.backgroundImage = `url("${imgUrl}")`;
+        }, 150);
 
-  const wireMat = new THREE.MeshBasicMaterial({
-    color: 0x00D4FF, wireframe: true, transparent: true, opacity: 0.15,
-  });
-
-  const floaters = geometries.map((g, i) => {
-    const mesh = new THREE.Mesh(g, wireMat.clone());
-    const angle = (i / geometries.length) * Math.PI * 2;
-    mesh.position.set(
-      Math.cos(angle) * 2.5,
-      Math.sin(angle) * 1.2 - 0.5,
-      -1
-    );
-    scene.add(mesh);
-    return mesh;
-  });
-
-  // Grid plane
-  const gridGeo = new THREE.PlaneGeometry(20, 20, 20, 20);
-  const gridMat = new THREE.MeshBasicMaterial({
-    color: 0x00D4FF, wireframe: true, transparent: true, opacity: 0.04,
-  });
-  const grid = new THREE.Mesh(gridGeo, gridMat);
-  grid.rotation.x = -Math.PI / 4;
-  grid.position.y = -3;
-  grid.position.z = -2;
-  scene.add(grid);
-
-  // Mouse interaction
-  let mouseX = 0, mouseY = 0;
-  document.addEventListener('mousemove', e => {
-    mouseX = (e.clientX / window.innerWidth  - 0.5) * 2;
-    mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
-  });
-
-  let t = 0;
-  function animate() {
-    requestAnimationFrame(animate);
-    t += 0.005;
-
-    particles.rotation.y = t * 0.05 + mouseX * 0.1;
-    particles.rotation.x = mouseY * 0.05;
-
-    floaters.forEach((f, i) => {
-      f.rotation.x += 0.007 + i * 0.002;
-      f.rotation.y += 0.009 + i * 0.003;
-      f.position.y += Math.sin(t + i * 2) * 0.002;
-      f.material.opacity = 0.1 + Math.sin(t + i) * 0.05;
+        setTimeout(() => {
+          followerInner.classList.remove('glitching');
+        }, 400);
+      }
+      cursorFollower.classList.add('visible');
     });
 
-    camera.position.x += (mouseX * 0.3 - camera.position.x) * 0.05;
-    camera.position.y += (-mouseY * 0.2 - camera.position.y) * 0.05;
-    camera.lookAt(scene.position);
+    row.addEventListener('mouseleave', () => {
+      cursorFollower.classList.remove('visible');
+    });
+  });
+}
 
-    renderer.render(scene, camera);
+// ════════════════════════════════════════
+// INTERACTIVE NODE MAP LOGIC
+// ════════════════════════════════════════
+const graphNodes = document.querySelectorAll('.graph-node');
+const graphPopup = document.getElementById('graph-popup');
+const popupCloseBtn = document.getElementById('popup-close');
+const graphContainer = document.querySelector('.graph-container');
+
+if (graphNodes.length > 0 && graphPopup) {
+  const popDate = document.getElementById('pop-date');
+  const popTitle = document.getElementById('pop-title');
+  const popDesc = document.getElementById('pop-desc');
+  const popTags = document.getElementById('pop-tags');
+
+  graphNodes.forEach(node => {
+    node.addEventListener('click', (e) => {
+      graphNodes.forEach(n => n.classList.remove('active'));
+      node.classList.add('active');
+
+      popDate.innerText = node.getAttribute('data-date');
+      popTitle.innerText = node.getAttribute('data-title');
+      popDesc.innerText = node.getAttribute('data-desc');
+      
+      const tags = node.getAttribute('data-tags').split(',');
+      popTags.innerHTML = tags.map(tag => `<span class="dark-tag">${tag}</span>`).join('');
+
+      graphPopup.classList.add('show');
+      e.stopPropagation(); 
+    });
+  });
+
+  popupCloseBtn.addEventListener('click', () => {
+    graphPopup.classList.remove('show');
+    graphNodes.forEach(n => n.classList.remove('active'));
+  });
+
+  graphContainer.addEventListener('click', (e) => {
+    if (!e.target.closest('.graph-node') && !e.target.closest('.graph-popup')) {
+      graphPopup.classList.remove('show');
+      graphNodes.forEach(n => n.classList.remove('active'));
+    }
+  });
+}
+
+// ════════════════════════════════════════
+// EXIT PORTAL TRIGGER LOGIC
+// ════════════════════════════════════════
+window.addEventListener('scroll', () => {
+  const portalWrapper = document.querySelector('.exit-portal-wrapper');
+  const portalLens = document.getElementById('exit-lens');
+  if (!portalWrapper || !portalLens) return;
+
+  const rect = portalWrapper.getBoundingClientRect();
+  const totalScroll = portalWrapper.offsetHeight - window.innerHeight;
+  let scrollProgress = -rect.top / totalScroll;
+
+  if (scrollProgress < 0) scrollProgress = 0;
+  if (scrollProgress > 1) scrollProgress = 1;
+
+  if (rect.top <= 0) {
+    if (scrollProgress > 0.25) {
+      portalLens.classList.add('opened');
+    } else {
+      portalLens.classList.remove('opened');
+    }
+  } else {
+    portalLens.classList.remove('opened');
   }
-  animate();
+});
 
-  window.addEventListener('resize', () => {
-    camera.aspect = window.innerWidth / window.innerHeight;
-    camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth, window.innerHeight);
+const contactForm = document.getElementById('contact-form');
+if (contactForm) {
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert('Pesan berhasil dikirim, broskie! 🚀');
+    contactForm.reset();
   });
-})();
+}
 
-// ═══════════ HERO 3D CARD TILT ═══════════
-(function initHeroCardTilt() {
-  const card = document.getElementById('hero-3d-card');
-  if (!card) return;
-  const parent = card.parentElement;
+// ════════════════════════════════════════
+// LENIS SMOOTH SCROLL INIT
+// ════════════════════════════════════════
+const lenis = new Lenis({
+  duration: 1.2,       // Kecepatan scroll (makin gede makin pelan)
+  easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Gaya rem inersia
+  smooth: true,
+  mouseMultiplier: 1,  // Sensitivitas mouse
+});
 
-  parent.addEventListener('mousemove', e => {
-    const rect = parent.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width  - 0.5;
-    const y = (e.clientY - rect.top)  / rect.height - 0.5;
-    card.style.transform = `rotateY(${x * 25}deg) rotateX(${-y * 15}deg)`;
+function raf(time) {
+  lenis.raf(time);
+  requestAnimationFrame(raf);
+}
+requestAnimationFrame(raf);
+
+// ════════════════════════════════════════
+// STICKY REVEAL GALLERY LOGIC (AUTO-SCROLL & HOVER)
+// ════════════════════════════════════════
+const certRows = document.querySelectorAll('.cert-row-item');
+const certPreview = document.getElementById('cert-preview-img');
+
+if (certRows.length > 0 && certPreview) {
+  
+  // Fungsi utama buat ganti foto dan status active
+  const updateCertificate = (row) => {
+    // Matiin semua list yang lagi nyala
+    certRows.forEach(r => r.classList.remove('active'));
+    // Nyalain list yang dituju
+    row.classList.add('active');
+
+    const newImg = row.getAttribute('data-img');
+    const currentImg = certPreview.style.backgroundImage;
+
+    // Kalau fotonya beda, lakuin animasi transisi
+    if (`url("${newImg}")` !== currentImg && `url('${newImg}')` !== currentImg) {
+      certPreview.classList.add('updating');
+      setTimeout(() => {
+        certPreview.style.backgroundImage = `url('${newImg}')`;
+        certPreview.classList.remove('updating');
+      }, 200); 
+    }
+  };
+
+  // 1. TETEP BISA DI-HOVER (Kalau user sengaja nge-klik/geser mouse)
+  certRows.forEach(row => {
+    row.addEventListener('mouseenter', () => updateCertificate(row));
   });
 
-  parent.addEventListener('mouseleave', () => {
-    card.style.transform = 'rotateY(0deg) rotateX(0deg)';
-    card.style.transition = 'transform 0.6s ease';
-  });
-  parent.addEventListener('mouseenter', () => {
-    card.style.transition = 'transform 0.1s ease';
-  });
-})();
+  // 2. MAGIC SCROLL DETECTOR (Otomatis ganti pas di-scroll)
+  const observerOptions = {
+    root: null,
+    // Sensor aktif pas teks berada di tengah-tengah layar (40% dari atas, 40% dari bawah)
+    rootMargin: "-40% 0px -40% 0px", 
+    threshold: 0
+  };
 
-// ═══════════ SCROLL REVEAL ═══════════
-function initRevealAnimations() {
-  const observerOptions = { threshold: 0.12, rootMargin: '0px 0px -60px 0px' };
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry, i) => {
+  const certObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      // Kalau teksnya masuk ke area tengah layar, langsung ganti fotonya!
       if (entry.isIntersecting) {
-        const el = entry.target;
-        const delay = el.dataset.delay || 0;
-        setTimeout(() => {
-          el.classList.add('visible');
-        }, delay);
-        observer.unobserve(el);
+        updateCertificate(entry.target);
       }
     });
   }, observerOptions);
 
-  // Add reveal classes to elements
-  const revealSelectors = [
-    '.section-header',
-    '.about-visual',
-    '.about-content',
-    '.trait',
-    '.service-card',
-    '.project-card',
-    '.blog-card',
-    '.edu-card',
-    '.stat-item',
-    '.testimonial-card',
-    '.exp-card',
-    '.process-step',
-    '.contact-info',
-    '.contact-form-wrapper',
-  ];
-
-  revealSelectors.forEach(selector => {
-    document.querySelectorAll(selector).forEach((el, i) => {
-      if (!el.classList.contains('reveal') && !el.classList.contains('reveal-left')) {
-        el.classList.add('reveal');
-        el.dataset.delay = (i % 4) * 80;
-      }
-      observer.observe(el);
-    });
-  });
-
-  // Exp cards
-  document.querySelectorAll('.exp-card').forEach((card, i) => {
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          setTimeout(() => card.classList.add('visible'), i * 120);
-          io.unobserve(card);
-        }
-      });
-    }, observerOptions);
-    io.observe(card);
-  });
+  // Pasang sensor ke semua baris sertifikat
+  certRows.forEach(row => certObserver.observe(row));
 }
 
-// ═══════════ SKILL BARS ANIMATION ═══════════
-function triggerSkillBars() {
-  const skillObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.querySelectorAll('.skill-fill').forEach(fill => {
-          const level = fill.style.getPropertyValue('--level');
-          fill.style.width = level;
-        });
-        skillObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.3 });
+// ════════════════════════════════════════
+// HIDE FLOATING IMAGE PAS KENA TOMBOL PROJEK
+// ════════════════════════════════════════
+const projectButtons = document.querySelectorAll('.proj-btn');
 
-  document.querySelectorAll('.skills-panel').forEach(panel => skillObserver.observe(panel));
+if (projectButtons.length > 0) {
+  projectButtons.forEach(btn => {
+    // Pas kursor nyentuh tombol, cari follower-nya dan tambahin class ngilang
+    btn.addEventListener('mouseenter', () => {
+      const followerElement = document.getElementById('cursor-image-follower');
+      if (followerElement) followerElement.classList.add('hide-follower');
+    });
+    
+    // Pas kursor keluar dari tombol, lepas class ngilangnya
+    btn.addEventListener('mouseleave', () => {
+      const followerElement = document.getElementById('cursor-image-follower');
+      if (followerElement) followerElement.classList.remove('hide-follower');
+    });
+  });
 }
-
-// ═══════════ SKILL TABS ═══════════
-(function initSkillTabs() {
-  const tabs   = document.querySelectorAll('.skill-tab');
-  const panels = document.querySelectorAll('.skills-panel');
-
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      tabs.forEach(t => t.classList.remove('active'));
-      panels.forEach(p => { p.classList.remove('active'); });
-      tab.classList.add('active');
-      const panel = document.getElementById('tab-' + tab.dataset.tab);
-      if (panel) {
-        panel.classList.add('active');
-        // Re-trigger bars
-        panel.querySelectorAll('.skill-fill').forEach(fill => {
-          fill.style.width = '0%';
-          setTimeout(() => { fill.style.width = fill.style.getPropertyValue('--level'); }, 50);
-        });
-      }
-    });
-  });
-})();
-
-// ═══════════ PROJECT FILTER ═══════════
-(function initProjectFilter() {
-  const buttons = document.querySelectorAll('.filter-btn');
-  const cards   = document.querySelectorAll('.project-card');
-
-  buttons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      buttons.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const filter = btn.dataset.filter;
-
-      cards.forEach((card, i) => {
-        const match = filter === 'all' || card.dataset.category === filter;
-        if (match) {
-          card.classList.remove('hidden');
-          card.style.animationDelay = (i % 3 * 60) + 'ms';
-          card.style.animation = 'none';
-          card.offsetHeight;
-          card.style.animation = 'fadeInUp 0.4s both';
-        } else {
-          card.classList.add('hidden');
-        }
-      });
-    });
-  });
-})();
-
-// ═══════════ 3D TILT CARDS ═══════════
-(function initTiltCards() {
-  document.querySelectorAll('.tilt-card').forEach(card => {
-    card.addEventListener('mousemove', e => {
-      const rect  = card.getBoundingClientRect();
-      const cx    = rect.left + rect.width  / 2;
-      const cy    = rect.top  + rect.height / 2;
-      const dx    = (e.clientX - cx) / (rect.width  / 2);
-      const dy    = (e.clientY - cy) / (rect.height / 2);
-      card.style.transform = `perspective(800px) rotateX(${-dy * 6}deg) rotateY(${dx * 6}deg) scale(1.02)`;
-    });
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg) scale(1)';
-      card.style.transition = 'transform 0.5s ease';
-    });
-    card.addEventListener('mouseenter', () => {
-      card.style.transition = 'transform 0.1s ease';
-    });
-  });
-})();
-
-// ═══════════ STATS COUNTER ═══════════
-(function initCounters() {
-  const counters = document.querySelectorAll('.count-up');
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      const el    = entry.target;
-      const stat  = el.closest('.stat-item');
-      const end   = parseInt(stat.dataset.count);
-      const dur   = 1800;
-      const step  = dur / 60;
-      let current = 0;
-      const inc   = end / 60;
-      const timer = setInterval(() => {
-        current += inc;
-        if (current >= end) { current = end; clearInterval(timer); }
-        el.textContent = Math.floor(current);
-      }, step);
-      observer.unobserve(el);
-    });
-  }, { threshold: 0.4 });
-  counters.forEach(c => observer.observe(c));
-})();
-
-// ═══════════ TESTIMONIALS SLIDER ═══════════
-(function initTestimonials() {
-  const track  = document.getElementById('testimonials-track');
-  const dots   = document.querySelectorAll('.testi-dot');
-  const prevBtn = document.getElementById('testi-prev');
-  const nextBtn = document.getElementById('testi-next');
-  if (!track) return;
-
-  const cards  = track.querySelectorAll('.testimonial-card');
-  let current  = 0;
-  let autoPlay;
-
-  function getPerSlide() {
-    return window.innerWidth <= 768 ? 1 : 2;
-  }
-  function totalSlides() {
-    return Math.ceil(cards.length / getPerSlide());
-  }
-
-  function goTo(idx) {
-    const per = getPerSlide();
-    current = ((idx % totalSlides()) + totalSlides()) % totalSlides();
-    const cardW = cards[0].offsetWidth;
-    const gap   = 24;
-    track.style.transform = `translateX(-${current * per * (cardW + gap)}px)`;
-    dots.forEach((d, i) => d.classList.toggle('active', i === current));
-  }
-
-  prevBtn && prevBtn.addEventListener('click', () => { goTo(current - 1); resetAuto(); });
-  nextBtn && nextBtn.addEventListener('click', () => { goTo(current + 1); resetAuto(); });
-  dots.forEach((d, i) => d.addEventListener('click', () => { goTo(i); resetAuto(); }));
-
-  function startAuto() { autoPlay = setInterval(() => goTo(current + 1), 4000); }
-  function resetAuto() { clearInterval(autoPlay); startAuto(); }
-  startAuto();
-})();
-
-// ═══════════ HAMBURGER MENU ═══════════
-(function initHamburger() {
-  const btn   = document.getElementById('hamburger');
-  const links = document.querySelector('.nav-links');
-  if (!btn) return;
-  btn.addEventListener('click', () => {
-    const isOpen = links.style.display === 'flex';
-    if (isOpen) {
-      links.style.display = 'none';
-      links.style.animation = '';
-    } else {
-      links.style.display = 'flex';
-      links.style.flexDirection = 'column';
-      links.style.position = 'fixed';
-      links.style.top = '70px';
-      links.style.left = '0';
-      links.style.right = '0';
-      links.style.background = 'rgba(6,10,18,0.98)';
-      links.style.backdropFilter = 'blur(20px)';
-      links.style.padding = '24px 40px 40px';
-      links.style.gap = '8px';
-      links.style.borderBottom = '1px solid rgba(0,212,255,0.12)';
-      links.style.zIndex = '99';
-    }
-  });
-
-  document.querySelectorAll('.nav-link').forEach(link => {
-    link.addEventListener('click', () => {
-      if (window.innerWidth <= 768) {
-        links.style.display = 'none';
-      }
-    });
-  });
-})();
-
-// ═══════════ CONTACT FORM ═══════════
-(function initContactForm() {
-  const form = document.getElementById('contact-form');
-  if (!form) return;
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    const btn = form.querySelector('.btn-primary');
-    btn.innerHTML = '<span>Sending...</span>';
-    btn.style.opacity = '0.7';
-    setTimeout(() => {
-      btn.innerHTML = '<span>Message Sent! ✓</span>';
-      btn.style.background = '#00C896';
-      btn.style.opacity = '1';
-      setTimeout(() => {
-        btn.innerHTML = '<span>Send Message</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8l10-5-2 5 2 5-10-5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
-        btn.style.background = '';
-        form.reset();
-      }, 3000);
-    }, 1800);
-  });
-})();
-
-// ═══════════ SMOOTH ACTIVE NAV ═══════════
-(function initActiveNav() {
-  const sections = document.querySelectorAll('section[id]');
-  const navLinks = document.querySelectorAll('.nav-link');
-
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const id = entry.target.getAttribute('id');
-        navLinks.forEach(link => {
-          link.style.color = link.getAttribute('href') === '#' + id
-            ? 'var(--cyan)' : '';
-        });
-      }
-    });
-  }, { threshold: 0.4 });
-
-  sections.forEach(s => observer.observe(s));
-})();
-
-// ═══════════ PAGE TRANSITION ON NAV CLICK ═══════════
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', function (e) {
-    const target = document.querySelector(this.getAttribute('href'));
-    if (target) {
-      e.preventDefault();
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  });
-});
-
-// ═══════════ PARALLAX HERO ═══════════
-window.addEventListener('scroll', () => {
-  const y = window.scrollY;
-  const hero = document.querySelector('.hero-content');
-  if (hero) {
-    hero.style.transform = `translateY(${y * 0.25}px)`;
-    hero.style.opacity = 1 - (y / window.innerHeight) * 1.5;
-  }
-}, { passive: true });
-
-// ═══════════ CURSOR TRAIL EFFECT ═══════════
-(function initCursorTrail() {
-  const trail = [];
-  const trailCount = 6;
-
-  for (let i = 0; i < trailCount; i++) {
-    const dot = document.createElement('div');
-    dot.style.cssText = `
-      position: fixed; width: ${4 + i * 1.5}px; height: ${4 + i * 1.5}px;
-      border-radius: 50%; pointer-events: none; z-index: 9997;
-      background: rgba(0, 212, 255, ${0.4 - i * 0.06});
-      transform: translate(-50%, -50%);
-      transition: opacity 0.1s;
-      mix-blend-mode: screen;
-    `;
-    document.body.appendChild(dot);
-    trail.push({ el: dot, x: 0, y: 0 });
-  }
-
-  let mouseX = 0, mouseY = 0;
-  document.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
-
-  function animTrail() {
-    let prevX = mouseX, prevY = mouseY;
-    trail.forEach((t, i) => {
-      t.x += (prevX - t.x) * (0.35 - i * 0.04);
-      t.y += (prevY - t.y) * (0.35 - i * 0.04);
-      t.el.style.left = t.x + 'px';
-      t.el.style.top  = t.y + 'px';
-      prevX = t.x; prevY = t.y;
-    });
-    requestAnimationFrame(animTrail);
-  }
-  animTrail();
-})();
-
-console.log('%c YourName Portfolio ', 'background: #00D4FF; color: #060A12; font-weight: bold; font-size: 16px; padding: 8px 16px;');
-console.log('%c Built with ♥ using pure HTML, CSS & JS + Three.js ', 'color: #7B2FFF; font-size: 12px;');
