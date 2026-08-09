@@ -676,3 +676,68 @@ body { font-family: var(--font-body); background-color: var(--bg-main); color: v
   transform: translate(-50%, -50%) scale(0.2) !important;
   pointer-events: none; /* Biar bener-bener ga ngehalangin klik */
 }
+
+/* ════════════════════════════════════════
+   MOBILE RESPONSIVE BUG FIXES (< 900px)
+════════════════════════════════════════ */
+@media (max-width: 900px) {
+
+  /* 1. MATIKAN KURSOR NGELAYANG DI HP (Karena di HP pakai sentuhan jari) */
+  #cursor-image-follower {
+    display: none !important;
+  }
+
+  /* 2. FIX ABOUT SECTION HORIZONTAL JADI VERTIKAL DI HP */
+  .about-horizontal-wrapper {
+    height: auto !important; /* Biar nggak bikin scroll macet/kepanjangan */
+  }
+  
+  .about-sticky-container {
+    position: relative !important;
+    height: auto !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+  
+  .horizontal-track {
+    display: flex !important;
+    flex-direction: column !important; /* Ditumpuk atas-bawah */
+    width: 100% !important;
+    transform: none !important; /* Matikan efek geser kiri-kanan */
+    padding-top: 100px !important;
+    gap: 40px;
+  }
+  
+  .h-panel {
+    width: 100% !important;
+    height: auto !important;
+    padding: 0 5vw !important;
+  }
+
+  .bio-panel {
+    flex-direction: column-reverse; /* Foto di atas, teks di bawah */
+    gap: 30px;
+  }
+
+  .bio-image-large {
+    width: 100% !important;
+    height: 250px !important;
+  }
+
+  /* 3. FIX PROJEK LIST ROW DI HP (Biar teks dan tag nggak kepotong) */
+  .project-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 30px 0;
+  }
+
+  .proj-num, .proj-year {
+    width: 100%;
+    text-align: left;
+  }
+
+  .proj-details h3 {
+    font-size: 2rem !important; /* Dikecilin dikit biar nggak tumpah ke samping */
+  }
+}
