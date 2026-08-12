@@ -79,7 +79,7 @@ if (xrayCont && imgSpidey) {
     imgSpidey.style.setProperty('--x', `${x}px`);
     imgSpidey.style.setProperty('--y', `${y}px`);
     // Buka senternya selebar 150px
-    imgSpidey.style.setProperty('--spotlight-size', '200px'); 
+    imgSpidey.style.setProperty('--spotlight-size', '300px'); 
   });
 
   // Pas mouse keluar dari foto, senternya mengecil sampai hilang (0px)

@@ -95,16 +95,29 @@ body { font-family: var(--font-body); background-color: var(--bg-main); color: v
   inset: 0;
   width: 100%; 
   height: 100%;
-  background-size: cover; 
-  background-position: center 20%; 
+  
+  /* KUNCI MAGIC UKURAN: Tarik tinggi foto 95% dari layar, dan tempel di bawah! */
+  background-size: 135%; 
+  background-position: bottom center; 
+  background-repeat: no-repeat;
 }
 
 .img-arya { z-index: 2; }
+
 .img-spidey {
   z-index: 3;
-  /* KUNCI MAGIC X-RAY HALUS (Gradient Masking) */
-  -webkit-mask-image: radial-gradient(circle var(--spotlight-size, 0px) at var(--x, 50%) var(--y, 50%), black 40%, transparent 100%);
-  mask-image: radial-gradient(circle var(--spotlight-size, 0px) at var(--x, 50%) var(--y, 50%), black 40%, transparent 100%);
+  /* MAGIC X-RAY: Persentase diubah biar senternya plong & halus ke pinggir! */
+  -webkit-mask-image: radial-gradient(circle var(--spotlight-size, 0px) at var(--x, 50%) var(--y, 50%), black 20%, black 60%, transparent 100%);
+  mask-image: radial-gradient(circle var(--spotlight-size, 0px) at var(--x, 50%) var(--y, 50%), black 20%, black 60%, transparent 100%);
+  
+  /* WARNA LEBIH HIDUP */
+  filter: contrast(110%) saturate(120%);
+  transition: filter 0.3s ease;
+}
+
+/* EFEK TAMBAHAN: Pas X-Ray aktif, Spiderman-nya rada nge-glow dramatis */
+.xray-container:hover .img-spidey {
+  filter: contrast(125%) saturate(130%) drop-shadow(0 0 15px rgba(239, 68, 68, 0.3));
 }
 
 /* ════════════════════════════════════════
