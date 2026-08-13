@@ -466,3 +466,103 @@ if (projectButtons.length > 0) {
     });
   });
 }
+
+// ════════════════════════════════════════
+// PLASMA LASER SCROLL LOGIC
+// ════════════════════════════════════════
+window.addEventListener('scroll', () => {
+  const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+  const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  const scrolled = (winScroll / height) * 100;
+  
+  const plasmaTrail = document.getElementById('plasma-trail');
+  if (plasmaTrail) {
+    plasmaTrail.style.width = scrolled + '%';
+  }
+});
+
+// ════════════════════════════════════════
+// CYBER DECRYPTOR LOGIC (Ide 6)
+// ════════════════════════════════════════
+const cyberText = document.getElementById("cyber-text");
+const decryptPanel = document.querySelector(".decryptor-panel");
+
+// Ini kode hasil decrypt-nya (API Endpoint Login Otentikasi)
+const finalCode = `router.post('/api/v1/auth/login', async (req, res) => {
+  const { user, token } = await sys.verify(req.body);
+  if (!token) return res.status(401).send('DENIED');
+  
+  console.log('[OK] Security Cleared');
+  return res.json({ access: 'GRANTED', user });
+});`;
+
+// Karakter acak buat efek hackernya
+const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*<>";
+let interval = null;
+
+if (decryptPanel && cyberText) {
+  decryptPanel.addEventListener("mouseenter", () => {
+    let iteration = 0;
+    clearInterval(interval);
+    
+    // Bunyiin mesin acaknya
+    interval = setInterval(() => {
+      cyberText.innerText = finalCode
+        .split("")
+        .map((letter, index) => {
+          // Kalo urutannya udah pas, tampilin huruf aslinya
+          if (index < iteration) {
+            return finalCode[index]; 
+          }
+          // Biarin spasi dan enter tetep utuh biar formatnya rapi
+          if (letter === " " || letter === "\n") return letter; 
+          
+          // Sisanya acak terus
+          return letters[Math.floor(Math.random() * letters.length)];
+        })
+        .join("");
+      
+      // Stop kalo kodenya udah ke-decrypt semua
+      if (iteration >= finalCode.length) {
+        clearInterval(interval);
+      }
+      
+      // Angka 2 di bawah ini kecepatan decrypt-nya, bisa lo ubah!
+      iteration += 2; 
+    }, 30); // Kecepatan pergantian frame (ms)
+  });
+}
+
+// ════════════════════════════════════════
+// CHAMELEON SCROLLBAR SENSOR (ULTIMATE FIX)
+// ════════════════════════════════════════
+const darkSection = document.querySelector('.dark-world'); 
+
+// Kita bikin elemen <style> baru khusus buat nge-hack Chrome
+const scrollStyle = document.createElement('style');
+document.head.appendChild(scrollStyle);
+
+if (darkSection) {
+  window.addEventListener('scroll', () => {
+    const rect = darkSection.getBoundingClientRect();
+    
+    // Kalau udah masuk area gelap
+    if (rect.top <= 150) {
+      // Tulis ulang CSS scrollbar-nya secara paksa dari JS!
+      scrollStyle.innerHTML = `
+        ::-webkit-scrollbar-thumb { background-color: #334155 !important; }
+        ::-webkit-scrollbar-thumb:hover { background-color: #A7E0D3 !important; }
+        html { scrollbar-color: #334155 transparent !important; }
+      `;
+    } 
+    // Kalau balik lagi ke atas (area terang)
+    else {
+      // Balikin lagi warnanya jadi Mint
+      scrollStyle.innerHTML = `
+        ::-webkit-scrollbar-thumb { background-color: #A7E0D3 !important; }
+        ::-webkit-scrollbar-thumb:hover { background-color: #0F766E !important; }
+        html { scrollbar-color: #A7E0D3 transparent !important; }
+      `;
+    }
+  });
+}

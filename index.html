@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Arya Chaka — Portfolio</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23020617'/><text y='55%' x='50%' dominant-baseline='middle' text-anchor='middle' font-size='55' font-family='sans-serif' font-weight='900' fill='%23A7E0D3'>AC</text></svg>">
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,6 +12,15 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+  <!-- ========================================== -->
+  <!-- PLASMA LASER PROGRESS BAR                  -->
+  <!-- ========================================== -->
+  <div id="plasma-track">
+    <div id="plasma-trail">
+      <div id="plasma-head"></div>
+    </div>
+  </div>
 
   <!-- ========================================== -->
   <!-- LOADER SCREEN                              -->
@@ -43,7 +53,7 @@
     </div>
     <div class="nav-part nav-right">
       <div class="status-dot"></div>
-      <a href="#contact" class="nav-cta">Let's Talk</a>
+      <a href="assets/CVARYA.pdf" target="_blank" class="nav-cta">Download CV ↓</a>
     </div>
   </nav>
 
@@ -107,8 +117,8 @@
               <p><span class="term-prompt">arya@linux-mint:~$</span> cat environment.config</p>
               <p class="term-out">> MEMUAT DATA WORKSPACE...</p>
               <p class="term-out">> OS: Linux Mint (Dual Boot)</p>
-              <p class="term-out">> Audio: IEMs + EasyEffects EQ (Tuned)</p>
               <p class="term-out">> IDE: VSCode, Postman</p>
+              <p class="term-out">> Open For collab and Critics</p>
               <br>
               <p><span class="term-prompt">arya@linux-mint:~$</span> ./check_role.sh</p>
               <p class="term-out">> Modul backend berstatus aktif. Sistem siap beroperasi.</p>
@@ -117,18 +127,27 @@
           </div>
         </div>
 
-        <!-- PANEL 3: Production Deploy (Micro-interaction) -->
+  <!-- ========================================== -->
+        <!-- PANEL 3: THE GATEWAY (Welcome & Bridge)    -->
+        <!-- ========================================== -->
         <div class="h-panel">
-          <div class="h-panel-content deploy-panel">
-            <span class="box-label">PRODUCTION</span>
-            <h3>Push to Live</h3>
-            <p>Siklus pengembangan telah selesai. Skema database telah dioptimasi. Arsitektur sistem siap untuk di-deploy ke server cloud.</p>
-            <div class="deploy-action">
-              <button id="deploy-btn" class="deploy-btn">🚀 INISIALISASI DEPLOY</button>
-              <div id="deploy-status" class="deploy-status hidden">
-                <!-- Status diisi lewat JS -->
+          <div class="h-panel-content gateway-panel">
+            
+            <div class="gateway-content">
+              
+              <!-- Teks Welcome -->
+              <h2 class="gateway-title">Welcome to the<br><span class="text-mint">Workspace.</span></h2>
+              <p class="gateway-desc">Environment is set up and all systems are green. Scroll down to explore my latest deployments, systems, and projects.</p>
+              
+              <!-- Animasi Scroll ke Bawah -->
+              <div class="scroll-indicator">
+                <div class="mouse-icon">
+                  <div class="wheel"></div>
+                </div>
+                <span>EXPLORE PROJECTS</span>
               </div>
             </div>
+
           </div>
         </div>
 
@@ -229,7 +248,7 @@
               </div>
 
               <div class="project-desc-wrapper">
-                <p>Sistem Point of Sale mobile untuk toko roti lokal. Merancang arsitektur backend, skema database, dan struktur routing API yang efisien.</p>
+                <p>Sistem Point of Sale (POS) berbasis mobile yang dirancang khusus untuk digitalisasi transaksi toko roti lokal. Bertanggung jawab penuh dalam merancang arsitektur backend yang scalable, mengoptimalkan relasi skema database, serta membangun struktur routing API yang efisien dan aman guna memastikan kelancaran pemrosesan pesanan secara real-time tanpa delay.</p>
               </div>
             </div>
             <div class="proj-year">+26</div>
@@ -244,7 +263,7 @@
               </div>
 
               <div class="project-desc-wrapper">
-                <p>Platform web responsif untuk brand pastry Oriena, dibangun untuk klien. Fokus pada optimatisasi Backend dan pengalaman pengguna yang mulus.</p>
+                <p>Platform e-commerce dan katalog digital responsif yang dibangun khusus untuk meningkatkan ekosistem digital brand Oriena Pastry. Fokus utama pengembangan berada pada integrasi backend menggunakan Supabase, manajemen state yang kompleks, serta optimasi query data untuk menghasilkan waktu muat (load time) yang super cepat demi pengalaman pengguna yang mulus.</p>
                 
                 <div class="proj-links">
                   <a href="https://oriena.my.id" target="_blank" class="proj-btn">Live Demo ↗</a>
@@ -264,7 +283,7 @@
               </div>
 
                <div class="project-desc-wrapper">
-                <p>Website perusahaan Prawitech, menampilkan portofolio dan layanan. Fokus pada pengembangan backend yang efisien dan integrasi API untuk pengalaman pengguna yang lancar.</p>
+                <p>Company profile interaktif berstandar industri untuk Prawitech. Sistem ini dikembangkan dengan pendekatan Server-Side Rendering (SSR) menggunakan Next.js untuk memaksimalkan performa SEO. Selain itu, saya merancang service web dan integrasi API internal yang memastikan manajemen konten dan arus informasi perusahaan berjalan dengan sangat lancar dan terstruktur.</p>
                 
                 <div class="proj-links">
                   <a href="https://prawitech.vercel.app/" target="_blank" class="proj-btn">Live Demo ↗</a>
@@ -284,7 +303,7 @@
               </div>
 
                 <div class="project-desc-wrapper">
-                <p>Sebuah website untuk promosi UMKM dengan cara siswa membantu hal kecil</p>
+                <p>Platform social-impact inovatif yang menjembatani siswa dengan pelaku UMKM. Sistem backend dirancang sangat ketat menggunakan Prisma ORM dan MySQL untuk mengelola relasi data pengguna secara dinamis, pelacakan progres bantuan, dan manajemen role otentikasi. Sistem ini berhasil mengotomatisasi alur kerja promosi digital UMKM melalui kontribusi kolektif.</p>
                 
                 <div class="proj-links">
                   <a href="https://fictpactcup-fsociety.vercel.app/" target="_blank" class="proj-btn">Live Demo ↗</a>
@@ -304,7 +323,7 @@
               </div>
               
               <div class="project-desc-wrapper">
-                <p>Sebuah design website untuk penjualan produk pancing seperti alat pancing, senar, umpan, dll</p>
+                <p>Eksplorasi UI/UX dan perancangan prototipe interaktif untuk e-commerce perlengkapan pancing. Didesain secara cepat, presisi, dan efisien menggunakan Canva untuk mengejar tenggat waktu yang ketat. Berfokus pada penyusunan tata letak visual yang memanjakan mata, tipografi yang tegas, serta alur navigasi (user journey) yang intuitif untuk memaksimalkan retensi pengunjung.</p>
                 
                 <div class="proj-links">
                   <a href="https://www.figma.com/proto/cN5L3lJS4CenfG8Pwdgq3b/ISOFEST---Lalapan-sangit?node-id=203-90&t=CPM0pTtrW10b67Lp-0&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=39%3A2" target="_blank" class="proj-btn">Live Demo ↗</a>
@@ -323,7 +342,7 @@
               </div>
               
               <div class="project-desc-wrapper">
-                <p>Sebuah aplikasi mobile untuk membantu petani dalam mengelola lahan pertanian mereka, termasuk pemantauan tanaman, pengingat perawatan, dan analisis data pertanian.</p>
+                <p>Aplikasi mobile cerdas yang merevolusi cara petani mengelola lahan mereka. Memanfaatkan React Native untuk antarmuka yang responsif, dikombinasikan dengan sistem Cron-Job untuk eksekusi notifikasi perawatan terjadwal. Backend diperkuat dengan Prisma ORM dan integrasi AI Automation guna memberikan analisis data pertanian yang akurat (Tahap Pengembangan)</p>
                 <div class="proj-links">
                   <a href="https://github.com/AryaKhaslana/mage12-mobile.git" target="_blank" class="proj-btn">Github ↗</a>
                 </div>

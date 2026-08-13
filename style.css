@@ -12,8 +12,38 @@
   --font-body: 'DM Sans', sans-serif;
 }
 
+/* ════════════════════════════════════════
+   PREMIUM SCROLLBAR (BASE)
+════════════════════════════════════════ */
+::-webkit-scrollbar {
+  width: 14px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #A7E0D3; /* Warna Default Terang */
+  border-radius: 50px;
+  border: 4px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #0F766E; 
+}
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #A7E0D3 transparent;
+}
+
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { font-family: var(--font-body); background-color: var(--bg-main); color: var(--text-dark); -webkit-font-smoothing: antialiased; }
+
+
+
 
 /* ════════════════════════════════════════
    LOADER & NAVBAR (SCROLL TRIGGER)
@@ -754,3 +784,128 @@ body { font-family: var(--font-body); background-color: var(--bg-main); color: v
     font-size: 2rem !important; /* Dikecilin dikit biar nggak tumpah ke samping */
   }
 }
+
+/* ════════════════════════════════════════
+   PLASMA LASER PROGRESS BAR
+════════════════════════════════════════ */
+#plasma-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: transparent;
+  z-index: 999999;
+  pointer-events: none;
+}
+
+#plasma-trail {
+  height: 100%;
+  width: 0%;
+  /* Buntut lasernya berupa gradasi memudar ke kiri */
+  background: linear-gradient(90deg, transparent, rgba(167, 224, 211, 0.9));
+  position: relative;
+  transition: width 0.1s ease-out;
+}
+
+#plasma-head {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 25px; /* Panjang kepala laser */
+  height: 4px;
+  background: #ffffff; /* Inti laser warna putih murni */
+  border-radius: 10px;
+  /* Glowing brutal berlapis-lapis */
+  box-shadow: 
+    -5px 0 10px #A7E0D3, 
+    0 0 15px #A7E0D3, 
+    0 0 30px #A7E0D3, 
+    0 0 50px #A7E0D3;
+}
+
+/* ════════════════════════════════════════
+   PANEL 3: THE GATEWAY (Bridge Section)
+════════════════════════════════════════ */
+.gateway-panel {
+  background: #0B1121;
+  border: 1px solid rgba(167, 224, 211, 0.2);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px !important;
+  height: 70%;
+  min-height: 30px; /* Samain tingginya sama terminal */
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  text-align: center;
+}
+
+.gateway-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  max-width: 90%;
+}
+
+/* Badge Status Online */
+
+.pulse-dot {
+  width: 8px; height: 8px; background: #10B981; border-radius: 50%;
+  animation: pulse-fast 1.5s infinite;
+}
+
+/* Teks Utama */
+.gateway-title {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  color: #F8FAFC;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.gateway-desc {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: #94A3B8;
+  line-height: 1.6;
+}
+
+/* Animasi Mouse Scroll Bouncing */
+.scroll-indicator {
+  margin-top: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: #A7E0D3;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+}
+
+.mouse-icon {
+  width: 24px; height: 38px;
+  border: 2px solid #A7E0D3;
+  border-radius: 15px;
+  position: relative;
+}
+
+.wheel {
+  width: 4px; height: 8px;
+  background: #A7E0D3;
+  border-radius: 2px;
+  position: absolute;
+  top: 6px; left: 50%;
+  transform: translateX(-50%);
+  /* Animasi roda mouse turun ke bawah */
+  animation: scroll-wheel 1.5s infinite; 
+}
+
+@keyframes scroll-wheel {
+  0% { top: 6px; opacity: 1; }
+  100% { top: 20px; opacity: 0; }
+}
+
