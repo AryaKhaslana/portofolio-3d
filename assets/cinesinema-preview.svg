@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <rect width="960" height="600" fill="#0b0a0d"/>
+  <rect x="0" y="0" width="960" height="58" fill="#e5a93c"/>
+  <text x="36" y="38" fill="#0b0a0d" font-family="sans-serif" font-weight="900" font-size="24" letter-spacing="1">CINESINEMA</text>
+  <text x="924" y="37" fill="#0b0a0d" font-family="monospace" font-weight="700" font-size="15" text-anchor="end">3D SEAT POV · THREE.JS</text>
+
+  <!-- Curved projection screen -->
+  <path d="M130 120 Q480 86 830 120 L800 288 Q480 264 160 288 Z" fill="#1b1824" stroke="#e5a93c" stroke-width="3"/>
+  <path d="M170 152 Q480 126 790 152 L772 254 Q480 236 188 254 Z" fill="#2c1c18"/>
+  <text x="480" y="200" fill="#f3f1ec" font-family="sans-serif" font-weight="900" font-size="32" text-anchor="middle">XXI IMAX · 20.4M</text>
+  <text x="480" y="232" fill="#e5a93c" font-family="monospace" font-weight="700" font-size="14" text-anchor="middle">POV KURSI K10 · JARAK 17.7M · SKOR 92/100</text>
+
+  <!-- Sightlines from sweet spot seat -->
+  <line x1="480" y1="450" x2="160" y2="288" stroke="#10b981" stroke-width="2" stroke-dasharray="8 6" opacity="0.7"/>
+  <line x1="480" y1="450" x2="800" y2="288" stroke="#10b981" stroke-width="2" stroke-dasharray="8 6" opacity="0.7"/>
+  <line x1="480" y1="450" x2="480" y2="200" stroke="#e5a93c" stroke-width="2" stroke-dasharray="6 6" opacity="0.65"/>
+
+  <!-- Auditorium tiered seat rows -->
+  <g fill="#5b1e29">
+    <rect x="220" y="340" width="520" height="16" rx="3"/>
+    <rect x="190" y="372" width="580" height="18" rx="3"/>
+    <rect x="160" y="406" width="640" height="20" rx="3"/>
+    <rect x="130" y="442" width="700" height="22" rx="3"/>
+    <rect x="110" y="482" width="740" height="24" rx="3"/>
+  </g>
+
+  <!-- Active Sweet Spot Seat Highlight -->
+  <rect x="456" y="440" width="48" height="26" rx="4" fill="#10b981"/>
+  <text x="480" y="458" fill="#052016" font-family="monospace" font-weight="900" font-size="14" text-anchor="middle">K10</text>
+
+  <!-- Bottom telemetry bar -->
+  <rect x="36" y="534" width="280" height="42" fill="#151319"/>
+  <text x="52" y="560" fill="#e5a93c" font-family="monospace" font-weight="700" font-size="15">6 STUDIO INDONESIA</text>
+  <rect x="340" y="534" width="280" height="42" fill="#151319"/>
+  <text x="356" y="560" fill="#f3f1ec" font-family="monospace" font-weight="700" font-size="15">SPLIT 2-POV + AUDIO 3D</text>
+  <rect x="644" y="534" width="280" height="42" fill="#d93829"/>
+  <text x="784" y="560" fill="#f3f1ec" font-family="sans-serif" font-weight="800" font-size="15" text-anchor="middle">CINESINEMA.VERCEL.APP</text>
+</svg>

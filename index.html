@@ -3,32 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Arya Chaka — Portfolio</title>
+  <meta name="description" content="Portofolio Arya Chaka: Backend &amp; Systems Architect, WebGL 3D Developer berbasis di Surabaya, Indonesia.">
+  <title>Arya Chaka | Backend &amp; 3D Web Portfolio</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23020617'/><text y='55%' x='50%' dominant-baseline='middle' text-anchor='middle' font-size='55' font-family='sans-serif' font-weight='900' fill='%23A7E0D3'>AC</text></svg>">
-  
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- ========================================== -->
-  <!-- PLASMA LASER PROGRESS BAR                  -->
-  <!-- ========================================== -->
-  <div id="plasma-track">
+  <!-- SCROLL PROGRESS BAR -->
+  <div id="plasma-track" aria-hidden="true">
     <div id="plasma-trail">
       <div id="plasma-head"></div>
     </div>
   </div>
 
-  <!-- ========================================== -->
-  <!-- LOADER SCREEN                              -->
-  <!-- ========================================== -->
-  <div id="loader">
+  <!-- LOADER SCREEN -->
+  <div id="loader" role="status" aria-label="Memuat portofolio Arya Chaka">
     <div class="loader-bg"></div>
     <div class="loader-bar-top">
       <div id="loader-progress" class="loader-progress-top"></div>
+    </div>
+    <div class="loader-top-meta">
+      <span class="loader-tag">SURABAYA, ID · PORTFOLIO 2026</span>
+      <button type="button" class="loader-skip" id="loader-skip">Lewati</button>
     </div>
     <div class="loader-name-container">
       <div class="loader-name">ARYA</div>
@@ -36,628 +37,766 @@
     </div>
   </div>
 
-  <!-- ========================================== -->
-  <!-- FLOATING NAVBAR (Ngumpet di Awal)          -->
-  <!-- ========================================== -->
-  <nav class="floating-nav-wrapper">
+  <!-- FLOATING NAVIGATION -->
+  <header class="floating-nav-wrapper" id="floating-nav">
     <div class="nav-part nav-left">
-      <a href="#" class="nav-logo">AC.</a>
+      <a href="#home" class="nav-logo" aria-label="Beranda Arya Chaka">AC.</a>
     </div>
-    <div class="nav-part nav-center">
-      <ul class="nav-links" id="nav-links">
-        <div class="nav-hover-block" id="nav-hover-block"></div>
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#projects">Work</a></li>
-      </ul>
-    </div>
+
+    <nav class="nav-part nav-center" aria-label="Navigasi Utama">
+      <div class="nav-links-wrap" id="nav-links">
+        <div class="nav-hover-block" id="nav-hover-block" aria-hidden="true"></div>
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Work</a></li>
+          <li><a href="#certifications">Certs</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+
     <div class="nav-part nav-right">
-      <div class="status-dot"></div>
-      <a href="assets/CVARYA.pdf" target="_blank" class="nav-cta">Download CV ↓</a>
+      <span class="status-dot" aria-hidden="true"></span>
+      <a href="assets/CVARYA.pdf" target="_blank" rel="noreferrer" class="nav-cta">CV ↓</a>
     </div>
-  </nav>
+  </header>
 
-  <!-- ========================================== -->
-  <!-- HERO SECTION (PURE CENTERED IMAGE & X-RAY) -->
-  <!-- ========================================== -->
-  <section class="hero-pure-image" id="home">
-    
-    <div class="hero-watermark">ARYA CHAKA</div>
-    <!-- Kontainer Foto Raksasa di Tengah -->
-    <div class="xray-container" id="xray-container">
-      
-      <!-- FOTO BAWAH: Foto Asli Lo (Ganti URL dengan foto lo) -->
-      <div class="img-arya" style="background-image: url('assets/FOTO-ARYA-ASLI.png');"></div>
-      
-      <!-- FOTO ATAS: Foto Alter Ego/Spiderman (Senter X-Ray) -->
-      <div class="img-spidey" id="img-spidey" style="background-image: url('assets/FOTO-SPIDERMAN.png');"></div>
-      
-    </div>
+  <main>
+    <!-- ========================================== -->
+    <!-- ACT 1: LIGHT WORLD · HERO 3D & X-RAY       -->
+    <!-- ========================================== -->
+    <section class="hero-pure-image" id="home">
+      <canvas id="hero-3d-canvas" class="hero-3d-canvas" aria-hidden="true"></canvas>
 
-  </section>
+      <div class="hero-watermark" aria-hidden="true">ARYA CHAKA</div>
 
-  <!-- ========================================== -->
-  <!-- ABOUT SECTION (HORIZONTAL STORY SCROLL)    -->
-  <!-- ========================================== -->
-  <section class="about-horizontal-wrapper" id="about">
-    <div class="about-sticky-container">
-      
-      <!-- Header yang diam/lengket -->
-      <div class="about-header-fixed">
-        <span class="badge-outline">01. About Me</span>
-        <h2>Behind the <span class="text-mint">Code</span></h2>
+      <h1 class="sr-only">Arya Chaka, Backend &amp; Systems Architect Portfolio</h1>
+
+      <div class="xray-container" id="xray-container" aria-label="Potret interaktif Arya Chaka dengan efek senter X-Ray">
+        <div class="img-arya" style="background-image: url('assets/FOTO-ARYA-ASLI.png');"></div>
+        <div class="img-spidey" id="img-spidey" style="background-image: url('assets/FOTO-SPIDERMAN.png');"></div>
       </div>
 
-      <!-- Rel yang bakal digeser ke kiri sama JS -->
-      <div class="horizontal-track" id="horizontal-track">
-        
-        <!-- PANEL 1: Bio -->
-        <div class="h-panel">
-          <div class="h-panel-content bio-panel">
-            <div class="bio-text">
-              <h3>The Architect</h3>
-              <p>Saya merancang sistem backend yang tangguh dan memimpin inisiatif teknologi. Spesialisasi saya mencakup pengembangan API yang scalable, optimasi skema database, dan mengubah logika kompleks menjadi ekosistem digital yang berjalan optimal.</p>
-            </div>
-            <div class="bio-image-large" style="background-image: url('assets/guwah.png'); background-size: cover; background-position: center; border: none;"></div>
+      <div class="hero-hud-bar">
+        <div class="hero-role-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Backend &amp; Systems Architect · Surabaya, ID</span>
+        </div>
+
+        <div class="hero-actions-inline">
+          <button type="button" class="hero-xray-toggle" id="xray-toggle-btn" aria-pressed="false">
+            Aktifkan X-Ray
+          </button>
+          <a href="#projects" class="hero-work-btn">Lihat Karya ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- ABOUT SECTION (HORIZONTAL STORY ON DESKTOP)-->
+    <!-- ========================================== -->
+    <section class="about-horizontal-wrapper" id="about">
+      <div class="about-sticky-container">
+
+        <div class="about-header-fixed">
+          <div>
+            <span class="badge-outline">01. About Me</span>
+            <h2>Behind the <span class="text-mint">Code</span></h2>
+          </div>
+          <div class="about-step-nav" aria-label="Pindah panel tentang saya">
+            <button type="button" class="step-pill active" data-panel="0">Architect</button>
+            <button type="button" class="step-pill" data-panel="1">Terminal</button>
+            <button type="button" class="step-pill" data-panel="2">Gateway</button>
           </div>
         </div>
 
-        <!-- PANEL 2: Workspace (Full Terminal Layout) -->
-        <div class="h-panel">
-          <div class="terminal-mockup-full">
-            <div class="term-header">
-              <div class="term-dots">
-                <span class="term-dot red"></span>
-                <span class="term-dot yellow"></span>
-                <span class="term-dot green"></span>
-              </div>
-              <div class="term-title">bash - arya@linux-mint</div>
-            </div>
-            <div class="term-body">
-              <p><span class="term-prompt">arya@linux-mint:~$</span> cat environment.config</p>
-              <p class="term-out">> MEMUAT DATA WORKSPACE...</p>
-              <p class="term-out">> OS: Linux Mint (Dual Boot)</p>
-              <p class="term-out">> IDE: VSCode, Postman</p>
-              <p class="term-out">> Open For collab and Critics</p>
-              <br>
-              <p><span class="term-prompt">arya@linux-mint:~$</span> ./check_role.sh</p>
-              <p class="term-out">> Modul backend berstatus aktif. Sistem siap beroperasi.</p>
-              <p><span class="term-prompt">arya@linux-mint:~$</span> <span class="cursor-blink"></span></p>
-            </div>
-          </div>
-        </div>
+        <div class="horizontal-track" id="horizontal-track">
 
-  <!-- ========================================== -->
-        <!-- PANEL 3: THE GATEWAY (Welcome & Bridge)    -->
-        <!-- ========================================== -->
-        <div class="h-panel">
-          <div class="h-panel-content gateway-panel">
-            
-            <div class="gateway-content">
-              
-              <!-- Teks Welcome -->
-              <h2 class="gateway-title">Welcome to the<br><span class="text-mint">Workspace.</span></h2>
-              <p class="gateway-desc">Environment is set up and all systems are green. Scroll down to explore my latest deployments, systems, and projects.</p>
-              
-              <!-- Animasi Scroll ke Bawah -->
-              <div class="scroll-indicator">
-                <div class="mouse-icon">
-                  <div class="wheel"></div>
+          <!-- PANEL 1: Bio -->
+          <div class="h-panel">
+            <div class="h-panel-content bio-panel">
+              <div class="bio-text">
+                <span class="panel-kicker">PROFILE // SURABAYA, INDONESIA</span>
+                <h3>The Architect</h3>
+                <p>Saya merancang sistem backend yang tangguh, antarmuka WebGL 3D interaktif, dan memimpin inisiatif teknologi. Fokus utama saya mencakup arsitektur API yang scalable, optimasi skema database, serta pengalaman web yang presisi.</p>
+                <div class="bio-mini-facts">
+                  <span>NixOS &amp; Linux</span>
+                  <span>Node.js · Laravel</span>
+                  <span>Three.js · React</span>
                 </div>
-                <span>EXPLORE PROJECTS</span>
+              </div>
+              <div class="bio-image-large">
+                <img src="assets/guwah.png" alt="Potret Arya Chaka" loading="lazy">
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 2: Interactive Live Terminal -->
+          <div class="h-panel">
+            <div class="terminal-mockup-full">
+              <div class="term-header">
+                <div class="term-dots" aria-hidden="true">
+                  <span class="term-dot red"></span>
+                  <span class="term-dot yellow"></span>
+                  <span class="term-dot green"></span>
+                </div>
+                <div class="term-title">bash · arya@nixos</div>
+                <div class="term-cmd-pills" role="group" aria-label="Perintah terminal interaktif">
+                  <button type="button" class="term-cmd-btn active" data-cmd="env">env</button>
+                  <button type="button" class="term-cmd-btn" data-cmd="stack">stack</button>
+                  <button type="button" class="term-cmd-btn" data-cmd="cinesinema">3d-lab</button>
+                  <button type="button" class="term-cmd-btn" data-cmd="status">status</button>
+                </div>
+              </div>
+              <div class="term-body" id="interactive-term-body" aria-live="polite">
+                <p><span class="term-prompt">arya@nixos:~$</span> <span id="term-command-text">cat environment.config</span></p>
+                <div id="term-output-lines">
+                  <p class="term-out">&gt; OS: NixOS + Hyprland (Dual Boot)</p>
+                  <p class="term-out">&gt; Focus: Backend API, Database Design, 3D Web</p>
+                  <p class="term-out">&gt; Tools: VSCode, Postman, Prisma, Three.js</p>
+                  <p class="term-out">&gt; Status: Open for collaboration &amp; critiques</p>
+                </div>
+                <p class="term-cursor-line"><span class="term-prompt">arya@nixos:~$</span> <span class="cursor-blink" aria-hidden="true"></span></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 3: Gateway -->
+          <div class="h-panel">
+            <div class="h-panel-content gateway-panel">
+              <div class="gateway-content">
+                <span class="gateway-status"><span class="pulse-dot" aria-hidden="true"></span> ALL SYSTEMS OPERATIONAL</span>
+                <h2 class="gateway-title">Welcome to the<br><span class="text-mint-bright">Workspace.</span></h2>
+                <p class="gateway-desc">Environment siap dipakai dan seluruh layanan aktif. Gulir ke bawah untuk melihat arsitektur teknologi, karya 3D, dan proyek produksi saya.</p>
+                <a href="#arsenal" class="gateway-jump-btn">Eksplorasi Stack &amp; Proyek ↓</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- ARSENAL SECTION (STICKY SPLIT)             -->
+    <!-- ========================================== -->
+    <section class="arsenal-clean" id="arsenal">
+      <div class="arsenal-split">
+        <div class="arsenal-sticky reveal">
+          <span class="badge-outline">02. Skills</span>
+          <h2 class="dark-text-title">System<br><span class="text-mint">Architecture</span></h2>
+          <p class="dark-text-desc">Saya berfokus membangun fondasi sistem yang kokoh, bersih, dan terstruktur, mulai dari layanan API hingga visualisasi web interaktif di tingkat produksi.</p>
+        </div>
+
+        <div class="arsenal-list reveal">
+          <div class="stack-item">
+            <h3>Client / Frontend &amp; 3D</h3>
+            <div class="stack-tags">
+              <span class="tag-dark">React &amp; Next.js</span>
+              <span class="tag-dark">TypeScript</span>
+              <span class="tag-dark">Three.js / WebGL</span>
+              <span class="tag-dark">React Native</span>
+              <span class="tag-dark">Tailwind CSS</span>
+            </div>
+          </div>
+
+          <div class="stack-item">
+            <h3>API Gateway / Backend</h3>
+            <div class="stack-tags">
+              <span class="tag-dark">Node.js</span>
+              <span class="tag-dark">Express.js</span>
+              <span class="tag-dark">Laravel</span>
+              <span class="tag-dark">PHP</span>
+              <span class="tag-dark">REST Architecture</span>
+            </div>
+          </div>
+
+          <div class="stack-item">
+            <h3>Database &amp; ORM</h3>
+            <div class="stack-tags">
+              <span class="tag-dark">Prisma ORM</span>
+              <span class="tag-dark">PostgreSQL</span>
+              <span class="tag-dark">MySQL</span>
+              <span class="tag-dark">Supabase</span>
+              <span class="tag-dark">TiDB</span>
+            </div>
+          </div>
+
+          <div class="stack-item">
+            <h3>Systems &amp; Infrastructure</h3>
+            <div class="stack-tags">
+              <span class="tag-dark">NixOS</span>
+              <span class="tag-dark">Linux</span>
+              <span class="tag-dark">Git &amp; CI/CD</span>
+              <span class="tag-dark">Vercel</span>
+              <span class="tag-dark">Postman</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SMOOTH PORTAL TRANSITION TO DARK WORLD     -->
+    <!-- ========================================== -->
+    <div class="portal-wrapper" id="zoom-section" aria-hidden="true">
+      <div class="portal-sticky">
+        <div class="portal-door" id="portal-door">
+          <span class="portal-door-label">ENTERING DARK CORE</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- ACT 2: DARK WORLD (WORK, STATS, CERTS)     -->
+    <!-- ========================================== -->
+    <div class="dark-world">
+
+      <!-- SECTION WORK -->
+      <section class="work-section" id="projects">
+        <div class="section-content reveal">
+          <div class="section-head-split">
+            <div>
+              <span class="badge-outline dark-badge">03. Selected Works</span>
+              <h2 class="light-section-title">My <span class="text-mint-bright">Projects</span></h2>
+            </div>
+            <p class="section-helper-note">Klik atau ketuk baris proyek untuk membuka detail arsitektur, pratinjau, dan tautan demo.</p>
+          </div>
+
+          <div class="project-list-container" id="project-list">
+
+            <!-- 01: CINESINEMA (NEW FLAGSHIP 3D PROJECT) -->
+            <article class="project-row is-open" data-image="assets/cinesinema-preview.svg">
+              <button type="button" class="project-trigger" aria-expanded="true">
+                <span class="proj-num">01</span>
+                <span class="proj-head-main">
+                  <span class="proj-title-line">
+                    <span class="proj-title">Cinesinema 3D Seat POV</span>
+                    <span class="proj-featured-tag">NEW 3D</span>
+                  </span>
+                  <span class="proj-tags">
+                    <span>Three.js</span><span>React 19</span><span>TypeScript</span><span>Web Audio 3D</span>
+                  </span>
+                </span>
+                <span class="proj-meta-right">
+                  <span class="proj-year">2026</span>
+                  <span class="proj-toggle-icon" aria-hidden="true"></span>
+                </span>
+              </button>
+              <div class="project-desc-wrapper">
+                <div class="project-desc-inner">
+                  <img src="assets/cinesinema-preview.svg" alt="Pratinjau Cinesinema 3D Seat POV" class="proj-mobile-thumb" loading="lazy">
+                  <p>Simulasi 3D Seat POV dan referensi 6 format studio bioskop Indonesia (XXI Deluxe, XXI IMAX, The Premiere, CGV Starium, Velvet Class, Cinepolis Macro XE). Mendukung dual-camera split 2-POV, heatmap kenyamanan 3D, uji halangan kepala, audio spasial Web Audio API, tur sinematik, dan ekspor poster Story 9:16 PNG.</p>
+                  <div class="proj-links">
+                    <a href="https://cinesinema.vercel.app" target="_blank" rel="noreferrer" class="proj-btn">Live Demo ↗</a>
+                    <a href="https://github.com/AryaKhaslana/Cinesinema" target="_blank" rel="noreferrer" class="proj-btn outline">GitHub ↗</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- 02: DANISH CAKE POS -->
+            <article class="project-row" data-image="assets/pasnote.png">
+              <button type="button" class="project-trigger" aria-expanded="false">
+                <span class="proj-num">02</span>
+                <span class="proj-head-main">
+                  <span class="proj-title">Danish Cake POS</span>
+                  <span class="proj-tags">
+                    <span>Express.js</span><span>Node.js</span><span>Mobile Backend</span>
+                  </span>
+                </span>
+                <span class="proj-meta-right">
+                  <span class="proj-year">2026</span>
+                  <span class="proj-toggle-icon" aria-hidden="true"></span>
+                </span>
+              </button>
+              <div class="project-desc-wrapper">
+                <div class="project-desc-inner">
+                  <img src="assets/pasnote.png" alt="Pratinjau Danish Cake POS" class="proj-mobile-thumb" loading="lazy">
+                  <p>Sistem Point of Sale (POS) berbasis mobile untuk digitalisasi transaksi toko roti lokal. Bertanggung jawab merancang arsitektur backend scalable, mengoptimalkan relasi skema database, serta membangun routing API real-time yang aman dan cepat.</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- 03: ORIENA PASTRY WEB -->
+            <article class="project-row" data-image="assets/oriena-2.png">
+              <button type="button" class="project-trigger" aria-expanded="false">
+                <span class="proj-num">03</span>
+                <span class="proj-head-main">
+                  <span class="proj-title">Oriena Pastry Web</span>
+                  <span class="proj-tags">
+                    <span>React Vite</span><span>Backend</span><span>Supabase</span>
+                  </span>
+                </span>
+                <span class="proj-meta-right">
+                  <span class="proj-year">2026</span>
+                  <span class="proj-toggle-icon" aria-hidden="true"></span>
+                </span>
+              </button>
+              <div class="project-desc-wrapper">
+                <div class="project-desc-inner">
+                  <img src="assets/oriena-2.png" alt="Pratinjau Oriena Pastry Web" class="proj-mobile-thumb" loading="lazy">
+                  <p>Platform e-commerce dan katalog digital responsif untuk ekosistem digital brand Oriena Pastry. Fokus utama pada integrasi backend Supabase, manajemen state, dan optimasi query untuk waktu muat cepat.</p>
+                  <div class="proj-links">
+                    <a href="https://oriena.my.id" target="_blank" rel="noreferrer" class="proj-btn">Live Demo ↗</a>
+                    <a href="https://github.com/AryaKhaslana/ISCI-OrienaWeb.git" target="_blank" rel="noreferrer" class="proj-btn outline">GitHub ↗</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- 04: PRAWITECH -->
+            <article class="project-row" data-image="assets/image.png">
+              <button type="button" class="project-trigger" aria-expanded="false">
+                <span class="proj-num">04</span>
+                <span class="proj-head-main">
+                  <span class="proj-title">Prawitech Company Web</span>
+                  <span class="proj-tags">
+                    <span>Next.js</span><span>Node.js</span><span>SSR Backend</span>
+                  </span>
+                </span>
+                <span class="proj-meta-right">
+                  <span class="proj-year">2026</span>
+                  <span class="proj-toggle-icon" aria-hidden="true"></span>
+                </span>
+              </button>
+              <div class="project-desc-wrapper">
+                <div class="project-desc-inner">
+                  <img src="assets/image.png" alt="Pratinjau Prawitech Website" class="proj-mobile-thumb" loading="lazy">
+                  <p>Company profile interaktif dengan pendekatan Server-Side Rendering (SSR) menggunakan Next.js untuk performa SEO optimal, dilengkapi service web dan integrasi API internal manajemen konten perusahaan.</p>
+                  <div class="proj-links">
+                    <a href="https://prawitech.vercel.app/" target="_blank" rel="noreferrer" class="proj-btn">Live Demo ↗</a>
+                    <a href="https://github.com/ADITYAzin/prawitech.git" target="_blank" rel="noreferrer" class="proj-btn outline">GitHub ↗</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- 05: FICPACT -->
+            <article class="project-row" data-image="assets/xpact-2.png">
+              <button type="button" class="project-trigger" aria-expanded="false">
+                <span class="proj-num">05</span>
+                <span class="proj-head-main">
+                  <span class="proj-title">FICPACT Web Platform</span>
+                  <span class="proj-tags">
+                    <span>Next.js</span><span>Prisma ORM</span><span>MySQL</span>
+                  </span>
+                </span>
+                <span class="proj-meta-right">
+                  <span class="proj-year">2026</span>
+                  <span class="proj-toggle-icon" aria-hidden="true"></span>
+                </span>
+              </button>
+              <div class="project-desc-wrapper">
+                <div class="project-desc-inner">
+                  <img src="assets/xpact-2.png" alt="Pratinjau FICPACT Platform" class="proj-mobile-thumb" loading="lazy">
+                  <p>Platform social-impact yang menjembatani siswa dengan pelaku UMKM. Backend menggunakan Prisma ORM dan MySQL untuk relasi data dinamis, pelacakan progres bantuan, dan otentikasi berbasis peran.</p>
+                  <div class="proj-links">
+                    <a href="https://fictpactcup-fsociety.vercel.app/" target="_blank" rel="noreferrer" class="proj-btn">Live Demo ↗</a>
+                    <a href="https://github.com/AryaKhaslana/FICTPACTCUP-Fsociety.git" target="_blank" rel="noreferrer" class="proj-btn outline">GitHub ↗</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- 06: TANISYNC -->
+            <article class="project-row" data-image="assets/tanisync.png">
+              <button type="button" class="project-trigger" aria-expanded="false">
+                <span class="proj-num">06</span>
+                <span class="proj-head-main">
+                  <span class="proj-title">TANISYNC Mobile App</span>
+                  <span class="proj-tags">
+                    <span>React Native</span><span>Cron-Job</span><span>Prisma ORM</span><span>AI Automation</span>
+                  </span>
+                </span>
+                <span class="proj-meta-right">
+                  <span class="proj-year">2026</span>
+                  <span class="proj-toggle-icon" aria-hidden="true"></span>
+                </span>
+              </button>
+              <div class="project-desc-wrapper">
+                <div class="project-desc-inner">
+                  <img src="assets/tanisync.png" alt="Pratinjau TANISYNC App" class="proj-mobile-thumb" loading="lazy">
+                  <p>Aplikasi mobile pertanian cerdas berbasis React Native dengan Cron-Job untuk notifikasi perawatan lahan terjadwal, backend Prisma ORM, dan integrasi AI Automation untuk analisis data lahan.</p>
+                  <div class="proj-links">
+                    <a href="https://github.com/AryaKhaslana/mage12-mobile.git" target="_blank" rel="noreferrer" class="proj-btn">GitHub ↗</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- 07: ISOFEST -->
+            <article class="project-row" data-image="assets/isofest.png">
+              <button type="button" class="project-trigger" aria-expanded="false">
+                <span class="proj-num">07</span>
+                <span class="proj-head-main">
+                  <span class="proj-title">ISOFEST UI/UX Design</span>
+                  <span class="proj-tags">
+                    <span>Figma</span><span>Canva</span><span>UI/UX Prototype</span>
+                  </span>
+                </span>
+                <span class="proj-meta-right">
+                  <span class="proj-year">2026</span>
+                  <span class="proj-toggle-icon" aria-hidden="true"></span>
+                </span>
+              </button>
+              <div class="project-desc-wrapper">
+                <div class="project-desc-inner">
+                  <img src="assets/isofest.png" alt="Pratinjau ISOFEST Design" class="proj-mobile-thumb" loading="lazy">
+                  <p>Eksplorasi UI/UX dan prototipe interaktif e-commerce perlengkapan pancing dengan fokus pada hierarki tipografi yang tegas dan alur navigasi pengguna yang ringkas.</p>
+                  <div class="proj-links">
+                    <a href="https://www.figma.com/proto/cN5L3lJS4CenfG8Pwdgq3b/ISOFEST---Lalapan-sangit?node-id=203-90&t=CPM0pTtrW10b67Lp-0&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=39%3A2" target="_blank" rel="noreferrer" class="proj-btn">Prototype ↗</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- DESKTOP FLOATING PROJECT IMAGE PREVIEW -->
+      <div id="cursor-image-follower" aria-hidden="true">
+        <div class="follower-img-inner"></div>
+      </div>
+
+      <!-- SECTION STATS -->
+      <section class="stats-section" aria-label="Ringkasan Pengalaman">
+        <div class="section-content">
+          <div class="stats-grid reveal">
+            <div class="stat-item">
+              <h2 class="stat-num"><span class="counter" data-target="10">0</span>+</h2>
+              <p class="stat-label">PROJECTS COMPLETED</p>
+              <div class="stat-line"></div>
+            </div>
+            <div class="stat-item">
+              <h2 class="stat-num"><span class="counter" data-target="2">0</span>+</h2>
+              <p class="stat-label">HAPPY CLIENTS</p>
+              <div class="stat-line"></div>
+            </div>
+            <div class="stat-item">
+              <h2 class="stat-num"><span class="counter" data-target="2">0</span>+</h2>
+              <p class="stat-label">YEARS EXPERIENCE</p>
+              <div class="stat-line"></div>
+            </div>
+            <div class="stat-item">
+              <h2 class="stat-num"><span class="counter" data-target="99">0</span>%</h2>
+              <p class="stat-label">CLIENT SATISFACTION</p>
+              <div class="stat-line"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION TIMELINE: INTERACTIVE CHART (DESKTOP) + RAIL (MOBILE) -->
+      <section class="timeline-section" id="trajectory">
+        <div class="section-content reveal">
+          <div class="section-head-split">
+            <div>
+              <span class="badge-outline dark-badge">04. Experience</span>
+              <h2 class="light-section-title">Career <span class="text-mint-bright">Trajectory</span></h2>
+            </div>
+            <p class="section-helper-note">Klik titik pada kurva untuk melihat detail peran dan teknologi di setiap proyek.</p>
+          </div>
+
+          <!-- Desktop Interactive Chart -->
+          <div class="chart-desktop-only">
+            <div class="chart-outer-wrapper">
+              <div class="y-axis-labels" aria-hidden="true">
+                <span>Mastery</span>
+                <span>Advanced</span>
+                <span>Intermediate</span>
+                <span>Basic</span>
+              </div>
+
+              <div class="graph-container chart-mode">
+                <div class="chart-grid" aria-hidden="true">
+                  <div class="grid-line"></div>
+                  <div class="grid-line"></div>
+                  <div class="grid-line"></div>
+                </div>
+
+                <svg class="chart-line-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                  <polyline points="0,90 12,72 32,34 52,54 72,22 88,10 100,6" />
+                </svg>
+
+                <div class="node-wrapper" style="left: 12%; bottom: 28%;">
+                  <button type="button" class="graph-node" aria-label="Isofest Web Design Maret 2026" data-date="March 2026" data-title="Isofest Web Design" data-desc="Perancangan UI/UX dan prototipe toko perlengkapan pancing lengkap dengan katalog produk dan alur checkout." data-tags="Figma,Canva,UI/UX"></button>
+                  <span class="node-label">Mar '26</span>
+                </div>
+
+                <div class="node-wrapper" style="left: 32%; bottom: 66%;">
+                  <button type="button" class="graph-node" aria-label="FICPACT Web April 2026" data-date="April 2026" data-title="FICPACT Web Platform" data-desc="Membangun platform promosi UMKM bersama tim menggunakan Next.js, Prisma ORM, dan MySQL dengan manajemen role." data-tags="Next.js,Prisma,MySQL"></button>
+                  <span class="node-label">Apr '26</span>
+                </div>
+
+                <div class="node-wrapper" style="left: 52%; bottom: 46%;">
+                  <button type="button" class="graph-node" aria-label="Danish Cake POS April 2026" data-date="April 2026" data-title="Danish Cake POS" data-desc="Merancang backend Point of Sale toko roti lokal, optimasi relasi database, dan routing API Express.js." data-tags="Express.js,Node.js,Database"></button>
+                  <span class="node-label">Apr '26</span>
+                </div>
+
+                <div class="node-wrapper" style="left: 72%; bottom: 78%;">
+                  <button type="button" class="graph-node" aria-label="Oriena Pastry Web Mei 2026" data-date="May 2026" data-title="Oriena Pastry Web" data-desc="Mengembangkan platform web e-commerce responsif untuk brand Oriena Pastry terintegrasi dengan Supabase." data-tags="React,Supabase,Frontend"></button>
+                  <span class="node-label">May '26</span>
+                </div>
+
+                <div class="node-wrapper" style="left: 88%; bottom: 90%;">
+                  <button type="button" class="graph-node active" aria-label="Cinesinema 3D WebGL November 2026" data-date="November 2026" data-title="Cinesinema 3D Seat POV" data-desc="Membangun simulator pratinjau kursi bioskop 3D WebGL lengkap dengan dual-camera split POV, heatmap ergonomi, dan Web Audio spasial." data-tags="Three.js,React 19,TypeScript"></button>
+                  <span class="node-label">Nov '26</span>
+                </div>
+              </div>
+            </div>
+            <div class="x-axis-label">Project Timeline (2026) →</div>
+
+            <!-- Clean docked detail card below chart (never clipped inside graph!) -->
+            <div class="graph-detail-bar" id="graph-detail-bar" aria-live="polite">
+              <div class="graph-detail-head">
+                <span class="popup-date" id="pop-date">November 2026</span>
+                <h3 id="pop-title">Cinesinema 3D Seat POV</h3>
+              </div>
+              <p id="pop-desc">Membangun simulator pratinjau kursi bioskop 3D WebGL lengkap dengan dual-camera split POV, heatmap ergonomi, dan Web Audio spasial.</p>
+              <div class="proj-tags" id="pop-tags">
+                <span>Three.js</span><span>React 19</span><span>TypeScript</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile Clean Vertical Milestone Rail -->
+          <div class="timeline-mobile-rail" aria-label="Linimasa Proyek 2026">
+            <div class="rail-card">
+              <span class="rail-date">November 2026</span>
+              <h3>Cinesinema 3D Seat POV</h3>
+              <p>Simulator pratinjau kursi bioskop 3D WebGL dengan dual-camera split POV, heatmap ergonomi, dan Web Audio spasial.</p>
+              <div class="proj-tags"><span>Three.js</span><span>React 19</span><span>TypeScript</span></div>
+            </div>
+            <div class="rail-card">
+              <span class="rail-date">May 2026</span>
+              <h3>Oriena Pastry Web</h3>
+              <p>Platform web e-commerce responsif untuk brand Oriena Pastry terintegrasi dengan Supabase.</p>
+              <div class="proj-tags"><span>React</span><span>Supabase</span><span>Frontend</span></div>
+            </div>
+            <div class="rail-card">
+              <span class="rail-date">April 2026</span>
+              <h3>Danish Cake POS</h3>
+              <p>Arsitektur backend Point of Sale toko roti lokal dengan skema database optimal dan routing Express.js.</p>
+              <div class="proj-tags"><span>Express.js</span><span>Node.js</span><span>Database</span></div>
+            </div>
+            <div class="rail-card">
+              <span class="rail-date">April 2026</span>
+              <h3>FICPACT Web Platform</h3>
+              <p>Platform promosi UMKM yang menghubungkan siswa dengan pelaku usaha menggunakan Next.js dan Prisma ORM.</p>
+              <div class="proj-tags"><span>Next.js</span><span>Prisma</span><span>MySQL</span></div>
+            </div>
+            <div class="rail-card">
+              <span class="rail-date">March 2026</span>
+              <h3>Isofest Web Design</h3>
+              <p>Prototipe UI/UX e-commerce perlengkapan pancing dengan fokus hierarki tipografi dan navigasi cepat.</p>
+              <div class="proj-tags"><span>Figma</span><span>Canva</span><span>UI/UX</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION CERTIFICATIONS -->
+      <section class="cert-visual-wrapper" id="certifications">
+        <div class="section-content">
+          <div class="cert-header reveal">
+            <div>
+              <span class="badge-outline dark-badge">05. Achievements</span>
+              <h2 class="light-section-title">Licenses &amp; <span class="text-mint-bright">Certifications</span></h2>
+            </div>
+
+            <div class="cert-filter-bar" role="group" aria-label="Filter kategori sertifikat">
+              <button type="button" class="cert-filter-btn active" data-cat="all">Semua (8)</button>
+              <button type="button" class="cert-filter-btn" data-cat="web">Web &amp; Dev</button>
+              <button type="button" class="cert-filter-btn" data-cat="ai">AI &amp; Cyber</button>
+              <button type="button" class="cert-filter-btn" data-cat="comp">Kompetisi</button>
+            </div>
+          </div>
+
+          <div class="cert-split-container">
+            <div class="cert-left-list" id="cert-list">
+
+              <button type="button" class="cert-row-item active" data-cat="web" data-img="assets/FICPACT.png" data-title="FICPACT · Web Development">
+                <span class="cert-info">
+                  <span class="cert-title">FICPACT · Web Development</span>
+                  <span class="cert-sub">Backend &amp; Web Optimization</span>
+                  <span class="cert-desc">Kompetisi pengembangan website promosi UMKM dengan kolaborasi siswa dan pelaku usaha.</span>
+                </span>
+                <span class="cert-year">2026</span>
+              </button>
+
+              <button type="button" class="cert-row-item" data-cat="web" data-img="assets/wcc.png" data-title="WCC ISCI · Web Development">
+                <span class="cert-info">
+                  <span class="cert-title">WCC ISCI · Web Development</span>
+                  <span class="cert-sub">Backend &amp; Frontend Development</span>
+                  <span class="cert-desc">Kompetisi pengembangan web untuk mendukung digitalisasi UMKM secara kolaboratif.</span>
+                </span>
+                <span class="cert-year">2026</span>
+              </button>
+
+              <button type="button" class="cert-row-item" data-cat="ai" data-img="assets/AI-LAT.png" data-title="DICODING · Artificial Intelligence">
+                <span class="cert-info">
+                  <span class="cert-title">DICODING · Artificial Intelligence</span>
+                  <span class="cert-sub">Prompt Efficiency &amp; LLM Fundamentals</span>
+                  <span class="cert-desc">Mempelajari teknik peningkatan efisiensi prompt dan dasar kerja model bahasa besar.</span>
+                </span>
+                <span class="cert-year">2026</span>
+              </button>
+
+              <button type="button" class="cert-row-item" data-cat="web" data-img="assets/DIGIUP.png" data-title="DIGIUP · Web Development">
+                <span class="cert-info">
+                  <span class="cert-title">DIGIUP · Web Development</span>
+                  <span class="cert-sub">Laravel &amp; Tailwind CSS</span>
+                  <span class="cert-desc">Pelatihan intensif pengembangan web full-stack menggunakan Laravel dan Tailwind CSS.</span>
+                </span>
+                <span class="cert-year">2025</span>
+              </button>
+
+              <button type="button" class="cert-row-item" data-cat="comp" data-img="assets/IEEE.png" data-title="IEEE · Essay Competition Finalist">
+                <span class="cert-info">
+                  <span class="cert-title">IEEE · Essay Competition</span>
+                  <span class="cert-sub">Finalist · AI &amp; Technology Research</span>
+                  <span class="cert-desc">Finalis kompetisi esai bertema pengembangan teknologi modern berbasis Artificial Intelligence.</span>
+                </span>
+                <span class="cert-year">2025</span>
+              </button>
+
+              <button type="button" class="cert-row-item" data-cat="comp" data-img="assets/bmc.png" data-title="YED UI · Business Plan Competition">
+                <span class="cert-info">
+                  <span class="cert-title">YED UI · Business Plan Competition</span>
+                  <span class="cert-sub">IoT &amp; Environmental Innovation</span>
+                  <span class="cert-desc">Kompetisi perencanaan bisnis bertema inovasi teknologi IoT dan kebersihan lingkungan.</span>
+                </span>
+                <span class="cert-year">2025</span>
+              </button>
+
+              <button type="button" class="cert-row-item" data-cat="comp" data-img="assets/PENA.png" data-title="PENA · Essay Competition">
+                <span class="cert-info">
+                  <span class="cert-title">PENA · Essay Competition</span>
+                  <span class="cert-sub">Research &amp; Environmental Writing</span>
+                  <span class="cert-desc">Kompetisi penulisan esai ilmiah bertema lingkungan dan keberlanjutan.</span>
+                </span>
+                <span class="cert-year">2025</span>
+              </button>
+
+              <button type="button" class="cert-row-item" data-cat="ai" data-img="assets/cyber.png" data-title="MOKLET · Cyber Security">
+                <span class="cert-info">
+                  <span class="cert-title">MOKLET · Cyber Security</span>
+                  <span class="cert-sub">Awareness &amp; Threat Mitigation</span>
+                  <span class="cert-desc">Dasar keamanan siber, analisis celah umum, dan teknik mitigasi ancaman digital.</span>
+                </span>
+                <span class="cert-year">2024</span>
+              </button>
+
+            </div>
+
+            <div class="cert-right-preview">
+              <button type="button" class="cert-image-frame" id="cert-lightbox-trigger" aria-label="Perbesar pratinjau sertifikat">
+                <img src="assets/FICPACT.png" alt="Sertifikat FICPACT Web Development" class="cert-img-inner" id="cert-preview-img">
+                <span class="cert-zoom-hint">Klik untuk perbesar ↗</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION EXIT PORTAL & CONTACT API -->
+      <section class="exit-portal-wrapper" id="contact">
+        <div class="exit-portal-sticky">
+          <div class="exit-portal-lens" id="exit-lens">
+            <div class="exit-main">
+              <div class="exit-content-split">
+
+                <div class="exit-left">
+                  <span class="badge-outline dark-badge">06. Closing</span>
+                  <h2 class="exit-title">WANT TO <span class="text-mint-bright">COLLAB?</span></h2>
+                  <p class="exit-desc">Punya ide proyek, butuh arsitektur backend yang rapi, atau ingin diskusi soal WebGL dan teknologi? Kirim payload pesan lewat jendela API atau kontak langsung di bawah.</p>
+                  <div class="exit-socials">
+                    <a href="https://github.com/AryaKhaslana" target="_blank" rel="noreferrer" class="social-link">GitHub ↗</a>
+                    <a href="https://cinesinema.vercel.app" target="_blank" rel="noreferrer" class="social-link">Cinesinema ↗</a>
+                    <a href="mailto:aryachakabrajawisesa@gmail.com" class="social-link">Email ↗</a>
+                  </div>
+                </div>
+
+                <div class="exit-right">
+                  <div class="api-window">
+                    <div class="api-header">
+                      <div class="api-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                      <div class="api-title">POST /api/v1/collab</div>
+                    </div>
+
+                    <div class="api-body">
+                      <form class="json-form" id="contact-form">
+                        <div class="json-line"><span class="json-key">{</span></div>
+
+                        <div class="json-line indent">
+                          <label for="contact-name" class="json-key">"name"</label><span class="json-colon">: </span>
+                          <input id="contact-name" type="text" class="json-input" placeholder='"Nama kamu"' required>
+                          <span class="json-comma">,</span>
+                        </div>
+
+                        <div class="json-line indent">
+                          <label for="contact-email" class="json-key">"email"</label><span class="json-colon">: </span>
+                          <input id="contact-email" type="email" class="json-input" placeholder='"email@domain.com"' required>
+                          <span class="json-comma">,</span>
+                        </div>
+
+                        <div class="json-line indent">
+                          <label for="contact-msg" class="json-key">"message"</label><span class="json-colon">: </span>
+                          <textarea id="contact-msg" class="json-textarea" rows="3" placeholder='"Tulis pesan proyek di sini..."' required></textarea>
+                        </div>
+
+                        <div class="json-line"><span class="json-key">}</span></div>
+
+                        <div class="api-response" id="api-response" hidden aria-live="polite"></div>
+
+                        <div class="api-footer">
+                          <button type="submit" class="api-btn">&gt; EXECUTE_REQUEST()</button>
+                        </div>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+
               </div>
             </div>
 
+            <footer class="exit-footer">
+              <div class="footer-sys-status">
+                <span class="status-dot-green" aria-hidden="true"></span>
+                <span>SYS.ONLINE // SERVER_LOC: SURABAYA, ID</span>
+              </div>
+
+              <div class="footer-center">
+                <span class="footer-copy">© 2026 ARYA CHAKA</span>
+              </div>
+
+              <div class="footer-links">
+                <span class="tech-stack-foot">ENV: NIXOS</span>
+                <a href="#home" class="back-to-top">[^] SCROLL_TOP</a>
+              </div>
+            </footer>
           </div>
         </div>
-
-      </div> <!-- End Track -->
-    </div> <!-- End Sticky -->
-  </section>
-
-  <!-- ========================================== -->
-  <!-- ARSENAL SECTION (CLEAN STICKY SPLIT)       -->
-  <!-- ========================================== -->
-  <section class="arsenal-clean" id="arsenal">
-    <div class="arsenal-split">
-      
-      <!-- Kiri: Sticky Header -->
-      <div class="arsenal-sticky reveal">
-        <span class="badge-outline">02. Skills</span>
-        <h2 class="dark-text-title">System<br><span class="text-mint">Architecture</span></h2>
-        <p class="dark-text-desc">Saya berfokus dalam membangun fondasi sistem yang kokoh, bersih, dan terstruktur. Ini adalah teknologi utama yang saya gunakan di tingkat produksi.</p>
-      </div>
-
-      <!-- Kanan: Scrolling List -->
-      <div class="arsenal-list reveal">
-        
-        <div class="stack-item">
-          <h3>Client / Frontend</h3>
-          <div class="stack-tags">
-            <span class="tag-dark">Next.js</span>
-            <span class="tag-dark">React Native</span>
-            <span class="tag-dark">Tailwind CSS</span>
-            <span class="tag-dark">TypeScript</span>
-          </div>
-        </div>
-
-        <div class="stack-item">
-          <h3>API Gateway / Backend</h3>
-          <div class="stack-tags">
-            <span class="tag-dark">Node.js</span>
-            <span class="tag-dark">Express.js</span>
-            <span class="tag-dark">Laravel</span>
-            <span class="tag-dark">PHP</span>
-          </div>
-        </div>
-
-        <div class="stack-item">
-          <h3>Database & ORM</h3>
-          <div class="stack-tags">
-            <span class="tag-dark">Prisma ORM</span>
-            <span class="tag-dark">PostgreSQL</span>
-            <span class="tag-dark">MySQL</span>
-            <span class="tag-dark">Supabase</span>
-          </div>
-        </div>
-
-        <div class="stack-item">
-          <h3>Infrastructure</h3>
-          <div class="stack-tags">
-            <span class="tag-dark">Linux Mint</span>
-            <span class="tag-dark">TIDB</span>
-            <span class="tag-dark">Git</span>
-            <span class="tag-dark">Vscode</span>
-          </div>
-        </div>
-
-      </div>
+      </section>
 
     </div>
-  </section>
+  </main>
 
-  <!-- ========================================== -->
-  <!-- ZOOM PORTAL TRANSITION                     -->
-  <!-- ========================================== -->
-  <div class="portal-wrapper" id="zoom-section">
-    <div class="portal-sticky">
-      <div class="portal-door" id="portal-door"></div>
+  <!-- CERTIFICATE LIGHTBOX MODAL -->
+  <div class="cert-lightbox" id="cert-lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau Sertifikat Penuh" hidden>
+    <div class="cert-lightbox-inner">
+      <div class="cert-lightbox-bar">
+        <span id="cert-lightbox-title">Sertifikat</span>
+        <button type="button" class="cert-lightbox-close" id="cert-lightbox-close" aria-label="Tutup pratinjau">Tutup ×</button>
+      </div>
+      <img id="cert-lightbox-img" src="" alt="Sertifikat ukuran penuh">
     </div>
   </div>
 
-  <!-- ========================================== -->
-  <!-- DARK WORLD (WORK, STATS, CONTACT)          -->
-  <!-- ========================================== -->
-  <div class="dark-world">
-    
-    <!-- SECTION WORK -->
-    <section class="work-section" id="projects">
-      <div class="section-content reveal">
-        <span class="badge-outline dark-badge">03. Selected Works</span>
-        <h2 style="color: white; margin-bottom: 60px;">My <span class="text-mint">Projects</span></h2>
-        
-        <!-- CONTAINER LIST PROJECT -->
-        <div class="project-list-container">
-          
-          <div class="project-row" data-image="assets/pasnote.png">
-            <div class="proj-num">01</div>
-            <div class="proj-details">
-              <h3>Danish Cake POS</h3>
-              <div class="proj-tags">
-                <span>Express.js</span><span>Node.js</span><span>Mobile Backend</span>
-              </div>
-
-              <div class="project-desc-wrapper">
-                <p>Sistem Point of Sale (POS) berbasis mobile yang dirancang khusus untuk digitalisasi transaksi toko roti lokal. Bertanggung jawab penuh dalam merancang arsitektur backend yang scalable, mengoptimalkan relasi skema database, serta membangun struktur routing API yang efisien dan aman guna memastikan kelancaran pemrosesan pesanan secara real-time tanpa delay.</p>
-              </div>
-            </div>
-            <div class="proj-year">+26</div>
-          </div>
-
-          <div class="project-row" data-image="assets/oriena-2.png">
-            <div class="proj-num">02</div>
-            <div class="proj-details">
-              <h3>Oriena Pastry Web</h3>
-              <div class="proj-tags">
-                <span>React vite</span><span>Backend</span><span>Supabase</span>
-              </div>
-
-              <div class="project-desc-wrapper">
-                <p>Platform e-commerce dan katalog digital responsif yang dibangun khusus untuk meningkatkan ekosistem digital brand Oriena Pastry. Fokus utama pengembangan berada pada integrasi backend menggunakan Supabase, manajemen state yang kompleks, serta optimasi query data untuk menghasilkan waktu muat (load time) yang super cepat demi pengalaman pengguna yang mulus.</p>
-                
-                <div class="proj-links">
-                  <a href="https://oriena.my.id" target="_blank" class="proj-btn">Live Demo ↗</a>
-                  <a href="https://github.com/AryaKhaslana/ISCI-OrienaWeb.git" target="_blank" class="proj-btn outline">GitHub ↗</a>
-                </div>
-              </div>
-            </div>
-            <div class="proj-year">+26</div>
-          </div>
-
-          <div class="project-row" data-image="assets/image.png">
-            <div class="proj-num">03</div>
-            <div class="proj-details">
-              <h3>Prawitech Website company</h3>
-              <div class="proj-tags">
-                <span>Next.js</span><span>Node.js</span><span>Backend</span><span>service web</span>
-              </div>
-
-               <div class="project-desc-wrapper">
-                <p>Company profile interaktif berstandar industri untuk Prawitech. Sistem ini dikembangkan dengan pendekatan Server-Side Rendering (SSR) menggunakan Next.js untuk memaksimalkan performa SEO. Selain itu, saya merancang service web dan integrasi API internal yang memastikan manajemen konten dan arus informasi perusahaan berjalan dengan sangat lancar dan terstruktur.</p>
-                
-                <div class="proj-links">
-                  <a href="https://prawitech.vercel.app/" target="_blank" class="proj-btn">Live Demo ↗</a>
-                  <a href="https://github.com/ADITYAzin/prawitech.git" target="_blank" class="proj-btn outline">GitHub ↗</a>
-                </div>
-              </div>
-            </div>
-            <div class="proj-year">+26</div>
-          </div>
-
-          <div class="project-row" data-image="assets/xpact-2.png">
-            <div class="proj-num">04</div>
-            <div class="proj-details">
-              <h3>FICPACT - Web development</h3>
-              <div class="proj-tags">
-                <span>Next.js</span><span>Prisma ORM</span><span>MySQL</span>
-              </div>
-
-                <div class="project-desc-wrapper">
-                <p>Platform social-impact inovatif yang menjembatani siswa dengan pelaku UMKM. Sistem backend dirancang sangat ketat menggunakan Prisma ORM dan MySQL untuk mengelola relasi data pengguna secara dinamis, pelacakan progres bantuan, dan manajemen role otentikasi. Sistem ini berhasil mengotomatisasi alur kerja promosi digital UMKM melalui kontribusi kolektif.</p>
-                
-                <div class="proj-links">
-                  <a href="https://fictpactcup-fsociety.vercel.app/" target="_blank" class="proj-btn">Live Demo ↗</a>
-                  <a href="https://github.com/AryaKhaslana/FICTPACTCUP-Fsociety.git" target="_blank" class="proj-btn outline">GitHub ↗</a>
-                </div>
-              </div>
-            </div>
-            <div class="proj-year">+26</div>
-          </div>
-
-          <div class="project-row" data-image="assets/isofest.png">
-            <div class="proj-num">05</div>
-            <div class="proj-details">
-              <h3>ISOFEST - Web design</h3>
-              <div class="proj-tags">
-                <span>Figma</span><span>Canva</span><span>Pixelify</span>
-              </div>
-              
-              <div class="project-desc-wrapper">
-                <p>Eksplorasi UI/UX dan perancangan prototipe interaktif untuk e-commerce perlengkapan pancing. Didesain secara cepat, presisi, dan efisien menggunakan Canva untuk mengejar tenggat waktu yang ketat. Berfokus pada penyusunan tata letak visual yang memanjakan mata, tipografi yang tegas, serta alur navigasi (user journey) yang intuitif untuk memaksimalkan retensi pengunjung.</p>
-                
-                <div class="proj-links">
-                  <a href="https://www.figma.com/proto/cN5L3lJS4CenfG8Pwdgq3b/ISOFEST---Lalapan-sangit?node-id=203-90&t=CPM0pTtrW10b67Lp-0&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=39%3A2" target="_blank" class="proj-btn">Live Demo ↗</a>
-                </div>
-              </div>
-            </div>
-            <div class="proj-year">+26</div>
-          </div>
-
-          <div class="project-row" data-image="assets/tanisync.png">
-            <div class="proj-num">06</div>
-            <div class="proj-details">
-              <h3>TANISYNC - App Development</h3>
-              <div class="proj-tags">
-                <span>React Native</span><span>Cron-Job</span><span>Prisma ORM</span><span>AI Automitation</span><span>coming soon</span>
-              </div>
-              
-              <div class="project-desc-wrapper">
-                <p>Aplikasi mobile cerdas yang merevolusi cara petani mengelola lahan mereka. Memanfaatkan React Native untuk antarmuka yang responsif, dikombinasikan dengan sistem Cron-Job untuk eksekusi notifikasi perawatan terjadwal. Backend diperkuat dengan Prisma ORM dan integrasi AI Automation guna memberikan analisis data pertanian yang akurat (Tahap Pengembangan)</p>
-                <div class="proj-links">
-                  <a href="https://github.com/AryaKhaslana/mage12-mobile.git" target="_blank" class="proj-btn">Github ↗</a>
-                </div>
-              </div>
-            </div>
-            <div class="proj-year">+26</div>
-          </div>
-
-        </div> 
-      </div>
-    </section>
-
-    <!-- FOTO NGELAYANG DI WORK SECTION -->
-    <div id="cursor-image-follower">
-      <div class="follower-img-inner"></div>
-    </div>
-
-    <!-- SECTION STATS -->
-    <section class="stats-section">
-      <div class="section-content">
-        <div class="stats-grid reveal">
-          
-          <div class="stat-item">
-            <h2 class="stat-num"><span class="counter" data-target="10">0</span>+</h2>
-            <p class="stat-label">PROJECTS COMPLETED</p>
-            <div class="stat-line"></div>
-          </div>
-          
-          <div class="stat-item">
-            <h2 class="stat-num"><span class="counter" data-target="2">0</span>+</h2>
-            <p class="stat-label">HAPPY CLIENTS</p>
-            <div class="stat-line"></div>
-          </div>
-          
-          <div class="stat-item">
-            <h2 class="stat-num"><span class="counter" data-target="2">0</span>+</h2>
-            <p class="stat-label">YEARS EXPERIENCE</p>
-            <div class="stat-line"></div>
-          </div>
-          
-          <div class="stat-item">
-            <h2 class="stat-num"><span class="counter" data-target="99">0</span>%</h2>
-            <p class="stat-label">CLIENT SATISFACTION</p>
-            <div class="stat-line"></div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================== -->
-    <!-- SECTION TIMELINE: REAL CHART NODE MAP      -->
-    <!-- ========================================== -->
-    <section class="timeline-section">
-      <div class="section-content reveal">
-        <span class="badge-outline dark-badge">04. Experience</span>
-        <h2 style="color: white; margin-bottom: 50px;">Career <span class="text-mint">Trajectory</span></h2>
-        
-        <div class="chart-outer-wrapper">
-          <div class="y-axis-labels">
-            <span>Mastery</span>
-            <span>Advanced</span>
-            <span>Intermediate</span>
-            <span>Basic</span>
-          </div>
-
-          <div class="graph-container chart-mode">
-            
-            <div class="chart-grid">
-              <div class="grid-line"></div>
-              <div class="grid-line"></div>
-              <div class="grid-line"></div>
-            </div>
-
-            <svg class="chart-line-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
-              <polyline points="0,90 15,70 40,25 65,55 90,15 100,5" />
-            </svg>
-            
-            <div class="node-wrapper" style="left: 15%; bottom: 30%;">
-              <div class="graph-node" data-date="March 2026" data-title="Isofest Web design" data-desc="Sebuah design website untuk penjualan produk pancing seperti alat pancing, senar, umpan, dll" data-tags="Figma,Canva,Pixelify"></div>
-              <span class="node-label">Mar '26</span>
-            </div>
-
-            <div class="node-wrapper" style="left: 40%; bottom: 75%;">
-              <div class="graph-node" data-date="April 2026" data-title="FICPACT Web" data-desc="Sebuah design website untuk promosi UMKM dengan cara siswa membantu dengan bantuan hal kecil seperti membuat landing page atau editing video." data-tags="Next.js,UI/UX,Prisma"></div>
-              <span class="node-label">Apr '26</span>
-            </div>
-
-            <div class="node-wrapper" style="left: 65%; bottom: 45%;">
-              <div class="graph-node" data-date="April 2026" data-title="Danish Cake POS" data-desc="Berkolaborasi membangun sistem Point of Sale untuk bisnis lokal, berfokus pada arsitektur backend, skema database, dan routing Express.js." data-tags="Express.js,Database"></div>
-              <span class="node-label">Apr '26</span>
-            </div>
-            
-            <div class="node-wrapper" style="left: 90%; bottom: 85%;">
-              <div class="graph-node" data-date="May 2026" data-title="Oriena Web" data-desc="Mengembangkan platform web responsif untuk brand pastry Oriena dalam rangka kompetisi, dengan implementasi UI/UX interaktif." data-tags="React,Frontend"></div>
-              <span class="node-label">May '26</span>
-            </div>
-
-            <!-- POP-UP MODAL -->
-            <div class="graph-popup" id="graph-popup">
-              <button class="popup-close" id="popup-close">×</button>
-              <div class="popup-date" id="pop-date">Date</div>
-              <h3 id="pop-title">Title</h3>
-              <p id="pop-desc">Description</p>
-              <div class="proj-tags mt-2" id="pop-tags"></div>
-            </div>
-
-          </div> 
-        </div>
-        <div class="x-axis-label">Project Timeline (2026) →</div>
-      </div>
-    </section>
-
-<!-- ========================================== -->
-  <!-- SECTION CERTIFICATIONS (STICKY REVEAL)     -->
-  <!-- ========================================== -->
-  <section class="cert-visual-wrapper" id="certifications">
-    
-    <div class="cert-header reveal">
-      <span class="badge-outline dark-badge">05. Achievements</span>
-      <h2>Licenses & <span class="text-mint">Certifications</span></h2>
-    </div>
-
-    <div class="cert-split-container">
-      
-      <!-- KOLOM KIRI: Daftar List Sertifikat -->
-      <div class="cert-left-list">
-        
-        <!-- Sertifikat 1 (Default Active) -->
-        <!-- Ganti data-img dengan file foto sertif asli lo -->
-        <div class="cert-row-item active" data-img="assets/FICPACT.png">
-          <div class="cert-info">
-            <h3>FICPACT - Web Development</h3>
-            <p>Backend & Web Optimization</p>
-
-            <p class="cert-desc">Sebuah website untuk promosi UMKM dengan cara siswa membantu hal kecil</p>
-          </div>
-          <span class="cert-year">2026</span>
-        </div>
-
-        <!-- Sertifikat 2 -->
-        <div class="cert-row-item" data-img="assets/AI-LAT.png">
-          <div class="cert-info">
-            <h3>DICODING - Artificial Intelligence</h3>
-            <p>Optimize prompt efficiency</p>
-            <p class="cert-desc">Mempelajari teknik-teknik untuk meningkatkan efisiensi prompt dalam interaksi dengan model bahasa besar.</p>
-          </div>
-          <span class="cert-year">2026</span>
-        </div>
-
-        <!-- Sertifikat 3 -->
-        <div class="cert-row-item" data-img="assets/cyber.png">
-          <div class="cert-info">
-            <h3>MOKLET - Cyber Security</h3>
-            <p>Awarenness About cyber threats</p>
-            <p class="cert-desc">Mempelajari konsep dasar keamanan siber dan teknik mitigasi ancaman digital.</p>
-          </div>
-          <span class="cert-year">2024</span>
-        </div>
-
-        <!-- Sertifikat 4 -->
-        <div class="cert-row-item" data-img="assets/DIGIUP.png">
-          <div class="cert-info">
-            <h3>DIGIUP - Web Development</h3>
-            <p>Frontend & Backend Development laravel</p>
-            <p class="cert-desc">Mempelajari teknik-teknik pengembangan web menngunakan laravel dan tailwind css</p>
-          </div>
-          <span class="cert-year">2025</span>
-        </div>
-
-        <div class="cert-row-item" data-img="assets/IEEE.png">
-          <div class="cert-info">
-            <h3>IEEE - Essay Competition</h3>
-            <p>Docs & Google scholar - FINALIST</p>
-
-            <p class="cert-desc">Mengikuti kompetisi esai dengan tema pengembangan teknologi di zaman sekarang menggunakan Artificial Intelligence</p>
-          </div>
-          <span class="cert-year">2025</span>
-        </div>
-
-        <div class="cert-row-item" data-img="assets/PENA.png">
-          <div class="cert-info">
-            <h3>PENA - Essay Competition</h3>
-            <p>Docs & Google scholar</p>
-            <p class="cert-desc">Mengikuti kompetisi esai dengan tema lingkungan dan kebersihan.</p>
-          </div>
-          <span class="cert-year">2025</span>
-        </div>
-
-        <div class="cert-row-item" data-img="assets/bmc.png">
-          <div class="cert-info">
-            <h3>YED UI - Bussinness Plan Competition</h3>
-            <p>Docs & Iot</p>
-
-            <p class="cert-desc">Mengikuti kompetisi perencanaan bisnis dengan tema inovasi teknologi dan kebersihan dalam lingkungan sekitar.</p>
-          </div>
-          <span class="cert-year">2025</span>
-        </div>
-
-        <div class="cert-row-item" data-img="assets/wcc.png">
-          <div class="cert-info">
-            <h3>WCC ISCI - Web Development</h3>
-            <p>Backend & Frontend Development</p>
-
-            <p class="cert-desc">Mengikuti kompetisi pengembangan web dengan mendukung digitalisasi dalam UMKM dengan cara bekerja sama untuk membangun sebuah website.</p>
-          </div>
-          <span class="cert-year">2026</span>
-        </div>
-
-      </div>
-
-      <!-- KOLOM KANAN: Bingkai Preview Foto -->
-      <div class="cert-right-preview">
-        <div class="cert-image-frame">
-          <!-- Gambar default awal (Samain url-nya kayak data-img sertifikat ke-1) -->
-          <div class="cert-img-inner" id="cert-preview-img" style="background-image: url('assets/FICPACT.png');"></div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-    <!-- ========================================== -->
-    <!-- SECTION EXIT PORTAL (SPLIT-SCREEN CONTACT) -->
-    <!-- ========================================== -->
-    <section class="exit-portal-wrapper" id="contact">
-      <div class="exit-portal-sticky">
-        
-        <div class="exit-portal-lens" id="exit-lens">
-          <div class="exit-main">
-            <div class="exit-content-split">
-
-              <div class="exit-left">
-                <span class="badge-outline dark-badge">07. Closing</span>
-                <h2 class="exit-title">WANT TO <span class="text-mint">COLLAB?</span></h2>
-                <p class="exit-desc">Memiliki ide proyek, membutuhkan solusi sistem backend, atau sekadar ingin berdiskusi soal teknologi? Silakan hubungi saya melalui form atau media sosial di bawah.</p>
-                <div class="exit-socials">
-                  <a href="https://github.com/AryaKhaslana" target="_blank" class="social-link"> GitHub</a>
-                  <a href="https://instagram.com" target="_blank" class="social-link"> Instagram</a>
-                  <a href="mailto:aryachakabrajawisesa@gmail.com" class="social-link"> Email</a>
-                </div>
-              </div>
-
-             <div class="exit-right">
-                <!-- API JSON FORM (BACKEND STYLE) -->
-                <div class="api-window">
-                  <div class="api-header">
-                    <div class="api-dots"><span></span><span></span><span></span></div>
-                    <div class="api-title">POST /api/v1/collab</div>
-                  </div>
-                  
-                  <div class="api-body">
-                    <form class="json-form" id="contact-form">
-                      <div class="json-line"><span class="json-key">{</span></div>
-                      
-                      <div class="json-line indent">
-                        <span class="json-key">"name"</span><span class="json-colon">: </span>
-                        <input type="text" class="json-input" placeholder='"Masukkan Nama..."' required>
-                        <span class="json-comma">,</span>
-                      </div>
-
-                      <div class="json-line indent">
-                        <span class="json-key">"email"</span><span class="json-colon">: </span>
-                        <input type="email" class="json-input" placeholder='"email@domain.com"' required>
-                        <span class="json-comma">,</span>
-                      </div>
-
-                      <div class="json-line indent">
-                        <span class="json-key">"message"</span><span class="json-colon">: </span>
-                        <textarea class="json-textarea" rows="3" placeholder='"Tulis pesan di sini..."' required></textarea>
-                      </div>
-
-                      <div class="json-line"><span class="json-key">}</span></div>
-
-                      <div class="api-footer">
-                        <button type="submit" class="api-btn">> EXECUTE_REQUEST()</button>
-                      </div>
-                    </form>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-          </div>
-
-<!-- ========================================== -->
-          <!-- FOOTER TERMINAL STYLE                      -->
-          <!-- ========================================== -->
-          <div class="exit-footer">
-            
-            <!-- Kiri: Status Server & Lokasi -->
-            <div class="footer-sys-status">
-              <span class="status-dot-green"></span>
-              <span>SYS.ONLINE // SERVER_LOC: SURABAYA, ID</span>
-            </div>
-            
-            <!-- Tengah: Copyright Elegan -->
-            <div class="footer-center">
-              <span class="footer-copy">© 2026 ARYA CHAKA.</span>
-            </div>
-
-            <!-- Kanan: OS Info & Back to Top -->
-            <div class="footer-links">
-              <span class="tech-stack-foot">ENV: LINUX_MINT</span>
-              <a href="#home" class="back-to-top">[^] INIT_SCROLL_TOP</a>
-            </div>
-
-          </div>
-      </div>
-    </section>
-
-  </div> <!-- End Dark World -->
-
-  <script src="https://unpkg.com/@studio-freight/lenis@1.0.33/dist/lenis.min.js"></script>
-  <!-- JS Link -->
-  <script src="script.js"></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.33/dist/lenis.min.js" defer></script>
+  <script src="script.js" defer></script>
 </body>
 </html>
