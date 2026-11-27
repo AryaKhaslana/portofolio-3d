@@ -573,8 +573,8 @@
   const lightboxTitle = document.getElementById("cert-lightbox-title");
   const lightboxClose = document.getElementById("cert-lightbox-close");
 
-  let activeCertSrc = "assets/FICPACT.png";
-  let activeCertTitle = "FICPACT · Web Development";
+  let activeCertSrc = "assets/cert-gtnic-2026.webp";
+  let activeCertTitle = "GTNIC 2026 · Web Development";
 
   function selectCertRow(row) {
     certRows.forEach((r) => r.classList.remove("active"));
